@@ -7,26 +7,23 @@
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<Disable2fa> Logger
 
-<PageTitle>Disable two-factor authentication (2FA)</PageTitle>
+<PageTitle>Tweestapsverificatie uitschakelen – Dino Cars</PageTitle>
 
 <StatusMessage />
-<h3>Disable two-factor authentication (2FA)</h3>
 
-<div class="alert alert-warning" role="alert">
-    <p>
-        <strong>This action only disables 2FA.</strong>
-    </p>
-    <p>
-        Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key
-        used in an authenticator app you should <a href="Account/Manage/ResetAuthenticator">reset your authenticator keys.</a>
-    </p>
+<h2>Tweestapsverificatie uitschakelen</h2>
+
+<div class="notice notice-warning" role="alert">
+    Zonder tweestapsverificatie volstaat uw wachtwoord om in te loggen. Dat is minder veilig,
+    tenzij u inlogt met Face ID of vingerafdruk.
 </div>
 
-<div>
+<div class="actions">
     <form @formname="disable-2fa" @onsubmit="OnSubmitAsync" method="post">
         <AntiforgeryToken />
-        <button class="btn btn-danger" type="submit">Disable 2FA</button>
+        <button class="btn btn-danger" type="submit">Uitschakelen</button>
     </form>
+    <a class="btn btn-ghost" href="Account/Manage/TwoFactorAuthentication">Annuleren</a>
 </div>
 
 @code {
@@ -46,7 +43,7 @@
 
         if (HttpMethods.IsGet(HttpContext.Request.Method) && !await UserManager.GetTwoFactorEnabledAsync(user))
         {
-            throw new InvalidOperationException("Cannot disable 2FA for user as it's not currently enabled.");
+            RedirectManager.RedirectToWithStatus("Account/Manage/TwoFactorAuthentication", "Tweestapsverificatie staat al uit.", HttpContext);
         }
     }
 
@@ -61,14 +58,15 @@
         var disable2faResult = await UserManager.SetTwoFactorEnabledAsync(user, false);
         if (!disable2faResult.Succeeded)
         {
-            throw new InvalidOperationException("Unexpected error occurred disabling 2FA.");
+            RedirectManager.RedirectToCurrentPageWithStatus($"{StatusMessage.ErrorPrefix} uitschakelen is niet gelukt. Probeer opnieuw.", HttpContext);
+            return;
         }
 
         var userId = await UserManager.GetUserIdAsync(user);
         Logger.LogInformation("User with ID '{UserId}' has disabled 2fa.", userId);
         RedirectManager.RedirectToWithStatus(
             "Account/Manage/TwoFactorAuthentication",
-            "2fa has been disabled. You can reenable 2fa when you setup an authenticator app",
+            "Tweestapsverificatie staat uit. U kunt ze altijd opnieuw inschakelen.",
             HttpContext);
     }
 }

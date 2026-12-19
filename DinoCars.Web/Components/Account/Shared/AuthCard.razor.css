@@ -1,0 +1,87 @@
+/* ===== Sign-in card for staff (mobile first) ===== */
+.login-page { padding: 2rem 1rem 3rem; }
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.login-card h1 { margin: .35rem 0 .25rem; font-size: 1.4rem; }
+
+.intro {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* The pages' own content (forms, links) */
+.login-card ::deep .field { margin-bottom: 1rem; }
+
+.login-card ::deep .remember {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: var(--tap);
+    margin: 0 0 1rem;
+    font-size: .95rem;
+    cursor: pointer;
+}
+
+.login-card ::deep .remember input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: var(--black);
+}
+
+.login-card ::deep .btn { width: 100%; min-height: 48px; }
+
+.login-card ::deep .divider {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 1.25rem 0;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+.login-card ::deep .divider::before,
+.login-card ::deep .divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--border);
+}
+
+.login-card ::deep .card-footer {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+.login-card ::deep .card-footer a,
+.login-card ::deep .intro a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* ===== Tablet and up ===== */
+@media (min-width: 640px) {
+    .login-page { padding: 4.5rem 1.5rem; }
+
+    .login-card {
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+    }
+
+    .login-card h1 { font-size: 1.5rem; }
+}

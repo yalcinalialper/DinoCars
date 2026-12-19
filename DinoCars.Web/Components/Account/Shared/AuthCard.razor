@@ -1,0 +1,23 @@
+@* The narrow card used by every sign-in page (login, two-step code, recovery code, lockout, ...).
+   It also sets the page title and keeps these pages out of search engines. *@
+
+<Seo Title="@($"{Title} – {GarageInfo.Name}")" NoIndex="true" />
+
+<section class="login-page">
+    <div class="login-card">
+        <p class="eyebrow">@Eyebrow</p>
+        <h1>@Title</h1>
+        @if (Intro is not null)
+        {
+            <p class="intro">@Intro</p>
+        }
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Eyebrow { get; set; } = "Personeel";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Intro { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -11,40 +11,47 @@
 @inject NavigationManager NavigationManager
 @inject IdentityRedirectManager RedirectManager
 
-<PageTitle>Inloggen – Dino Cars</PageTitle>
+<AuthCard Title="Inloggen" Intro="Enkel voor medewerkers van Dino Cars.">
+    <StatusMessage Message="@errorMessage" />
 
-<section class="login-page">
-    <div class="login-card">
-        <p class="eyebrow">Personeel</p>
-        <h1>Inloggen</h1>
-        <p class="hint">Enkel voor medewerkers van Dino Cars.</p>
+    @* OnSubmit (not OnValidSubmit): a passkey sign-in has no e-mail or password, so LoginUser
+       only validates the form for a password sign-in. *@
+    <EditForm EditContext="editContext" method="post" OnSubmit="LoginUser" FormName="login">
+        <DataAnnotationsValidator />
 
-        <StatusMessage Message="@errorMessage" />
+        <label class="field">
+            E-mailadres
+            <InputText @bind-Value="Input.Email" type="email" autocomplete="username webauthn" aria-required="true" />
+            <ValidationMessage For="() => Input.Email" />
+        </label>
 
-        <EditForm Model="Input" method="post" OnValidSubmit="LoginUser" FormName="login">
-            <DataAnnotationsValidator />
+        <label class="field">
+            Wachtwoord
+            <InputText @bind-Value="Input.Password" type="password" autocomplete="current-password" aria-required="true" />
+            <ValidationMessage For="() => Input.Password" />
+        </label>
 
-            <label class="field">
-                E-mailadres
-                <InputText @bind-Value="Input.Email" type="email" autocomplete="username" aria-required="true" />
-                <ValidationMessage For="() => Input.Email" />
-            </label>
+        <label class="remember">
+            <InputCheckbox @bind-Value="Input.RememberMe" />
+            Onthoud mij
+        </label>
 
-            <label class="field">
-                Wachtwoord
-                <InputText @bind-Value="Input.Password" type="password" autocomplete="current-password" aria-required="true" />
-                <ValidationMessage For="() => Input.Password" />
-            </label>
+        <button type="submit" class="btn btn-yellow">Inloggen</button>
 
-            <label class="remember">
-                <InputCheckbox @bind-Value="Input.RememberMe" />
-                Onthoud mij
-            </label>
+        <p class="divider">of</p>
 
-            <button type="submit" class="btn btn-yellow login-button">Inloggen</button>
-        </EditForm>
-    </div>
-</section>
+        @* No e-mail is sent along: the browser offers the passkeys saved on this device,
+           so the page never reveals which e-mail addresses have an account. *@
+        <PasskeySubmit Operation="PasskeyOperation.Request" Name="Input" class="btn btn-ghost">
+            Inloggen met Face ID of vingerafdruk
+        </PasskeySubmit>
+    </EditForm>
+
+    <p class="card-footer">
+        Face ID of vingerafdruk werkt nadat u het eenmalig heeft ingesteld onder Account &amp; beveiliging.
+        Wachtwoord vergeten? Vraag de beheerder om het opnieuw in te stellen.
+    </p>
+</AuthCard>
 
 @code {
     private string? errorMessage;
@@ -76,7 +83,7 @@
     {
         if (!string.IsNullOrEmpty(Input.Passkey?.Error))
         {
-            errorMessage = $"Error: {Input.Passkey.Error}";
+            errorMessage = $"{StatusMessage.ErrorPrefix} inloggen met Face ID of vingerafdruk is niet gelukt. Probeer opnieuw of gebruik uw wachtwoord.";
             return;
         }
 
@@ -94,8 +101,7 @@
                 return;
             }
 
-            // This doesn't count login failures towards account lockout
-            // To enable password failures to trigger account lockout, set lockoutOnFailure: true
+            // Wrong passwords count towards the lockout (5 attempts, then 15 minutes locked).
             result = await SignInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
         }
 
@@ -117,21 +123,20 @@
         }
         else
         {
-            errorMessage = "Ongeldige inlogpoging. Controleer uw e-mailadres en wachtwoord.";
+            errorMessage = $"{StatusMessage.ErrorPrefix} ongeldige inlogpoging. Controleer uw e-mailadres en wachtwoord.";
         }
     }
 
     private sealed class InputModel
     {
-        [Required]
-        [EmailAddress]
+        [Required(ErrorMessage = "Vul uw e-mailadres in.")]
+        [EmailAddress(ErrorMessage = "Geef een geldig e-mailadres in.")]
         public string Email { get; set; } = "";
 
-        [Required]
+        [Required(ErrorMessage = "Vul uw wachtwoord in.")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = "";
 
-        [Display(Name = "Remember me?")]
         public bool RememberMe { get; set; }
 
         public PasskeyInputModel? Passkey { get; set; }

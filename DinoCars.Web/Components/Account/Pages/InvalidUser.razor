@@ -1,7 +1,6 @@
-﻿@page "/Account/InvalidUser"
+@page "/Account/InvalidUser"
 
-<PageTitle>Invalid user</PageTitle>
-
-<h3>Invalid user</h3>
-
-<StatusMessage />
+<AuthCard Title="Account niet gevonden">
+    <StatusMessage />
+    <a class="btn btn-yellow" href="Account/Login">Opnieuw inloggen</a>
+</AuthCard>

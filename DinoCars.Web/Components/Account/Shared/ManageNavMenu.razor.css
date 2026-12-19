@@ -1,0 +1,35 @@
+/* Phones: the menu scrolls sideways, like tabs */
+.account-nav {
+    display: flex;
+    gap: .35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.account-nav::-webkit-scrollbar { display: none; }
+
+.account-nav ::deep a {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 .85rem;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.account-nav ::deep a.active { background: var(--black); color: #fff; }
+
+@media (hover: hover) {
+    .account-nav ::deep a:not(.active):hover { background: #ececea; color: var(--ink); }
+}
+
+/* Desktop: a vertical menu */
+@media (min-width: 768px) {
+    .account-nav { flex-direction: column; overflow: visible; }
+    .account-nav ::deep a { white-space: normal; }
+}

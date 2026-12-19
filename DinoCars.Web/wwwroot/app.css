@@ -197,6 +197,20 @@ h1:focus { outline: none; }
     font-size: .9rem;
 }
 
+/* Calm information boxes (success, warning); errors use .error above */
+.notice {
+    margin-bottom: 1rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+.notice-success { border-color: #abefc6; background: #ecfdf3; color: #05603a; }
+.notice-warning { border-color: #fedf89; background: #fffaeb; color: #7a2e0e; }
+
 /* Honeypot field against spam bots: moved off-screen, so people never see it */
 .hp-field {
     position: absolute;
