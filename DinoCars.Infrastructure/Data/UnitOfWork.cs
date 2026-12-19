@@ -1,4 +1,4 @@
-﻿using DinoCars.Infrastructure.Data;
+using DinoCars.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace DinoCars.AppLogic
@@ -13,12 +13,23 @@ namespace DinoCars.AppLogic
 
         public async Task<T> ExecuteExclusivelyAsync<T>(string lockName, Func<Task<T>> action, CancellationToken cancellationToken = default)
         {
-            // The execution strategy is required by EF Core when a transaction is started manually
-            // and connection retries are enabled (which is recommended on Azure SQL).
+            // With connection retries on (recommended for Azure SQL), EF Core runs the whole block again
+            // after a dropped connection. Remember what was tracked before, so a retry can forget the
+            // entities a failed attempt added and doesn't save them twice.
+            var trackedBefore = context.ChangeTracker.Entries()
+                .Select(entry => entry.Entity)
+                .ToHashSet(ReferenceEqualityComparer.Instance);
+
             var strategy = context.Database.CreateExecutionStrategy();
+            var isRetry = false;
 
             return await strategy.ExecuteAsync(async () =>
             {
+                if (isRetry)
+                    ForgetEntitiesAddedSince(trackedBefore);
+
+                isRetry = true;
+
                 await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
 
                 // sp_getapplock: a named lock inside SQL Server. Because the lock belongs to the
@@ -35,6 +46,16 @@ namespace DinoCars.AppLogic
                 await transaction.CommitAsync(cancellationToken);
                 return result;
             });
+        }
+
+        private void ForgetEntitiesAddedSince(HashSet<object> trackedBefore)
+        {
+            var addedByFailedAttempt = context.ChangeTracker.Entries()
+                .Where(entry => entry.State == EntityState.Added && !trackedBefore.Contains(entry.Entity))
+                .ToList();
+
+            foreach (var entry in addedByFailedAttempt)
+                entry.State = EntityState.Detached;
         }
     }
 }

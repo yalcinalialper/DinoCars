@@ -6,9 +6,7 @@
 @*
     Privacy statement (GDPR / AVG).
     This is a solid starting point, not legal advice: let Dino (or his accountant) check it before launch.
-    TODO before launch:
-      - add the company number (ondernemingsnummer / KBO) under "Wie zijn wij?"
-      - once email sending works, name the email provider under "Met wie delen we uw gegevens?"
+    Before launch: fill in GarageInfo.CompanyNumber (ondernemingsnummer).
 *@
 
 <Seo Title="Privacyverklaring – Dino Cars"
@@ -27,6 +25,10 @@
     <p>
         @GarageInfo.Name is verantwoordelijk voor de verwerking van uw gegevens.<br />
         @GarageInfo.Address<br />
+        @if (!string.IsNullOrWhiteSpace(GarageInfo.CompanyNumber))
+        {
+            @:Ondernemingsnummer: @GarageInfo.CompanyNumber<br />
+        }
         <a href="mailto:@GarageInfo.Email">@GarageInfo.Email</a> · <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>
     </p>
 
@@ -62,9 +64,18 @@
     <h2>Met wie delen we uw gegevens?</h2>
     <p>
         We verkopen uw gegevens nooit en geven ze niet door aan derden voor hun eigen doeleinden.
-        Onze website draait bij een hostingprovider met servers in de Europese Unie, die uw gegevens alleen
-        in onze opdracht bewaart.
+        Twee dienstverleners verwerken gegevens alleen in onze opdracht (als verwerker):
     </p>
+    <ul>
+        <li>
+            <strong>Microsoft (Azure)</strong> host onze website en database, op servers in België.
+        </li>
+        <li>
+            <strong>Brevo</strong> (Frankrijk) verstuurt de e-mail waarmee wij een melding krijgen van een nieuwe
+            afspraak- of offerteaanvraag. Die e-mail bevat enkel uw naam en waarover het gaat, geen telefoonnummer
+            of nummerplaat.
+        </li>
+    </ul>
     <p>
         Neemt u contact met ons op via WhatsApp, dan verloopt dat gesprek via WhatsApp (Meta). Daarop is ook
         het privacybeleid van WhatsApp van toepassing.

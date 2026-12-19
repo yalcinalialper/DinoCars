@@ -17,10 +17,10 @@
 
     @if (_hasAnyListings)
     {
-        <form class="filters" method="get" action="occasies">
+        <form class="filters" method="get" action="occasies" data-auto-submit>
             <label class="field">
                 Merk
-                <select name="merk" onchange="this.form.requestSubmit()">
+                <select name="merk">
                     <option value="">Alle merken</option>
                     @foreach (var make in _makes)
                     {
@@ -31,7 +31,7 @@
 
             <label class="field">
                 Brandstof
-                <select name="brandstof" onchange="this.form.requestSubmit()">
+                <select name="brandstof">
                     <option value="">Alle</option>
                     @foreach (var fuelType in ListingFilterOptions.FuelTypes)
                     {
@@ -42,7 +42,7 @@
 
             <label class="field">
                 Max. prijs
-                <select name="maxprijs" onchange="this.form.requestSubmit()">
+                <select name="maxprijs">
                     <option value="">Geen maximum</option>
                     @foreach (var price in ListingFilterOptions.MaxPrices)
                     {
@@ -53,7 +53,7 @@
 
             <label class="field">
                 Sorteren
-                <select name="sorteer" onchange="this.form.requestSubmit()">
+                <select name="sorteer">
                     @foreach (var sort in ListingFilterOptions.Sorts)
                     {
                         <option value="@sort.Value" selected="@(sort.Sort == _search.Sort)">@sort.Label</option>

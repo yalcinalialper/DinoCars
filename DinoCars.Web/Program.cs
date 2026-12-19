@@ -1,5 +1,6 @@
 using DinoCars.AppLogic;
 using DinoCars.AppLogic.Availability;
+using DinoCars.AppLogic.Notifications;
 using DinoCars.AppLogic.Quotes;
 using DinoCars.AppLogic.Reservations;
 using DinoCars.Infrastructure;
@@ -15,6 +16,9 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Don't announce the web server software in every response.
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -35,7 +39,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.Configure<WorkshopOptions>(builder.Configuration.GetSection(WorkshopOptions.SectionName));
 builder.Services.Configure<BookingProtectionOptions>(builder.Configuration.GetSection(BookingProtectionOptions.SectionName));
 builder.Services.Configure<QuoteProtectionOptions>(builder.Configuration.GetSection(QuoteProtectionOptions.SectionName));
-builder.Services.AddApplogic();
+builder.Services.Configure<NotificationOptions>(builder.Configuration.GetSection(NotificationOptions.SectionName));
+builder.Services.AddAppLogic();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
@@ -78,12 +83,24 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 // Rate limiting per visitor: one limit for the whole site, a strict one for sign-in attempts.
 builder.Services.AddSiteRateLimiting();
 
+// HTTPS only, remembered by browsers for a year (sent outside Development).
+builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
+
+// /health tells Azure the app is up (App Service health check), so a broken instance gets restarted.
+builder.Services.AddHealthChecks();
+
 var app = builder.Build();
+
+// In production the database is updated on start-up (see appsettings.Production.json);
+// locally you keep using Update-Database, so you stay in control of your own database.
+if (app.Configuration.GetValue<bool>(DatabaseMigrationExtensions.ApplyOnStartupSetting))
+    await app.Services.ApplyDatabaseMigrationsAsync();
 
 await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
 
 // Configure the HTTP request pipeline.
 app.UseForwardedHeaders();
+app.UseSecurityHeaders();
 
 if (app.Environment.IsDevelopment())
 {
@@ -92,7 +109,6 @@ if (app.Environment.IsDevelopment())
 else
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
@@ -111,6 +127,8 @@ app.MapAdditionalIdentityEndpoints();
 
 // SEO: robots.txt and sitemap.xml (see Endpoints/SeoEndpoints.cs).
 app.MapSeoEndpoints();
+
+app.MapHealthChecks("/health");
 
 app.Run();
 

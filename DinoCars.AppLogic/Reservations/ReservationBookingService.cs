@@ -1,4 +1,5 @@
 ﻿using DinoCars.AppLogic.Availability;
+using DinoCars.AppLogic.Notifications;
 using DinoCars.Domain;
 using DinoCars.Domain.Enums;
 using DinoCars.Domain.Exceptions;
@@ -13,6 +14,7 @@ namespace DinoCars.AppLogic.Reservations
         IAvailabilityService availability,
         IUnitOfWork unitOfWork,
         IClock clock,
+        IStaffNotifier staffNotifier,
         IOptions<BookingProtectionOptions> protectionOptions) : IReservationBookingService
     {
         // Every booking (online and staff) takes this lock. Bookings therefore happen one after another,
@@ -35,7 +37,7 @@ namespace DinoCars.AppLogic.Reservations
             var durationMinutes = selectedServices.Sum(s => s.DurationMinutes);
 
             // 2. Everything from here on runs under the booking lock, inside one transaction.
-            return await unitOfWork.ExecuteExclusivelyAsync(BookingLockName, async () =>
+            var confirmation = await unitOfWork.ExecuteExclusivelyAsync(BookingLockName, async () =>
             {
                 var now = clock.UtcNow;
 
@@ -75,6 +77,18 @@ namespace DinoCars.AppLogic.Reservations
 
                 return new BookingConfirmation(reservation.Id, reservation.AccessToken, reservation.StartUtc, reservation.EndUtc);
             }, cancellationToken);
+
+            // 9. Only after the booking is safely saved: let the garage know a customer is waiting.
+            //    Staff bookings need no e-mail, the garage made them itself.
+            if (!isStaffBooking)
+            {
+                staffNotifier.NewOnlineBooking(
+                    $"{request.FirstName.Trim()} {request.LastName.Trim()}",
+                    confirmation.StartUtc,
+                    selectedServices.Select(service => service.Name));
+            }
+
+            return confirmation;
         }
 
         private async Task EnsureWithinLimitsAsync(string phone, DateTime nowUtc, CancellationToken cancellationToken)

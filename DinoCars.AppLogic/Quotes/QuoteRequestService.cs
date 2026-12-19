@@ -1,3 +1,4 @@
+using DinoCars.AppLogic.Notifications;
 using DinoCars.Domain.Exceptions;
 using DinoCars.Domain.Quotes;
 using Microsoft.Extensions.Options;
@@ -8,6 +9,7 @@ namespace DinoCars.AppLogic.Quotes
         IQuoteRequestRepository quoteRequests,
         IUnitOfWork unitOfWork,
         IClock clock,
+        IStaffNotifier staffNotifier,
         IOptions<QuoteProtectionOptions> protectionOptions) : IQuoteRequestService
     {
         private readonly QuoteProtectionOptions _protection = protectionOptions.Value;
@@ -26,7 +28,7 @@ namespace DinoCars.AppLogic.Quotes
             quoteRequests.Add(quoteRequest);
             await unitOfWork.SaveChangesAsync(cancellationToken);
 
-            // Later: e-mail the garage and send the customer a confirmation.
+            staffNotifier.NewQuoteRequest(quoteRequest);
         }
 
         private async Task EnsureWithinLimitsAsync(string phone, DateTime nowUtc, CancellationToken cancellationToken)

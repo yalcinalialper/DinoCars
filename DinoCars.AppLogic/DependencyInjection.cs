@@ -1,6 +1,7 @@
 ﻿using DinoCars.AppLogic.Availability;
 using DinoCars.AppLogic.Listings;
 using DinoCars.AppLogic.Listings.Admin;
+using DinoCars.AppLogic.Notifications;
 using DinoCars.AppLogic.Quotes;
 using DinoCars.AppLogic.Quotes.Admin;
 using DinoCars.AppLogic.Reservations;
@@ -11,7 +12,7 @@ namespace DinoCars.AppLogic
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddApplogic(this IServiceCollection services)
+        public static IServiceCollection AddAppLogic(this IServiceCollection services)
         {
             services.AddScoped<IAvailabilityService, AvailabilityService>();
             services.AddScoped<IReservationBookingService, ReservationBookingService>();
@@ -25,6 +26,9 @@ namespace DinoCars.AppLogic
             // Quote requests (offertes)
             services.AddScoped<IQuoteRequestService, QuoteRequestService>();
             services.AddScoped<IQuoteAdminService, QuoteAdminService>();
+
+            // E-mails to the garage about new requests
+            services.AddScoped<IStaffNotifier, StaffNotifier>();
 
             return services;
         }
