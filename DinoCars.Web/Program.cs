@@ -40,6 +40,10 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
 {
     options.SignIn.RequireConfirmedAccount = true;
 
+    // Identity schema with the passkeys table (AspNetUserPasskeys), needed for Face ID / fingerprint login.
+    // Without this line EF Core treats that table as unused and a migration drops it.
+    options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
+
     // Brute-force protection: 5 wrong passwords = locked for 15 minutes
     options.Lockout.AllowedForNewUsers = true;
     options.Lockout.MaxFailedAccessAttempts = 5;
