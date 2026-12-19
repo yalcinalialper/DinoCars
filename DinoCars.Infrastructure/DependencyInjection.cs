@@ -1,5 +1,6 @@
 ﻿using DinoCars.AppLogic;
 using DinoCars.AppLogic.Listings;
+using DinoCars.AppLogic.Quotes;
 using DinoCars.Infrastructure.Data;
 using DinoCars.Infrastructure.Media;
 using DinoCars.Infrastructure.Repositories;
@@ -32,10 +33,12 @@ namespace DinoCars.Infrastructure
             services.AddSingleton<IImageStorage, LocalImageStorage>();
             services.AddSingleton<IImageProcessor, ImageSharpImageProcessor>();
 
+            // Quote requests (offertes).
+            services.AddScoped<IQuoteRequestRepository, QuoteRequestRepository>();
+
             // GDPR: daily clean-up of customer data older than the retention period.
             services.Configure<DataRetentionOptions>(configuration.GetSection(DataRetentionOptions.SectionName));
             services.AddHostedService<DataRetentionService>();
-
 
             return services;
         }

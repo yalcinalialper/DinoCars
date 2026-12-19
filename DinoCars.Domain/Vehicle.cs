@@ -25,19 +25,7 @@ namespace DinoCars.Domain
             Make = make.Trim();
             Model = model.Trim();
             LicensePlate = LicensePlateFormat.Normalize(licensePlate);
-            Vin = NormalizeVin(vin);
-        }
-
-        private static string? NormalizeVin(string? vin)
-        {
-            if (string.IsNullOrWhiteSpace(vin)) return null;
-
-            var normalized = vin.Replace(" ", "").ToUpperInvariant();
-
-            if (normalized.Length != 17 || normalized.Any(c => c is 'I' or 'O' or 'Q') || !normalized.All(char.IsLetterOrDigit))
-                throw new ArgumentException("A VIN must be 17 letters/digits and cannot contain I, O or Q.", nameof(vin));
-
-            return normalized;
+            Vin = VinFormat.NormalizeOptional(vin);
         }
     }
 }
