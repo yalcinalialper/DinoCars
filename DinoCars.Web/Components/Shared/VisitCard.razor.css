@@ -1,0 +1,107 @@
+/* ===== "Visit us" card (mobile first) ===== */
+.visit-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 1.75rem 1.5rem;
+    border-top: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .10);
+    scroll-margin-top: 88px; /* the "Contact" menu link lands below the sticky header */
+}
+
+.address h2 {
+    display: flex;
+    flex-direction: column;
+    margin: .4rem 0 1.25rem;
+    font-size: clamp(1.6rem, 6.5vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+/* Phones: a big, full-width route button for the thumb */
+.route { width: 100%; }
+
+.contact {
+    display: grid;
+    gap: .15rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem 1rem;
+    min-height: var(--tap);
+    border-bottom: 1px solid var(--border);
+}
+
+.contact li:last-child { border-bottom: none; }
+
+.label {
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+.contact a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.hours {
+    padding: 1.25rem;
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.hours h3 {
+    margin: 0 0 .6rem;
+    font-size: 1rem;
+}
+
+.hours ::deep .opening-hours {
+    max-width: none;
+    font-size: .95rem;
+}
+
+.hours ::deep .opening-hours th,
+.hours ::deep .opening-hours td {
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.hours ::deep .opening-hours tr:last-child th,
+.hours ::deep .opening-hours tr:last-child td {
+    border-bottom: none;
+}
+
+.hours ::deep .closed { color: #b42318; }
+
+/* ===== Tablet and up: route button next to the address, contact rows in a tidy list ===== */
+@media (min-width: 640px) {
+    .visit-card { padding: 2.25rem 2.25rem; }
+
+    .route { width: auto; }
+}
+
+/* ===== Desktop: address left, opening hours right ===== */
+@media (min-width: 960px) {
+    .visit-card {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 3rem;
+        align-items: start;
+        padding: 2.75rem 3rem;
+    }
+
+    .hours { padding: 1.5rem 1.75rem; }
+}

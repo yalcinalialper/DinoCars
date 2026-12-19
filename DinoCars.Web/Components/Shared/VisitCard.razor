@@ -1,0 +1,33 @@
+@* Big "visit us" card on the home page: address, ways to reach us and opening hours in one glance. *@
+
+<section id="contact" class="visit-card" aria-labelledby="visit-title">
+    <div class="address">
+        <p class="eyebrow">Bezoek onze garage</p>
+        <h2 id="visit-title">
+            <span>@GarageInfo.Street</span>
+            <span>@GarageInfo.PostalCode @GarageInfo.City</span>
+        </h2>
+
+        <a class="btn btn-yellow route" href="@GarageInfo.MapsLink" target="_blank" rel="noopener">Route plannen</a>
+
+        <ul class="contact">
+            <li>
+                <span class="label">Telefoon</span>
+                <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>
+            </li>
+            <li>
+                <span class="label">WhatsApp</span>
+                <a href="@WhatsAppLink.Create(GarageInfo.Phone)" target="_blank" rel="noopener">Stuur een bericht</a>
+            </li>
+            <li>
+                <span class="label">E-mail</span>
+                <a href="mailto:@GarageInfo.Email">@GarageInfo.Email</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="hours">
+        <h3>Openingsuren</h3>
+        <OpeningHours />
+    </div>
+</section>
