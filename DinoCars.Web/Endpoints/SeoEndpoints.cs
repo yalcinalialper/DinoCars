@@ -11,7 +11,7 @@ namespace DinoCars.Web.Endpoints
     /// </summary>
     public static class SeoEndpoints
     {
-        private static readonly string[] StaticPages = ["/", "/occasies", "/afspraak", "/privacy"];
+        private static readonly string[] StaticPages = ["/", "/occasies", "/afspraak", "/offerte", "/privacy"];
 
         public static IEndpointRouteBuilder MapSeoEndpoints(this IEndpointRouteBuilder endpoints)
         {

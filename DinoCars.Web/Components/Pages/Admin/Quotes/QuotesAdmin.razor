@@ -1,0 +1,127 @@
+@page "/beheer/offertes"
+@rendermode InteractiveServer
+@inherits ScopedComponentBase
+@attribute [Authorize(Roles = AppRoles.Staff)]
+@using DinoCars.AppLogic.Quotes.Admin
+@using DinoCars.Domain.Exceptions
+@using DinoCars.Domain.Quotes
+@using DinoCars.Infrastructure.Identity
+@using Microsoft.AspNetCore.Authorization
+
+<Seo Title="Offerteaanvragen – Dino Cars" NoIndex="true" />
+
+<section class="container quotes-admin">
+    <div class="title-row">
+        <div>
+            <a class="back" href="beheer">← Beheer</a>
+            <h1>Offerteaanvragen</h1>
+        </div>
+        <button type="button" class="refresh" disabled="@_busy" @onclick="LoadAsync">Vernieuwen</button>
+    </div>
+
+    <nav class="tabs" aria-label="Filter op status">
+        @foreach (var status in Tabs)
+        {
+            <button type="button" class="@(status == _status ? "active" : null)" aria-pressed="@(status == _status)"
+                    disabled="@_busy" @onclick="() => SelectAsync(status)">
+                @QuoteActions.StatusLabel(status)
+                @if (status == QuoteRequestStatus.New && _newCount > 0)
+                {
+                    <span class="count">@_newCount</span>
+                }
+            </button>
+        }
+    </nav>
+
+    <ErrorMessage Message="@_error" />
+
+    @if (_quotes.Count == 0)
+    {
+        <p class="empty">@EmptyText</p>
+    }
+    else
+    {
+        @foreach (var quote in _quotes)
+        {
+            <QuoteRequestCard @key="quote.Id" Quote="quote" Disabled="_busy"
+                              OnAction="action => HandleActionAsync(quote, action)"
+                              OnSaveNote="note => SaveNoteAsync(quote, note)" />
+        }
+    }
+</section>
+
+@code {
+    private static readonly QuoteRequestStatus[] Tabs =
+        [QuoteRequestStatus.New, QuoteRequestStatus.QuoteSent, QuoteRequestStatus.Closed];
+
+    private QuoteRequestStatus _status = QuoteRequestStatus.New;
+    private IReadOnlyList<QuoteRequestOverview> _quotes = [];
+    private int _newCount;
+    private bool _busy;
+    private string? _error;
+
+    private string EmptyText => _status switch
+    {
+        QuoteRequestStatus.New => "Geen nieuwe aanvragen. Alles is beantwoord.",
+        QuoteRequestStatus.QuoteSent => "Geen aanvragen die op antwoord van de klant wachten.",
+        _ => "Nog geen afgesloten aanvragen."
+    };
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task SelectAsync(QuoteRequestStatus status)
+    {
+        _status = status;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _busy = true;
+        try
+        {
+            await RunScopedAsync<IQuoteAdminService>(async admin =>
+            {
+                _quotes = await admin.GetByStatusAsync(_status);
+                _newCount = await admin.CountNewAsync();
+            });
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private Task HandleActionAsync(QuoteRequestOverview quote, QuoteAction action) =>
+        RunAndReloadAsync(admin => action switch
+        {
+            QuoteAction.MarkQuoteSent => admin.MarkQuoteSentAsync(quote.Id),
+            QuoteAction.Close => admin.CloseAsync(quote.Id),
+            QuoteAction.Reopen => admin.ReopenAsync(quote.Id),
+            _ => throw new ArgumentOutOfRangeException(nameof(action))
+        });
+
+    private Task SaveNoteAsync(QuoteRequestOverview quote, string? note) =>
+        RunAndReloadAsync(admin => admin.SaveStaffNoteAsync(quote.Id, note));
+
+    /// <summary>Runs a back-office action with its own DbContext; a domain rule violation is shown at the top.</summary>
+    private async Task RunAndReloadAsync(Func<IQuoteAdminService, Task> action)
+    {
+        _error = null;
+        _busy = true;
+        try
+        {
+            await RunScopedAsync(action);
+        }
+        catch (DomainException ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _busy = false;
+        }
+
+        await LoadAsync();
+    }
+}

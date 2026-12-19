@@ -1,0 +1,86 @@
+@using System.Globalization
+@using DinoCars.AppLogic.Quotes.Admin
+@using DinoCars.Domain.Quotes
+
+@* One quote request: what the customer wants, their car, quick ways to reply, and the next step. *@
+
+<article class="card status-@Quote.Status.ToString().ToLowerInvariant()">
+    <header>
+        <span class="received">@Quote.CreatedLocal.ToString("ddd d MMM · HH:mm", Dutch)</span>
+        <span class="badge">@QuoteActions.StatusLabel(Quote.Status)</span>
+    </header>
+
+    <p class="description">@Quote.Description</p>
+
+    <div class="details">
+        <div>
+            <span class="label">Klant</span>
+            <strong>@Quote.CustomerName</strong>
+            <a href="tel:@Quote.Phone">@Quote.Phone</a>
+            <a href="mailto:@Quote.Email">@Quote.Email</a>
+        </div>
+        <div>
+            <span class="label">Voertuig</span>
+            <strong>@Quote.Vehicle (@Quote.Year)</strong>
+            <span><span class="plate">@Quote.LicensePlate</span> · @Quote.Mileage.ToString("N0", Dutch) km</span>
+            @* One tap selects the whole VIN, to copy it into a parts catalogue. *@
+            <span class="vin" title="Chassisnummer (VIN)">@Quote.Vin</span>
+        </div>
+    </div>
+
+    <label class="note">
+        <span class="label">Interne notitie (niet zichtbaar voor de klant)</span>
+        <textarea @bind="_note" @bind:event="oninput" rows="2" maxlength="@QuoteRequest.MaxStaffNoteLength"
+                  placeholder="bv. Offerte € 450 incl. btw gestuurd op 12/01" disabled="@Disabled"></textarea>
+    </label>
+    @if (NoteChanged)
+    {
+        <button type="button" class="save-note" disabled="@Disabled" @onclick="SaveNoteAsync">Notitie opslaan</button>
+    }
+
+    <footer>
+        @foreach (var action in QuoteActions.AvailableFor(Quote.Status))
+        {
+            <button type="button" class="@(QuoteActions.IsPrimary(action) ? "primary" : null)" disabled="@Disabled"
+                    @onclick="() => OnAction.InvokeAsync(action)">
+                @QuoteActions.Label(action)
+            </button>
+        }
+        <a class="contact whatsapp" href="@WhatsAppLink.Create(Quote.Phone, ReplyMessage)" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="contact" href="@MailLink">E-mail</a>
+    </footer>
+</article>
+
+@code {
+    private static readonly CultureInfo Dutch = new("nl-BE");
+
+    [Parameter, EditorRequired] public QuoteRequestOverview Quote { get; set; } = null!;
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<QuoteAction> OnAction { get; set; }
+    [Parameter] public EventCallback<string?> OnSaveNote { get; set; }
+
+    private QuoteRequestOverview? _shownQuote;
+    private string? _note;
+
+    private bool NoteChanged => (string.IsNullOrWhiteSpace(_note) ? null : _note.Trim()) != Quote.StaffNote;
+
+    private string Subject => $"Offerte {Quote.Vehicle} ({Quote.LicensePlate}) – {GarageInfo.Name}";
+
+    private string ReplyMessage =>
+        $"Hallo {Quote.FirstName}, hier {GarageInfo.Name} over uw offerteaanvraag voor uw {Quote.Vehicle} ({Quote.LicensePlate}).";
+
+    private string MailLink =>
+        $"mailto:{Quote.Email}?subject={Uri.EscapeDataString(Subject)}&body={Uri.EscapeDataString(ReplyMessage + "\n\n")}";
+
+    protected override void OnParametersSet()
+    {
+        // Fresh data after a reload: show its note. The same data again (a re-render): keep what is being typed.
+        if (!ReferenceEquals(_shownQuote, Quote))
+        {
+            _shownQuote = Quote;
+            _note = Quote.StaffNote;
+        }
+    }
+
+    private Task SaveNoteAsync() => OnSaveNote.InvokeAsync(_note);
+}

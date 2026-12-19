@@ -5,6 +5,7 @@
 @using System.Globalization
 @using DinoCars.AppLogic
 @using DinoCars.AppLogic.Availability
+@using DinoCars.AppLogic.Quotes.Admin
 @using DinoCars.AppLogic.Reservations.Admin
 @using DinoCars.Domain.Exceptions
 @using DinoCars.Infrastructure.Identity
@@ -21,6 +22,13 @@
         <h1>Beheer</h1>
         <div class="title-actions">
             <a href="beheer/nieuw" class="btn btn-yellow">+ Nieuwe afspraak</a>
+            <a href="beheer/offertes" class="btn btn-ghost">
+                Offertes
+                @if (_newQuotes > 0)
+                {
+                    <span class="count">@_newQuotes</span>
+                }
+            </a>
             <a href="beheer/occasies" class="btn btn-ghost">Occasies</a>
             <button class="refresh" disabled="@_busy" @onclick="LoadAsync">Vernieuwen</button>
         </div>
@@ -79,6 +87,7 @@
 
     private IReadOnlyList<ReservationOverview> _pending = [];
     private IReadOnlyList<ReservationOverview> _dayReservations = [];
+    private int _newQuotes;
     private DateOnly _today;
     private DateOnly _day;
     private bool _busy;
@@ -103,6 +112,8 @@
                 _pending = await admin.GetPendingAsync();
                 _dayReservations = await admin.GetForDayAsync(_day);
             });
+
+            _newQuotes = await RunScopedAsync<IQuoteAdminService, int>(quotes => quotes.CountNewAsync());
         }
         finally
         {

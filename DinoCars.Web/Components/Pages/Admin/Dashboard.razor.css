@@ -10,8 +10,8 @@
 
 .title-row h1 { margin: 0; font-size: 1.5rem; }
 
-.title-actions { display: flex; gap: .5rem; }
-.title-actions .btn { flex: 1; }
+.title-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.title-actions .btn { flex: 1; gap: .4rem; white-space: nowrap; }
 
 .panel { margin-top: 1.75rem; }
 

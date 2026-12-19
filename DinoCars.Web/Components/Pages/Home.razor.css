@@ -79,6 +79,20 @@
         background: var(--yellow);
     }
 
+.quote-hint {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+}
+
+    .quote-hint a {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--yellow);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+
 /* ===== Values: stacked on phones ===== */
 .values {
     display: flex;
