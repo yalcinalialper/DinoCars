@@ -17,7 +17,23 @@ Work through the sections in order the first time. Afterwards, deploying is just
 - [ ] `DinoCars.Web/appsettings.json` → `Workshop:OpeningHours`: check the opening hours.
 - [ ] Let Dino (or his accountant) read the privacy statement at `/privacy`.
 
-## 2. Create the Azure resources
+## 2. ImageSharp licence key (free)
+
+The photo processing library, ImageSharp 4, refuses **Release** builds without a Six Labors licence key.
+Debug builds only show a warning, so you won't notice it in Visual Studio, but the pipeline and
+*Publish* use Release. Businesses with less than USD 1 million in annual revenue get a free
+*Community* licence:
+
+1. Apply at [licensing.sixlabors.com](https://licensing.sixlabors.com/) in the name of Dino's business
+   (it's application-based, so allow a few days).
+2. GitHub → *Settings → Secrets and variables → Actions → Secrets*: add `SIXLABORS_LICENSE_KEY`.
+3. For a Release build on your own computer, set a user environment variable once (PowerShell):
+   `[Environment]::SetEnvironmentVariable("SixLaborsLicenseKey", "<key>", "User")`, then restart
+   Visual Studio. Never commit the key.
+
+The key is valid for a year; renew it when Six Labors e-mails you, or builds start failing again.
+
+## 3. Create the Azure resources
 
 Create everything in **Dino's** Azure subscription (his business pays and owns it). Give your own
 account the *Contributor* role on the resource group.
@@ -32,9 +48,9 @@ account the *Contributor* role on the resource group.
 3. **Web App**: name e.g. `dinocars` (gives `dinocars.azurewebsites.net`).
    - Publish: *Code*. Runtime stack: **.NET 10**. Operating system: **Linux**. Region: **Belgium Central**.
    - Pricing plan: new Linux plan, **Basic B1**.
-   - Deployment: leave GitHub Actions off here (section 4 does it).
+   - Deployment: leave GitHub Actions off here (section 5 does it).
 
-## 3. Configure the Web App
+## 4. Configure the Web App
 
 **Settings → Configuration → General settings**
 
@@ -63,7 +79,7 @@ account the *Contributor* role on the resource group.
 | `StaffAccount__Password` | A long password (12+ characters). Dino can change it later under Account. |
 | `Notifications__StaffEmail` | Where Dino wants the "new booking / quote" e-mails |
 | `Notifications__SiteUrl` | `https://www.dinocars.be` (or the azurewebsites.net address until the domain works) |
-| `Email__BrevoApiKey` | From section 6 |
+| `Email__BrevoApiKey` | From section 7 |
 | `Email__SenderEmail` | A sender verified in Brevo, e.g. `website@dinocars.be` |
 | `AllowedHosts` | `www.dinocars.be;dinocars.be;dinocars.azurewebsites.net` |
 
@@ -73,7 +89,7 @@ Secrets live only here (they are encrypted at rest), never in the repository.
 uploaded photos are stored in `/home/data/media`. That folder survives deployments and is included in
 App Service's hourly automatic backups.
 
-## 4. Let GitHub deploy (OIDC, no stored passwords)
+## 5. Let GitHub deploy (OIDC, no stored passwords)
 
 1. **Managed identity**: in the Azure portal create a *User assigned managed identity*
    `id-dinocars-github` in `rg-dinocars`.
@@ -93,7 +109,7 @@ App Service's hourly automatic backups.
 5. *Settings → Code security*: turn on **Dependabot alerts** and **security updates**.
    `.github/dependabot.yml` then opens weekly update pull requests.
 
-## 5. First deployment
+## 6. First deployment
 
 1. GitHub → *Actions* → **Build and deploy** → *Run workflow* (or merge something into `master`).
 2. On start-up the app creates the database tables, the service types and the staff account.
@@ -104,7 +120,7 @@ App Service's hourly automatic backups.
 **Rolling back**: GitHub → *Actions* → open the last good run → *Re-run all jobs*. Database migrations
 are not undone automatically, so only add migrations that keep working with the previous code.
 
-## 6. E-mail via Brevo
+## 7. E-mail via Brevo
 
 1. Create a free account at brevo.com in Dino's name.
 2. *Senders, domains & dedicated IPs* → *Domains* → add `dinocars.be` and add the DNS records it shows
@@ -114,7 +130,7 @@ are not undone automatically, so only add migrations that keep working with the 
 
 Without a key the app still works: it only logs that an e-mail would have been sent.
 
-## 7. Domain name and HTTPS
+## 8. Domain name and HTTPS
 
 1. Find out whether Dino already owns `dinocars.be` (registered via Versio since April 2024).
    Otherwise register another name at any .be registrar.
@@ -128,7 +144,7 @@ Without a key the app still works: it only logs that an e-mail would have been s
 vingerafdruk) only once `www.dinocars.be` works; passkeys made on the azurewebsites.net address
 won't work on the real domain. Then add `https://www.dinocars.be/beheer` to his phone's home screen.
 
-## 8. After launch
+## 9. After launch
 
 - **Backups**: Azure SQL keeps 7 days of point-in-time restore; App Service backs up `/home`
   (code and photos) hourly, kept for 30 days.
