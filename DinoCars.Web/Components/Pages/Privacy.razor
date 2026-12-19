@@ -6,7 +6,6 @@
 @*
     Privacy statement (GDPR / AVG).
     This is a solid starting point, not legal advice: let Dino (or his accountant) check it before launch.
-    Before launch: fill in GarageInfo.CompanyNumber (ondernemingsnummer).
 *@
 
 <Seo Title="Privacyverklaring – Dino Cars"
@@ -23,12 +22,9 @@
 
     <h2>Wie zijn wij?</h2>
     <p>
-        @GarageInfo.Name is verantwoordelijk voor de verwerking van uw gegevens.<br />
+        @GarageInfo.Name, eenmanszaak van @GarageInfo.LegalOwner, is verantwoordelijk voor de verwerking van uw gegevens.<br />
         @GarageInfo.Address<br />
-        @if (!string.IsNullOrWhiteSpace(GarageInfo.CompanyNumber))
-        {
-            @:Ondernemingsnummer: @GarageInfo.CompanyNumber<br />
-        }
+        Ondernemings- en btw-nummer: @GarageInfo.CompanyNumber<br />
         <a href="mailto:@GarageInfo.Email">@GarageInfo.Email</a> · <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>
     </p>
 

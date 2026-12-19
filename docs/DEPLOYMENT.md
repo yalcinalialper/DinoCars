@@ -12,8 +12,8 @@ Work through the sections in order the first time. Afterwards, deploying is just
 
 ## 1. Before going live (content)
 
-- [ ] `DinoCars.Web/Helpers/GarageInfo.cs`: check name, phone, e-mail and address, and fill in
-      `CompanyNumber` (ondernemingsnummer, e.g. `BE 0123.456.789`).
+- [ ] `DinoCars.Web/Helpers/GarageInfo.cs`: check name, phone, e-mail and address
+      (company number `BE 1007.395.775` is filled in).
 - [ ] `DinoCars.Web/appsettings.json` → `Workshop:OpeningHours`: check the opening hours.
 - [ ] Let Dino (or his accountant) read the privacy statement at `/privacy`.
 
