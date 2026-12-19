@@ -46,6 +46,10 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     // Without this line EF Core treats that table as unused and a migration drops it.
     options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
 
+    // Keep the key columns of AspNetUserLogins/AspNetUserTokens at the length the database already has
+    // (450). Schema version 3 would otherwise default to 128, and SQL Server can't shrink a primary-key column.
+    options.Stores.MaxLengthForKeys = 450;
+
     // Brute-force protection: 5 wrong passwords = locked for 15 minutes
     options.Lockout.AllowedForNewUsers = true;
     options.Lockout.MaxFailedAccessAttempts = 5;
