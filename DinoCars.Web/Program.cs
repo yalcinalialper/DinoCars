@@ -1,5 +1,6 @@
 using DinoCars.AppLogic;
 using DinoCars.AppLogic.Availability;
+using DinoCars.AppLogic.Quotes;
 using DinoCars.AppLogic.Reservations;
 using DinoCars.Infrastructure;
 using DinoCars.Infrastructure.Data;
@@ -33,6 +34,7 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.Configure<WorkshopOptions>(builder.Configuration.GetSection(WorkshopOptions.SectionName));
 builder.Services.Configure<BookingProtectionOptions>(builder.Configuration.GetSection(BookingProtectionOptions.SectionName));
+builder.Services.Configure<QuoteProtectionOptions>(builder.Configuration.GetSection(QuoteProtectionOptions.SectionName));
 builder.Services.AddApplogic();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 

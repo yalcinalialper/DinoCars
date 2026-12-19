@@ -1,0 +1,160 @@
+@page "/offerte"
+@rendermode InteractiveServer
+@inherits ScopedComponentBase
+@using DinoCars.AppLogic.Quotes
+@using DinoCars.Domain.Exceptions
+@inject IJSRuntime JS
+
+<Seo Title="Offerte aanvragen – Dino Cars, garage in Alken"
+     Description="Vraag vrijblijvend een prijsofferte aan voor onderhoud, herstelling of schade aan uw auto bij Dino Cars in Alken." />
+
+<section class="form-page">
+    @if (_submittedFirstName is not null)
+    {
+        <div class="thanks" role="status">
+            <span class="check" aria-hidden="true">✓</span>
+            <h1>Bedankt, @_submittedFirstName!</h1>
+            <p>
+                We hebben uw aanvraag goed ontvangen. We bekijken wat er moet gebeuren en bezorgen u
+                zo snel mogelijk een prijs per e-mail of telefoon.
+            </p>
+            <p class="hint">Dringend? Bel ons op <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>.</p>
+            <a class="btn btn-yellow" href="/">Terug naar de homepagina</a>
+        </div>
+    }
+    else
+    {
+        <header class="form-page-header">
+            <h1>Offerte aanvragen</h1>
+            <p>Vertel ons wat er moet gebeuren. U krijgt vrijblijvend een prijs, zonder verrassingen.</p>
+        </header>
+
+        <EditForm Model="_form" OnValidSubmit="SubmitAsync">
+            <DataAnnotationsValidator />
+
+            <div class="step">
+                <h2><span>1</span> Wat moet er gebeuren?</h2>
+                <label class="field">
+                    Omschrijving
+                    <InputTextArea @bind-Value="_form.Description" rows="5"
+                                   placeholder="bv. Grote onderhoudsbeurt, remblokken vooraan vervangen, deuk in de achterdeur…" />
+                    <ValidationMessage For="() => _form.Description" />
+                </label>
+            </div>
+
+            <div class="step">
+                <h2><span>2</span> Uw voertuig</h2>
+                <div class="grid">
+                    <label class="field">Merk
+                        <InputText @bind-Value="_form.Make" placeholder="bv. Volkswagen" />
+                        <ValidationMessage For="() => _form.Make" />
+                    </label>
+                    <label class="field">Model
+                        <InputText @bind-Value="_form.Model" placeholder="bv. Golf" />
+                        <ValidationMessage For="() => _form.Model" />
+                    </label>
+                    <label class="field">Bouwjaar
+                        <InputNumber @bind-Value="_form.Year" inputmode="numeric" />
+                        <ValidationMessage For="() => _form.Year" />
+                    </label>
+                    <label class="field">Kilometerstand
+                        <InputNumber @bind-Value="_form.Mileage" inputmode="numeric" />
+                        <ValidationMessage For="() => _form.Mileage" />
+                    </label>
+                    <label class="field">Nummerplaat
+                        <InputText @bind-Value="_form.LicensePlate" placeholder="1-ABC-123" />
+                        <ValidationMessage For="() => _form.LicensePlate" />
+                    </label>
+                    <label class="field">Chassisnummer (VIN)
+                        <InputText @bind-Value="_form.Vin" autocapitalize="characters" autocomplete="off"
+                                   spellcheck="false" maxlength="25" />
+                        <ValidationMessage For="() => _form.Vin" />
+                    </label>
+                </div>
+                <p class="vin-help">
+                    Het chassisnummer (17 tekens) staat op uw inschrijvingsbewijs in vak <strong>E</strong>,
+                    of onderaan de voorruit aan de bestuurderskant. We hebben het nodig om de juiste onderdelen en prijzen op te zoeken.
+                </p>
+            </div>
+
+            <div class="step">
+                <h2><span>3</span> Uw gegevens</h2>
+                <div class="grid">
+                    <label class="field">Voornaam
+                        <InputText @bind-Value="_form.FirstName" autocomplete="given-name" />
+                        <ValidationMessage For="() => _form.FirstName" />
+                    </label>
+                    <label class="field">Achternaam
+                        <InputText @bind-Value="_form.LastName" autocomplete="family-name" />
+                        <ValidationMessage For="() => _form.LastName" />
+                    </label>
+                    <label class="field">Telefoon
+                        <InputText @bind-Value="_form.Phone" type="tel" autocomplete="tel" placeholder="0491 23 45 67" />
+                        <ValidationMessage For="() => _form.Phone" />
+                    </label>
+                    <label class="field">E-mail
+                        <InputText @bind-Value="_form.Email" type="email" autocomplete="email" />
+                        <ValidationMessage For="() => _form.Email" />
+                    </label>
+                </div>
+            </div>
+
+            @* Honeypot against spam bots: invisible for visitors and skipped by screen readers and the Tab key *@
+            <div class="hp-field" aria-hidden="true">
+                <label>
+                    Website
+                    <InputText @bind-Value="_form.Website" tabindex="-1" autocomplete="off" />
+                </label>
+            </div>
+
+            <ErrorMessage Message="@_errorMessage" />
+
+            <button type="submit" class="btn-submit" disabled="@_submitting">
+                @(_submitting ? "Bezig…" : "Offerte aanvragen")
+            </button>
+            <p class="hint">
+                We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren.
+                Meer info in onze <a href="privacy">privacyverklaring</a>.
+            </p>
+        </EditForm>
+    }
+</section>
+
+@code {
+    private readonly QuoteRequestForm _form = new();
+    private readonly FormSpamGuard _spamGuard = new();
+    private bool _submitting;
+    private string? _errorMessage;
+    private string? _submittedFirstName;
+
+    private async Task SubmitAsync()
+    {
+        _errorMessage = null;
+
+        if (_spamGuard.LooksLikeBot(_form.Website))
+        {
+            _errorMessage = FormSpamGuard.RejectionMessage;
+            return;
+        }
+
+        var details = _form.ToDetails();
+
+        _submitting = true;
+        try
+        {
+            await RunScopedAsync<IQuoteRequestService>(quotes => quotes.SubmitAsync(details));
+            _submittedFirstName = details.FirstName.Trim();
+
+            // The button was at the bottom of a long form; show the confirmation from the top.
+            await JS.InvokeVoidAsync("scrollTo", 0, 0);
+        }
+        catch (DomainException ex)
+        {
+            _errorMessage = ex.Message;
+        }
+        finally
+        {
+            _submitting = false;
+        }
+    }
+}

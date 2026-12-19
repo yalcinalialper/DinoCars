@@ -1,0 +1,187 @@
+/* ===== Quote request card (mobile first) ===== */
+.card {
+    margin-bottom: .75rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid #cfcfcf;
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: .925rem;
+}
+
+.status-new { border-left-color: var(--yellow); }
+.status-quotesent { border-left-color: #12b76a; }
+.status-closed { border-left-color: #98a2b3; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+
+.received { color: var(--muted); font-size: .85rem; }
+
+.badge {
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    background: #f2f2f2;
+    color: var(--ink);
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-new .badge { background: #fff4cc; }
+.status-quotesent .badge { background: #d1fadf; color: #05603a; }
+
+/* What the customer wants comes first: that's what the garage prices. */
+.description {
+    margin: 0 0 1rem;
+    padding: .7rem .85rem;
+    border-radius: 6px;
+    background: #fffaeb;
+    color: #3d3100;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+/* Phones: customer and vehicle stacked */
+.details {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .9rem;
+}
+
+.details > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .15rem;
+}
+
+.label {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.details a {
+    padding: .15rem 0; /* easier to tap */
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+.plate {
+    padding: 0 .35rem;
+    border: 1px solid #d6d6d6;
+    border-radius: 4px;
+    background: #fafafa;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vin {
+    margin-top: .2rem;
+    padding: .2rem .45rem;
+    border-radius: 4px;
+    background: #f2f2f2;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .85rem;
+    letter-spacing: .04em;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+/* ----- Internal note ----- */
+.note {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    margin-top: 1rem;
+}
+
+.note textarea {
+    width: 100%;
+    min-height: var(--tap);
+    padding: .55rem .7rem;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem; /* stops iPhones from zooming in */
+    resize: vertical;
+}
+
+.note textarea:focus {
+    outline: none;
+    border-color: var(--black);
+    box-shadow: 0 0 0 3px rgba(255, 196, 0, .35);
+}
+
+.save-note {
+    margin-top: .5rem;
+    min-height: 36px;
+    padding: 0 .85rem;
+    border: 1px solid var(--black);
+    border-radius: 8px;
+    background: var(--black);
+    color: #fff;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ----- Actions: phones get two per row ----- */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+footer button, .contact {
+    display: inline-flex;
+    flex: 1 1 calc(50% - .25rem);
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    padding: 0 .95rem;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+}
+
+footer button:disabled, .save-note:disabled { opacity: .5; cursor: default; }
+
+.primary { border-color: var(--yellow); background: var(--yellow); color: var(--black); }
+
+.whatsapp { border-color: #25d366; background: #25d366; color: #fff; }
+
+@media (hover: hover) {
+    footer button:hover:not(:disabled), .contact:hover { border-color: var(--black); }
+    .primary:hover:not(:disabled) { background: var(--yellow-hover); border-color: var(--yellow-hover); }
+    .whatsapp:hover { background: #1ebe5b; border-color: #1ebe5b; color: #fff; }
+}
+
+/* ===== Tablet and up ===== */
+@media (min-width: 640px) {
+    .card { padding: 1.1rem 1.25rem; }
+
+    .details { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    footer button, .contact { flex: 0 0 auto; }
+}

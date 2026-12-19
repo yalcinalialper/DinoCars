@@ -13,6 +13,11 @@
     </div>
 </section>
 
+@* Overlaps the bottom of the hero, so the address is visible straight away. *@
+<div class="visit container">
+    <VisitCard />
+</div>
+
 <section id="diensten" class="section">
     <div class="container">
         <p class="eyebrow">Wat we doen</p>
@@ -24,6 +29,8 @@
                 <li class="service">@service</li>
             }
         </ul>
+
+        <p class="quote-hint">Eerst weten wat het kost? <a href="offerte">Vraag vrijblijvend een offerte aan</a>.</p>
     </div>
 </section>
 
@@ -34,18 +41,6 @@
             <li>Transparant</li>
             <li>Betaalbaar</li>
         </ul>
-    </div>
-</section>
-
-<section class="section">
-    <div class="container">
-        <div class="cta-band">
-            <h2>Liever even bellen?</h2>
-            <p>
-                Bel ons op <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a> of stuur een bericht via
-                <a href="@WhatsAppLink.Create(GarageInfo.Phone)" target="_blank" rel="noopener">WhatsApp</a>.
-            </p>
-        </div>
     </div>
 </section>
 

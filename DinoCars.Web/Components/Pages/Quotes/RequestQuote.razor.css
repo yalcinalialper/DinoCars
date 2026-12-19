@@ -1,0 +1,60 @@
+/* ===== Quote request page (mobile first; layout comes from .form-page in app.css) ===== */
+.vin-help {
+    margin: .9rem 0 0;
+    padding: .7rem .85rem;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.vin-help strong { color: var(--ink); }
+
+.hint a,
+.thanks a:not(.btn) {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* ----- Confirmation after sending ----- */
+.thanks {
+    padding: 2rem 1.5rem;
+    border-top: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .06);
+    text-align: center;
+}
+
+.check {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: .75rem;
+    border-radius: 50%;
+    background: var(--black);
+    color: var(--yellow);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.thanks h1 { margin: 0 0 .6rem; font-size: 1.5rem; }
+
+.thanks p {
+    max-width: 480px;
+    margin: 0 auto .75rem;
+    color: var(--muted);
+}
+
+.thanks .btn { margin-top: .75rem; }
+
+@media (min-width: 640px) {
+    .thanks { padding: 2.75rem 2.5rem; }
+    .thanks h1 { font-size: 1.75rem; }
+}

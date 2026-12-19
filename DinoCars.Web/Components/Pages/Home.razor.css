@@ -1,6 +1,6 @@
 /* ===== Hero (mobile first) ===== */
 .hero {
-    padding: 2.5rem 0 2.25rem;
+    padding: 2.5rem 0 4rem; /* extra room at the bottom: the visit card overlaps it */
     background: var(--black);
     color: #fff;
 }
@@ -25,6 +25,12 @@
     margin: 0;
     font-size: 1rem;
     color: rgba(255, 255, 255, .75);
+}
+
+/* ===== Visit card, pulled up over the hero ===== */
+.visit {
+    position: relative;
+    margin-top: -2.5rem;
 }
 
 /* ===== Sections ===== */
@@ -73,6 +79,20 @@
         background: var(--yellow);
     }
 
+.quote-hint {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+}
+
+    .quote-hint a {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--yellow);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+
 /* ===== Values: stacked on phones ===== */
 .values {
     display: flex;
@@ -88,38 +108,14 @@
     text-align: center;
 }
 
-/* ===== Call-to-action band ===== */
-.cta-band {
-    padding: 1.5rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--yellow);
-    border-radius: var(--radius);
-    background: var(--surface);
-}
-
-    .cta-band h2 {
-        margin: 0 0 .5rem;
-        font-size: 1.3rem;
-    }
-
-    .cta-band p {
-        margin: 0;
-        color: var(--muted);
-    }
-
-        .cta-band p a {
-            color: var(--ink);
-            font-weight: 600;
-            text-decoration: underline;
-            text-decoration-color: var(--yellow);
-            text-decoration-thickness: 2px;
-            text-underline-offset: 3px;
-        }
-
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
     .hero {
-        padding: 3.5rem 0 3.25rem;
+        padding: 3.5rem 0 5.5rem;
+    }
+
+    .visit {
+        margin-top: -3.5rem;
     }
 
     .lead {
@@ -158,19 +154,16 @@
             color: rgba(255, 255, 255, .35);
         }
 
-    .cta-band {
-        padding: 1.75rem 2rem;
-    }
-
-        .cta-band h2 {
-            font-size: 1.5rem;
-        }
 }
 
 /* ===== Desktop and up ===== */
 @media (min-width: 960px) {
     .hero {
-        padding: 4rem 0 3.75rem;
+        padding: 4rem 0 6.5rem;
+    }
+
+    .visit {
+        margin-top: -4rem;
     }
 
     .section {

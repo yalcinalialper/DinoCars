@@ -11,8 +11,8 @@
 <Seo Title="Afspraak maken – Dino Cars, garage in Alken"
      Description="Plan online uw onderhoud, olie verversen, airco, remmen, banden of diagnose bij Dino Cars in Alken. Kies zelf een dag en uur." />
 
-<section class="booking">
-    <header class="booking-hero">
+<section class="form-page">
+    <header class="form-page-header">
         <h1>Afspraak maken</h1>
         <p>Uw auto in goede handen!</p>
     </header>
@@ -91,7 +91,7 @@
             <div class="error">@_errorMessage</div>
         }
 
-        <button type="submit" class="submit" disabled="@_submitting">
+        <button type="submit" class="btn-submit" disabled="@_submitting">
             @(_submitting ? "Bezig…" : "Afspraak aanvragen")
         </button>
         <p class="hint">De garage bekijkt uw aanvraag en bevestigt ze zo snel mogelijk.</p>
@@ -110,9 +110,7 @@
     private bool _submitting;
     private string? _errorMessage;
 
-    // Anti-spam: nobody fills in this whole form within a few seconds, bots do.
-    private static readonly TimeSpan MinimumTimeToFillIn = TimeSpan.FromSeconds(3);
-    private readonly DateTime _formShownAtUtc = DateTime.UtcNow;
+    private readonly FormSpamGuard _spamGuard = new();
 
     private bool RequiresNotes => _selected.Any(s => s.Code == ServiceType.OtherCode);
 
@@ -120,10 +118,9 @@
     {
         _errorMessage = null;
 
-        // Looks like a bot: hidden field filled in, or the form was sent suspiciously fast.
-        if (!string.IsNullOrEmpty(_form.Website) || DateTime.UtcNow - _formShownAtUtc < MinimumTimeToFillIn)
+        if (_spamGuard.LooksLikeBot(_form.Website))
         {
-            _errorMessage = "Er ging iets mis bij het versturen. Probeer het opnieuw of bel ons even.";
+            _errorMessage = FormSpamGuard.RejectionMessage;
             return;
         }
 

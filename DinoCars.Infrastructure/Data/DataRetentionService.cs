@@ -19,9 +19,16 @@ namespace DinoCars.Infrastructure.Data
         /// Must match the period mentioned in the privacy statement.
         /// </summary>
         public int RetentionYears { get; set; } = 3;
+
+        /// <summary>
+        /// Quote requests without any change in this many months are deleted. A quote is only useful for a
+        /// short time; customers who go ahead become regular customers through an appointment.
+        /// Must match the period mentioned in the privacy statement.
+        /// </summary>
+        public int QuoteRequestRetentionMonths { get; set; } = 12;
     }
 
-    /// <summary>Runs once a day and removes customer data that is older than the retention period.</summary>
+    /// <summary>Runs once a day and removes personal data that is older than its retention period.</summary>
     internal sealed class DataRetentionService(
         IServiceScopeFactory scopeFactory,
         IOptions<DataRetentionOptions> options,
@@ -59,10 +66,16 @@ namespace DinoCars.Infrastructure.Data
         {
             await using var scope = scopeFactory.CreateAsyncScope();
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-            var clock = scope.ServiceProvider.GetRequiredService<IClock>();
+            var nowUtc = scope.ServiceProvider.GetRequiredService<IClock>().UtcNow;
 
+            await DeleteStaleCustomersAsync(context, nowUtc, cancellationToken);
+            await DeleteOldQuoteRequestsAsync(context, nowUtc, cancellationToken);
+        }
+
+        private async Task DeleteStaleCustomersAsync(ApplicationDbContext context, DateTime nowUtc, CancellationToken cancellationToken)
+        {
             var retentionYears = options.Value.RetentionYears;
-            var cutoffUtc = clock.UtcNow.AddYears(-retentionYears);
+            var cutoffUtc = nowUtc.AddYears(-retentionYears);
 
             // Customers that are older than the cut-off and have no appointment that ended after it.
             var staleCustomerIds = await context.Customers
@@ -92,6 +105,23 @@ namespace DinoCars.Infrastructure.Data
             logger.LogInformation(
                 "Data retention: deleted {Count} customer(s) without appointments in the last {Years} years.",
                 staleCustomerIds.Count, retentionYears);
+        }
+
+        private async Task DeleteOldQuoteRequestsAsync(ApplicationDbContext context, DateTime nowUtc, CancellationToken cancellationToken)
+        {
+            var retentionMonths = options.Value.QuoteRequestRetentionMonths;
+            var cutoffUtc = nowUtc.AddMonths(-retentionMonths);
+
+            var deleted = await context.QuoteRequests
+                .Where(q => q.UpdatedAtUtc < cutoffUtc)
+                .ExecuteDeleteAsync(cancellationToken);
+
+            if (deleted > 0)
+            {
+                logger.LogInformation(
+                    "Data retention: deleted {Count} quote request(s) without changes in the last {Months} months.",
+                    deleted, retentionMonths);
+            }
         }
     }
 }
