@@ -1,17 +1,16 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @layout DinoCars.Web.Components.Layout.MainLayout
 
-<h1>Manage your account</h1>
+@* Layout of the staff "Account & beveiliging" pages: menu on the left (desktop) or on top (phone). *@
 
-<div>
-    <h2>Change your account settings</h2>
-    <hr />
-    <div class="row">
-        <div class="col-lg-3">
-            <ManageNavMenu />
-        </div>
-        <div class="col-lg-9">
+<section class="container account">
+    <a class="back" href="beheer">← Beheer</a>
+    <h1>Account &amp; beveiliging</h1>
+
+    <div class="account-layout">
+        <ManageNavMenu />
+        <div class="account-body">
             @Body
         </div>
     </div>
-</div>
+</section>

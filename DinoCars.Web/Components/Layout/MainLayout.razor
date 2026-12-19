@@ -19,6 +19,7 @@
 
             <AuthorizeView Roles="@AppRoles.Staff">
                 <NavLink href="beheer">Beheer</NavLink>
+                <NavLink href="Account/Manage">Account</NavLink>
             </AuthorizeView>
 
             <AuthorizeView>
@@ -64,7 +65,8 @@
     </div>
 
     <div class="container footer-bottom">
-        © @DateTime.Now.Year @GarageInfo.Name · <a href="privacy">Privacy</a> · <a href="Account/Login">Login personeel</a>
+        @* No staff login link on purpose: staff go to /beheer directly (bookmark or home-screen icon). *@
+        © @DateTime.Now.Year @GarageInfo.Name · <a href="privacy">Privacy</a>
     </div>
 </footer>
 

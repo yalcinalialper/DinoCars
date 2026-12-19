@@ -9,40 +9,32 @@
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<LoginWith2fa> Logger
 
-<PageTitle>Two-factor authentication</PageTitle>
+<AuthCard Title="Code invoeren" Intro="Open uw authenticator-app en vul de code van 6 cijfers in.">
+    <StatusMessage Message="@message" />
 
-<h1>Two-factor authentication</h1>
-<hr />
-<StatusMessage Message="@message" />
-<p>Your login is protected with an authenticator app. Enter your authenticator code below.</p>
-<div class="row">
-    <div class="col-md-4">
-        <EditForm Model="Input" FormName="login-with-2fa" OnValidSubmit="OnValidSubmitAsync" method="post">
-            <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
-            <input type="hidden" name="RememberMe" value="@RememberMe" />
-            <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.TwoFactorCode" id="Input.TwoFactorCode" class="form-control" autocomplete="off" />
-                <label for="Input.TwoFactorCode" class="form-label">Authenticator code</label>
-                <ValidationMessage For="() => Input.TwoFactorCode" class="text-danger" />
-            </div>
-            <div class="checkbox mb-3">
-                <label for="remember-machine" class="form-label">
-                    <InputCheckbox @bind-Value="Input.RememberMachine" />
-                    Remember this machine
-                </label>
-            </div>
-            <div>
-                <button type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
-            </div>
-        </EditForm>
-    </div>
-</div>
-<p>
-    Don't have access to your authenticator device? You can
-    <a href="Account/LoginWithRecoveryCode?ReturnUrl=@ReturnUrl">log in with a recovery code</a>.
-</p>
+    <EditForm Model="Input" FormName="login-with-2fa" OnValidSubmit="OnValidSubmitAsync" method="post">
+        <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
+        <input type="hidden" name="RememberMe" value="@RememberMe" />
+        <DataAnnotationsValidator />
+
+        <label class="field">
+            Code
+            <InputText @bind-Value="Input.TwoFactorCode" inputmode="numeric" autocomplete="one-time-code" />
+            <ValidationMessage For="() => Input.TwoFactorCode" />
+        </label>
+
+        <label class="remember">
+            <InputCheckbox @bind-Value="Input.RememberMachine" />
+            Dit toestel onthouden
+        </label>
+
+        <button type="submit" class="btn btn-yellow">Inloggen</button>
+    </EditForm>
+
+    <p class="card-footer">
+        Geen toegang tot uw app? <a href="@($"Account/LoginWithRecoveryCode?ReturnUrl={Uri.EscapeDataString(ReturnUrl ?? "")}")">Log in met een herstelcode</a>.
+    </p>
+</AuthCard>
 
 @code {
     private string? message;
@@ -61,9 +53,15 @@
     {
         Input ??= new();
 
-        // Ensure the user has gone through the username & password screen first
-        user = await SignInManager.GetTwoFactorAuthenticationUserAsync() ??
-            throw new InvalidOperationException("Unable to load two-factor authentication user.");
+        // Only reachable after a correct password; opened directly, it sends you back to the login page.
+        var twoFactorUser = await SignInManager.GetTwoFactorAuthenticationUserAsync();
+        if (twoFactorUser is null)
+        {
+            RedirectManager.RedirectTo("Account/Login");
+            return;
+        }
+
+        user = twoFactorUser;
     }
 
     private async Task OnValidSubmitAsync()
@@ -85,19 +83,16 @@
         else
         {
             Logger.LogWarning("Invalid authenticator code entered for user with ID '{UserId}'.", userId);
-            message = "Error: Invalid authenticator code.";
+            message = $"{StatusMessage.ErrorPrefix} deze code klopt niet. Controleer de code in uw app en probeer opnieuw.";
         }
     }
 
     private sealed class InputModel
     {
-        [Required]
-        [StringLength(7, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
-        [DataType(DataType.Text)]
-        [Display(Name = "Authenticator code")]
+        [Required(ErrorMessage = "Vul de code uit uw app in.")]
+        [StringLength(7, MinimumLength = 6, ErrorMessage = "De code bestaat uit 6 cijfers.")]
         public string? TwoFactorCode { get; set; }
 
-        [Display(Name = "Remember this machine")]
         public bool RememberMachine { get; set; }
     }
 }

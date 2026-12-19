@@ -1,0 +1,40 @@
+.security-list {
+    display: grid;
+    gap: .6rem;
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Phones: text above, button below */
+.security-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid #cfcfcf;
+    border-radius: 8px;
+}
+
+.security-list li.ok { border-left-color: #12b76a; }
+.security-list li.todo { border-left-color: var(--yellow); }
+
+.security-list div {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.security-list span { color: var(--muted); font-size: .875rem; }
+
+@media (min-width: 640px) {
+    .security-list li {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .security-list .btn { flex-shrink: 0; }
+}

@@ -1,0 +1,30 @@
+.passkeys {
+    display: grid;
+    gap: .6rem;
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Phones: name above, buttons below */
+.passkeys li {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.passkeys div { display: flex; flex-direction: column; gap: .15rem; }
+.passkeys span { color: var(--muted); font-size: .85rem; }
+
+.passkeys form { display: flex; flex-wrap: wrap; gap: .5rem; }
+.passkeys form .btn { flex: 1; }
+
+.add-passkey { margin-top: 1.25rem; }
+
+@media (min-width: 640px) {
+    .passkeys li { flex-direction: row; justify-content: space-between; align-items: center; }
+    .passkeys form .btn { flex: 0 0 auto; }
+}

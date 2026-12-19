@@ -1,8 +1,6 @@
-﻿@page "/Account/Lockout"
+@page "/Account/Lockout"
 
-<PageTitle>Account vergrendeld – Dino Cars</PageTitle>
-
-<section class="container" style="padding: 4rem 1.25rem; max-width: 520px;">
-    <h1>Account tijdelijk vergrendeld</h1>
-    <p class="hint">Te veel mislukte inlogpogingen. Probeer het binnen 15 minuten opnieuw.</p>
-</section>
+<AuthCard Title="Account tijdelijk vergrendeld"
+          Intro="Er werd te vaak een verkeerd wachtwoord of een verkeerde code ingegeven. Ter beveiliging is dit account 15 minuten vergrendeld.">
+    <p class="card-footer">Was u dit niet? Wijzig na het inloggen uw wachtwoord en laat het de beheerder weten.</p>
+</AuthCard>

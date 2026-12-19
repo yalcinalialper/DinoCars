@@ -8,25 +8,24 @@
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<ResetAuthenticator> Logger
 
-<PageTitle>Reset authenticator key</PageTitle>
+<PageTitle>Nieuwe sleutel – Dino Cars</PageTitle>
 
 <StatusMessage />
-<h3>Reset authenticator key</h3>
-<div class="alert alert-warning" role="alert">
-    <p>
-        <span class="glyphicon glyphicon-warning-sign"></span>
-        <strong>If you reset your authenticator key your authenticator app will not work until you reconfigure it.</strong>
-    </p>
-    <p>
-        This process disables 2FA until you verify your authenticator app.
-        If you do not complete your authenticator app configuration you may lose access to your account.
-    </p>
+
+<h2>Nieuwe sleutel voor uw authenticator-app</h2>
+<p>Gebruik dit wanneer u een nieuwe gsm heeft, of denkt dat iemand anders uw app-sleutel kent.</p>
+
+<div class="notice notice-warning" role="alert">
+    De code in uw huidige app werkt daarna niet meer, en tweestapsverificatie gaat uit tot u de app
+    opnieuw instelt. Doe dat meteen op de volgende pagina.
 </div>
-<div>
+
+<div class="actions">
     <form @formname="reset-authenticator" @onsubmit="OnSubmitAsync" method="post">
         <AntiforgeryToken />
-        <button class="btn btn-danger" type="submit">Reset authenticator key</button>
+        <button class="btn btn-danger" type="submit">Nieuwe sleutel maken</button>
     </form>
+    <a class="btn btn-ghost" href="Account/Manage/TwoFactorAuthentication">Annuleren</a>
 </div>
 
 @code {
@@ -51,7 +50,7 @@
 
         RedirectManager.RedirectToWithStatus(
             "Account/Manage/EnableAuthenticator",
-            "Your authenticator app key has been reset, you will need to configure your authenticator app using the new key.",
+            "Er is een nieuwe sleutel gemaakt. Stel uw authenticator-app nu opnieuw in.",
             HttpContext);
     }
 }

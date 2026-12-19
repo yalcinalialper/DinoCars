@@ -1,0 +1,65 @@
+/* ===== Staff account pages (mobile first) ===== */
+.account {
+    max-width: 960px;
+    padding-top: 1.25rem;
+    padding-bottom: 3rem;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--muted);
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+.account h1 { margin: 0 0 1rem; font-size: 1.5rem; }
+
+.account-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.account-body {
+    padding: 1.25rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+/* The pages' own content */
+.account-body ::deep h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.account-body ::deep h3 { margin: 1.75rem 0 .5rem; font-size: 1rem; }
+.account-body ::deep p { color: var(--muted); }
+.account-body ::deep .field { margin-bottom: 1rem; max-width: 420px; }
+.account-body ::deep .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.account-body ::deep .actions form { display: contents; }
+
+.account-body ::deep a:not(.btn) {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .back:hover { color: var(--ink); }
+}
+
+/* ===== Desktop: menu on the left ===== */
+@media (min-width: 768px) {
+    .account { padding-top: 2rem; }
+    .account h1 { font-size: 1.75rem; margin-bottom: 1.5rem; }
+
+    .account-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .account-body { padding: 1.75rem 2rem; }
+}

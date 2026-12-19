@@ -1,12 +1,21 @@
-﻿@if (!string.IsNullOrEmpty(DisplayMessage))
+@* A message after an account action. Messages that start with "Fout:" are shown as an error. *@
+
+@if (!string.IsNullOrEmpty(DisplayMessage))
 {
-    var statusMessageClass = DisplayMessage.StartsWith("Error") ? "danger" : "success";
-    <div class="alert alert-@statusMessageClass" role="alert">
-        @DisplayMessage
-    </div>
+    if (IsError)
+    {
+        <div class="error" role="alert">@DisplayMessage[ErrorPrefix.Length..].Trim()</div>
+    }
+    else
+    {
+        <div class="notice notice-success" role="status">@DisplayMessage</div>
+    }
 }
 
 @code {
+    /// <summary>Prefix for error messages, e.g. "Fout: de code is ongeldig."</summary>
+    public const string ErrorPrefix = "Fout:";
+
     private string? messageFromCookie;
 
     [Parameter]
@@ -16,6 +25,8 @@
     private HttpContext HttpContext { get; set; } = default!;
 
     private string? DisplayMessage => Message ?? messageFromCookie;
+
+    private bool IsError => DisplayMessage!.StartsWith(ErrorPrefix, StringComparison.Ordinal);
 
     protected override void OnInitialized()
     {

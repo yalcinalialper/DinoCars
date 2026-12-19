@@ -9,7 +9,7 @@ using DinoCars.Infrastructure.Media;
 using DinoCars.Web.Components;
 using DinoCars.Web.Components.Account;
 using DinoCars.Web.Endpoints;
-using System.Threading.RateLimiting;
+using DinoCars.Web.Security;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -42,6 +42,10 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
 {
     options.SignIn.RequireConfirmedAccount = true;
 
+    // Identity schema with the passkeys table (AspNetUserPasskeys), needed for Face ID / fingerprint login.
+    // Without this line EF Core treats that table as unused and a migration drops it.
+    options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
+
     // Brute-force protection: 5 wrong passwords = locked for 15 minutes
     options.Lockout.AllowedForNewUsers = true;
     options.Lockout.MaxFailedAccessAttempts = 5;
@@ -53,7 +57,8 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddSignInManager()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddErrorDescriber<DutchIdentityErrorDescriber>();
 
 builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
 
@@ -66,22 +71,8 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.KnownProxies.Clear();
 });
 
-// Rate limiting: each visitor (IP address) may make at most 300 requests per minute.
-// A normal visit uses a few dozen, so only floods and bots notice this limit.
-// (300 and not lower, because on mobile networks many people can share one IP address.)
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
-        RateLimitPartition.GetFixedWindowLimiter(
-            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-            factory: _ => new FixedWindowRateLimiterOptions
-            {
-                PermitLimit = 300,
-                Window = TimeSpan.FromMinutes(1),
-                QueueLimit = 0
-            }));
-});
+// Rate limiting per visitor: one limit for the whole site, a strict one for sign-in attempts.
+builder.Services.AddSiteRateLimiting();
 
 var app = builder.Build();
 
