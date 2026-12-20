@@ -25,9 +25,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # ImageSharp 4 refuses Release builds without a Six Labors licence key (free Community licence
-      # for businesses under USD 1M revenue). MSBuild reads this environment variable as a property.
-      SixLaborsLicenseKey: ${{ secrets.SIXLABORS_LICENSE_KEY }}
+      # ImageSharp 4 refuses Release builds without a Six Labors licence (free Community licence for
+      # businesses under USD 1M revenue). The secret holds the complete contents of sixlabors.lic;
+      # DinoCars.Infrastructure.csproj passes it on as SixLaborsLicenseKey.
+      SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
     steps:
       # Actions are pinned to a commit, so a hijacked tag can't run other code here. Dependabot updates them.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

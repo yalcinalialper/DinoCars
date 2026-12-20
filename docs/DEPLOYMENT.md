@@ -17,21 +17,23 @@ Work through the sections in order the first time. Afterwards, deploying is just
 - [ ] `DinoCars.Web/appsettings.json` → `Workshop:OpeningHours`: check the opening hours.
 - [ ] Let Dino (or his accountant) read the privacy statement at `/privacy`.
 
-## 2. ImageSharp licence key (free)
+## 2. ImageSharp licence (free)
 
-The photo processing library, ImageSharp 4, refuses **Release** builds without a Six Labors licence key.
+The photo processing library, ImageSharp 4, refuses **Release** builds without a Six Labors licence.
 Debug builds only show a warning, so you won't notice it in Visual Studio, but the pipeline and
-*Publish* use Release. Businesses with less than USD 1 million in annual revenue get a free
-*Community* licence:
+*Publish* use Release.
 
-1. Apply at [licensing.sixlabors.com](https://licensing.sixlabors.com/) in the name of Dino's business
-   (it's application-based, so allow a few days).
-2. GitHub → *Settings → Secrets and variables → Actions → Secrets*: add `SIXLABORS_LICENSE_KEY`.
-3. For a Release build on your own computer, set a user environment variable once (PowerShell):
-   `[Environment]::SetEnvironmentVariable("SixLaborsLicenseKey", "<key>", "User")`, then restart
-   Visual Studio. Never commit the key.
+Dino Cars has a free **Community** licence (sole proprietorship, under USD 1 million revenue),
+valid until **19 March 2028**. Six Labors e-mailed it as a file, `sixlabors.lic`.
 
-The key is valid for a year; renew it when Six Labors e-mails you, or builds start failing again.
+- **Your computer:** put `sixlabors.lic` in the `DinoCars.Infrastructure` folder. It's in `.gitignore`,
+  so it can't be committed.
+- **GitHub:** *Settings → Secrets and variables → Actions → Secrets* → `SIXLABORS_LICENSE_KEY` =
+  the **complete contents** of `sixlabors.lic` (open it in Notepad, copy everything). Not just the ID
+  from the e-mail.
+- **Renewal:** in the last 90 days before it expires (from about 19 December 2027), submit the form at
+  [licensing.sixlabors.com](https://licensing.sixlabors.com/) again **with the same e-mail address**,
+  then replace the file and the secret.
 
 ## 3. Create the Azure resources
 
