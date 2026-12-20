@@ -363,3 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 # Uploaded photos (car listings) - never commit customer/business uploads
 App_Data/
+
+# Six Labors (ImageSharp) licence: never commit it, CI uses the SIXLABORS_LICENSE_KEY secret
+sixlabors.lic

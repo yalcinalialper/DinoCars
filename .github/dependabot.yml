@@ -1,0 +1,22 @@
+# Weekly pull requests for outdated or vulnerable packages and GitHub Actions.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Wait a week before suggesting a brand-new release: most bad releases are pulled within days.
+    cooldown:
+      default-days: 7
+    groups:
+      # .NET packages are released together; update them together so versions stay in step.
+      dotnet:
+        patterns: ["Microsoft.*", "System.*"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

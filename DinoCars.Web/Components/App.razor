@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using DinoCars.Web.Security
+<!DOCTYPE html>
 <html lang="nl">
 
 <head>
@@ -13,7 +14,7 @@
     <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["DinoCars.Web.styles.css"]" />
-    <ImportMap />
+    <ImportMap nonce="@SecurityHeadersMiddleware.GetNonce(HttpContext)" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <HeadOutlet />
 </head>
@@ -24,6 +25,12 @@
     <script src="@Assets["_framework/blazor.web.js"]"></script>
     <script src="@Assets["Components/Account/Shared/PasskeySubmit.razor.js"]" type="module"></script>
     <script src="@Assets["js/nav.js"]"></script>
+    <script src="@Assets["js/auto-submit.js"]"></script>
 </body>
 
 </html>
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+}

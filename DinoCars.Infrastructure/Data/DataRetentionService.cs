@@ -87,20 +87,27 @@ namespace DinoCars.Infrastructure.Data
             if (staleCustomerIds.Count == 0)
                 return;
 
-            await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+            // A manual transaction must run inside the execution strategy when connection retries are on.
+            // Both deletes are safe to repeat, so a retry after a dropped connection does no harm.
+            var strategy = context.Database.CreateExecutionStrategy();
 
-            // Reservations first: they point to vehicles with "restrict", so the database won't remove them by itself.
-            // Their service lines are removed automatically (cascade).
-            await context.Reservations
-                .Where(r => staleCustomerIds.Contains(r.Vehicle.CustomerId))
-                .ExecuteDeleteAsync(cancellationToken);
+            await strategy.ExecuteAsync(async () =>
+            {
+                await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
 
-            // Deleting the customer also deletes their vehicles (cascade).
-            await context.Customers
-                .Where(c => staleCustomerIds.Contains(c.Id))
-                .ExecuteDeleteAsync(cancellationToken);
+                // Reservations first: they point to vehicles with "restrict", so the database won't remove them by itself.
+                // Their service lines are removed automatically (cascade).
+                await context.Reservations
+                    .Where(r => staleCustomerIds.Contains(r.Vehicle.CustomerId))
+                    .ExecuteDeleteAsync(cancellationToken);
 
-            await transaction.CommitAsync(cancellationToken);
+                // Deleting the customer also deletes their vehicles (cascade).
+                await context.Customers
+                    .Where(c => staleCustomerIds.Contains(c.Id))
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await transaction.CommitAsync(cancellationToken);
+            });
 
             logger.LogInformation(
                 "Data retention: deleted {Count} customer(s) without appointments in the last {Years} years.",

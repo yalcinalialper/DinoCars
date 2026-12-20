@@ -1,0 +1,94 @@
+# Builds every pull request; builds and deploys master to Azure App Service.
+# Setup (secrets, Azure app registration): see docs/DEPLOYMENT.md.
+name: Build and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+# Least privilege: jobs only get what they need.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_VERSION: "10.0.x"
+  WEB_PROJECT: DinoCars.Web/DinoCars.Web.csproj
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # ImageSharp 4 refuses Release builds without a Six Labors licence (free Community licence for
+      # businesses under USD 1M revenue). The secret holds the complete contents of sixlabors.lic;
+      # DinoCars.Infrastructure.csproj passes it on as SixLaborsLicenseKey.
+      SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
+    steps:
+      # Actions are pinned to a commit, so a hijacked tag can't run other code here. Dependabot updates them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore DinoCars.slnx
+
+      - name: Build
+        run: dotnet build DinoCars.slnx --configuration Release --no-restore
+
+      - name: Fail on packages with known vulnerabilities
+        run: |
+          dotnet list DinoCars.slnx package --vulnerable --include-transitive | tee vulnerable.txt
+          if grep -qi "has the following vulnerable packages" vulnerable.txt; then
+            echo "::error::A NuGet package has a known vulnerability. Update it before merging."
+            exit 1
+          fi
+
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        run: dotnet publish ${{ env.WEB_PROJECT }} --configuration Release --no-build --output publish
+
+      - name: Upload build
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web
+          path: publish
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    # A GitHub "environment": you can require your own approval before anything goes live.
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    permissions:
+      contents: read
+      id-token: write # OIDC: Azure gives this run a short-lived token, no password stored in GitHub
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web
+          path: publish
+
+      - name: Sign in to Azure
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to App Service
+        uses: azure/webapps-deploy@02a81bead70021f5284939794bcec79c271ab383 # v3.0.8
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: publish

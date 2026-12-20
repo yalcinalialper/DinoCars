@@ -12,5 +12,17 @@
         public const string City = "Alken";
         public const string Address = Street + ", " + PostalCode + " " + City;
         public const string MapsLink = "https://www.google.com/maps/search/?api=1&query=Kolmenstraat+1227+3570+Alken";
+
+        /// <summary>
+        /// Company and VAT number (ondernemingsnummer = btw-nummer), from the KBO. Belgian law requires a
+        /// business website to show it; it's in the footer and the privacy statement.
+        /// </summary>
+        public const string CompanyNumber = "BE 1007.395.775";
+
+        /// <summary>
+        /// Dino Cars is a sole proprietorship (eenmanszaak): legally, the owner is the business.
+        /// The privacy statement names him as the one responsible for customer data.
+        /// </summary>
+        public const string LegalOwner = "Hawar Dino";
     }
 }

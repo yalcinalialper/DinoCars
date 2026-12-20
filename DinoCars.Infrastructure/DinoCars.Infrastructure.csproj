@@ -1,5 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- ImageSharp 4 needs a Six Labors licence at build time (free Community licence, see docs/DEPLOYMENT.md).
+       Locally: put sixlabors.lic in this folder (it's git-ignored). In CI: the SIXLABORS_LICENSE_KEY secret,
+       holding the complete contents of sixlabors.lic. -->
+  <PropertyGroup Condition="'$(SIXLABORS_LICENSE_KEY)' != ''">
+    <SixLaborsLicenseKey>$(SIXLABORS_LICENSE_KEY)</SixLaborsLicenseKey>
+  </PropertyGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
