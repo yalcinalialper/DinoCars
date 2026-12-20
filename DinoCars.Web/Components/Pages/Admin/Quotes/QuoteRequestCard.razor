@@ -1,5 +1,6 @@
 @using System.Globalization
 @using DinoCars.AppLogic.Quotes.Admin
+@using DinoCars.Domain.Common
 @using DinoCars.Domain.Quotes
 
 @* One quote request: what the customer wants, their car, quick ways to reply, and the next step. *@
@@ -16,7 +17,7 @@
         <div>
             <span class="label">Klant</span>
             <strong>@Quote.CustomerName</strong>
-            <a href="tel:@Quote.Phone">@Quote.Phone</a>
+            <a href="tel:@Quote.Phone">@PhoneNumberFormat.Display(Quote.Phone)</a>
             <a href="mailto:@Quote.Email">@Quote.Email</a>
         </div>
         <div>

@@ -21,12 +21,11 @@ namespace DinoCars.Domain
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(firstName);
             ArgumentException.ThrowIfNullOrWhiteSpace(lastName);
-            ArgumentException.ThrowIfNullOrWhiteSpace(phone);
 
             Id = Guid.NewGuid();
             FirstName = firstName.Trim();
             LastName = lastName.Trim();
-            MobilePhoneNumber = phone.Trim();
+            MobilePhoneNumber = PhoneNumberFormat.Normalize(phone);
             Email = string.IsNullOrWhiteSpace(email) ? null : email.Trim().ToLowerInvariant();
             CreatedAtUtc = createdAtUtc;
         }

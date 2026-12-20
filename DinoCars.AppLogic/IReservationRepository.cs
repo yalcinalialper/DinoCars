@@ -16,6 +16,7 @@ namespace DinoCars.AppLogic
         Task<IReadOnlyList<Reservation>> GetByStatusAsync(ReservationStatus status, DateTime fromUtc, CancellationToken cancellationToken = default);
 
         /// <summary>Requested or approved reservations of the customer with this phone number that haven't ended yet.</summary>
+        /// <param name="phone">In the stored format (<see cref="Domain.Common.PhoneNumberFormat.Normalize"/>).</param>
         Task<int> CountUpcomingForPhoneAsync(string phone, DateTime fromUtc, CancellationToken cancellationToken = default);
 
         /// <summary>Reservations from the given source that were created since <paramref name="sinceUtc"/>.</summary>
