@@ -10,6 +10,7 @@ using DinoCars.Infrastructure.Media;
 using DinoCars.Web.Components;
 using DinoCars.Web.Components.Account;
 using DinoCars.Web.Endpoints;
+using DinoCars.Web.Hosting;
 using DinoCars.Web.Security;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -46,6 +47,7 @@ builder.Services.Configure<WorkshopOptions>(builder.Configuration.GetSection(Wor
 builder.Services.Configure<BookingProtectionOptions>(builder.Configuration.GetSection(BookingProtectionOptions.SectionName));
 builder.Services.Configure<QuoteProtectionOptions>(builder.Configuration.GetSection(QuoteProtectionOptions.SectionName));
 builder.Services.Configure<NotificationOptions>(builder.Configuration.GetSection(NotificationOptions.SectionName));
+builder.Services.Configure<CanonicalHostOptions>(builder.Configuration.GetSection(CanonicalHostOptions.SectionName));
 builder.Services.AddAppLogic();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -117,6 +119,10 @@ else
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     app.UseHsts();
 }
+
+// dinocarsalken.be → https://www.dinocarsalken.be (Site:CanonicalHost); after HSTS so the redirect carries it too.
+app.UseCanonicalHost();
+
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 app.UseRateLimiter();
