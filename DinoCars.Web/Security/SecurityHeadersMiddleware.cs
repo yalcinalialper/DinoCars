@@ -54,6 +54,7 @@ namespace DinoCars.Web.Security
             headers.XFrameOptions = "DENY";         // frame-ancestors for older browsers
             headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
             headers["Cross-Origin-Opener-Policy"] = "same-origin";
+            headers["Cross-Origin-Resource-Policy"] = "same-origin"; // other sites can't embed our files (photos, scripts)
 
             // Features this site never uses. Passkeys (publickey-credentials-*) stay allowed for this site.
             headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";

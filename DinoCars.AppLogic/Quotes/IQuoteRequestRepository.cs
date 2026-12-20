@@ -15,6 +15,7 @@ namespace DinoCars.AppLogic.Quotes
         Task<int> CountCreatedSinceAsync(DateTime sinceUtc, CancellationToken cancellationToken = default);
 
         /// <summary>Requests from this phone number that the garage hasn't closed yet.</summary>
+        /// <param name="phone">In the stored format (<see cref="Domain.Common.PhoneNumberFormat.Normalize"/>).</param>
         Task<int> CountOpenForPhoneAsync(string phone, CancellationToken cancellationToken = default);
 
         void Add(QuoteRequest quoteRequest);

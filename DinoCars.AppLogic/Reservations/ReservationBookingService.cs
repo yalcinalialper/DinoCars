@@ -1,6 +1,7 @@
 ﻿using DinoCars.AppLogic.Availability;
 using DinoCars.AppLogic.Notifications;
 using DinoCars.Domain;
+using DinoCars.Domain.Common;
 using DinoCars.Domain.Enums;
 using DinoCars.Domain.Exceptions;
 using Microsoft.Extensions.Options;
@@ -26,6 +27,10 @@ namespace DinoCars.AppLogic.Reservations
 
         public async Task<BookingConfirmation> BookAsync(BookReservationRequest request, CancellationToken cancellationToken = default)
         {
+            // 0. One format for the phone number ("0456 …" = "+32 456 …"), so the customer is recognised
+            //    and the per-number limits can't be dodged by typing it differently.
+            var phone = PhoneNumberFormat.Normalize(request.Phone);
+
             // 1. Load the chosen services and check they all exist.
             var requestedIds = request.ServiceTypeIds.Distinct().ToList();
             var selectedServices = await serviceTypes.GetByIdsAsync(requestedIds, cancellationToken);
@@ -43,18 +48,18 @@ namespace DinoCars.AppLogic.Reservations
 
                 // 3. Anti-spam limits, only for online bookings.
                 if (!isStaffBooking)
-                    await EnsureWithinLimitsAsync(request.Phone, now, cancellationToken);
+                    await EnsureWithinLimitsAsync(phone, now, cancellationToken);
 
                 // 4. Check the slot again. Thanks to the lock, nobody else can book in between this check and the save.
                 if (!await availability.IsSlotAvailableAsync(request.StartUtc, durationMinutes, isStaffBooking, cancellationToken))
                     throw new DomainException("Dit tijdstip is net door iemand anders gereserveerd. Kies een ander moment.");
 
                 // 5. Find the returning customer by phone, or create a new one.
-                var customer = await customers.FindByPhoneAsync(request.Phone, cancellationToken);
+                var customer = await customers.FindByPhoneAsync(phone, cancellationToken);
 
                 if (customer is null)
                 {
-                    customer = new Customer(request.FirstName, request.LastName, request.Phone, request.Email, now);
+                    customer = new Customer(request.FirstName, request.LastName, phone, request.Email, now);
                     customers.Add(customer);
                 }
 

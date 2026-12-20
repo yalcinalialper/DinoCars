@@ -1,5 +1,6 @@
 ﻿@using System.Globalization
 @using DinoCars.AppLogic.Reservations.Admin
+@using DinoCars.Domain.Common
 @using DinoCars.Domain.Enums
 @inject NavigationManager Navigation
 
@@ -19,7 +20,7 @@
     <div class="details">
         <div>
             <strong>@Reservation.CustomerName</strong><br />
-            <a href="tel:@Reservation.Phone">@Reservation.Phone</a>
+            <a href="tel:@Reservation.Phone">@PhoneNumberFormat.Display(Reservation.Phone)</a>
             @if (Reservation.Email is not null)
             {
                 <br /><a href="mailto:@Reservation.Email">@Reservation.Email</a>

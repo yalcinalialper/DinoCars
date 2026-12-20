@@ -59,7 +59,7 @@ namespace DinoCars.Domain.Quotes
                 Id = Guid.NewGuid(),
                 FirstName = Required(details.FirstName, MaxNameLength, "Voornaam"),
                 LastName = Required(details.LastName, MaxNameLength, "Achternaam"),
-                Phone = Required(details.Phone, MaxPhoneLength, "Telefoonnummer"),
+                Phone = PhoneNumberFormat.Normalize(details.Phone),
                 Email = Required(details.Email, MaxEmailLength, "E-mailadres").ToLowerInvariant(),
                 Make = Required(details.Make, MaxMakeModelLength, "Merk"),
                 Model = Required(details.Model, MaxMakeModelLength, "Model"),
