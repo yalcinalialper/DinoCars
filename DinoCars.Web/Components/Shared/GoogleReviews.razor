@@ -1,0 +1,169 @@
+@* "Wat klanten zeggen op Google": the garage's Google rating and most relevant reviews.
+   Streams in after the rest of the page, so a slow answer from Google never delays the home page.
+   Shown as Google's terms require: author photo, name and profile link, a link to each review on
+   Google Maps, "Google Maps" attribution, and how the reviews were selected. *@
+@attribute [StreamRendering]
+@using DinoCars.AppLogic.Reviews
+@using DinoCars.Web.Reviews
+@inject IGoogleReviewsSource ReviewsSource
+@inject ReviewAvatarLinks AvatarLinks
+
+@if (_loading)
+{
+    <section class="section reviews" aria-labelledby="reviews-title" aria-busy="true">
+        <div class="container">
+            @Heading
+            <div class="reviews-panel">
+                <p class="visually-hidden">Reviews worden geladen…</p>
+                <ul class="review-list" aria-hidden="true">
+                    @for (var i = 0; i < SkeletonCount; i++)
+                    {
+                        <li class="review review-skeleton"></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+}
+else if (_reviews is { HasLiveData: true } reviews)
+{
+    <section class="section reviews" aria-labelledby="reviews-title">
+        <div class="container">
+            @Heading
+
+            @* Border and background set Google's content apart from the garage's own text. *@
+            <div class="reviews-panel">
+                <div class="reviews-head">
+                    <div class="score">
+                        <span class="score-value">@ReviewFormat.Rating(reviews.Rating!.Value)</span>
+                        <div class="score-details">
+                            <RatingStars Value="reviews.Rating.Value" />
+                            <span class="score-count">
+                                @ReviewFormat.Count(reviews.RatingCount) op <span class="gmaps" translate="no">Google Maps</span>
+                            </span>
+                        </div>
+                    </div>
+                    @Links(reviews)
+                </div>
+
+                @if (reviews.Reviews.Count > 0)
+                {
+                    <ul class="review-list">
+                        @for (var i = 0; i < reviews.Reviews.Count; i++)
+                        {
+                            var review = reviews.Reviews[i];
+                            var textId = $"review-text-{i}";
+
+                            <li class="review">
+                                <div class="review-author">
+                                    <span class="avatar" aria-hidden="true">
+                                        <span class="avatar-initial">@ReviewFormat.Initial(review.AuthorName)</span>
+                                        @if (review.AuthorPhotoUrl is { } photoUrl)
+                                        {
+                                            <img src="@AvatarLinks.Create(photoUrl)" alt="" width="40" height="40" loading="lazy" decoding="async" data-initial="@ReviewFormat.Initial(review.AuthorName)" />
+                                        }
+                                    </span>
+                                    <div class="author-details">
+                                        @if (review.AuthorProfileUrl is { } profileUrl)
+                                        {
+                                            <a class="author-name" href="@profileUrl" target="_blank" rel="noopener nofollow ugc">@review.AuthorName</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="author-name">@review.AuthorName</span>
+                                        }
+                                        <span class="review-meta">
+                                            <RatingStars Value="review.Rating" Small="true" />
+                                            <span>@review.PublishedAgo</span>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p id="@textId" class="review-text @(IsLong(review) ? "is-long" : null)">@review.Text</p>
+
+                                @if (IsLong(review))
+                                {
+                                    <button type="button" class="review-toggle" aria-expanded="false" aria-controls="@textId">Lees verder</button>
+                                }
+
+                                @if (review.IsTranslated)
+                                {
+                                    <p class="review-note">Vertaald door Google</p>
+                                }
+
+                                @if (review.ReviewUrl is not null || review.ReportUrl is not null)
+                                {
+                                    <p class="review-links">
+                                        @if (review.ReviewUrl is { } reviewUrl)
+                                        {
+                                            <a href="@reviewUrl" target="_blank" rel="noopener">Bekijken op <span translate="no">Google Maps</span></a>
+                                        }
+                                        @if (review.ReportUrl is { } reportUrl)
+                                        {
+                                            <a href="@reportUrl" target="_blank" rel="noopener">Melden</a>
+                                        }
+                                    </p>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+
+                <p class="reviews-disclaimer">
+                    Dit zijn de reviews met tekst die Google als meest relevant toont; we laten er zelf geen weg.
+                    Dino Cars controleert niet of reviews van echte klanten komen. Google controleert reviews niet vooraf,
+                    maar verwijdert valse inhoud zodra die wordt gevonden.
+                    <a href="@GoogleReviewPolicyUrl" target="_blank" rel="noopener">Meer over het reviewbeleid van Google</a>.
+                </p>
+            </div>
+        </div>
+    </section>
+}
+else if (_reviews is { } linksOnly)
+{
+    @* No live data (no API key, daily budget used, Google unreachable): only the way to Google. *@
+    <section class="section reviews" aria-labelledby="reviews-title">
+        <div class="container">
+            @Heading
+            <div class="reviews-panel reviews-fallback">
+                <p>Benieuwd wat andere klanten van ons vinden? Lees hun ervaringen op Google, of laat na uw bezoek zelf een review achter.</p>
+                @Links(linksOnly)
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+    private const int SkeletonCount = 3;
+    private const int LongReviewCharacters = 280;
+    private const int LongReviewLines = 5;
+    private const string GoogleReviewPolicyUrl = "https://support.google.com/contributionpolicy/answer/7422880";
+
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private bool _loading = true;
+    private GooglePlaceReviews? _reviews;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _reviews = await ReviewsSource.GetAsync(HttpContext?.RequestAborted ?? CancellationToken.None);
+        _loading = false;
+    }
+
+    private static readonly RenderFragment Heading =
+        @<text>
+            <p class="eyebrow">Reviews</p>
+            <h2 id="reviews-title">Wat klanten zeggen op Google</h2>
+        </text>;
+
+    private static RenderFragment Links(GooglePlaceReviews reviews) =>
+        @<div class="reviews-actions">
+            <a class="btn btn-yellow" href="@reviews.WriteReviewUrl" target="_blank" rel="noopener">Schrijf een review</a>
+            <a class="btn btn-ghost" href="@reviews.ReviewsUrl" target="_blank" rel="noopener">Alle reviews op Google</a>
+        </div>;
+
+    /// <summary>Long reviews start shortened, with a "Lees verder" button.</summary>
+    private static bool IsLong(GoogleReview review) =>
+        review.Text.Length > LongReviewCharacters || review.Text.Count(c => c == '\n') >= LongReviewLines;
+}

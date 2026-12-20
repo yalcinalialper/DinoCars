@@ -3,6 +3,7 @@ using DinoCars.AppLogic.Listings;
 using DinoCars.AppLogic.Quotes;
 using DinoCars.Infrastructure.Data;
 using DinoCars.Infrastructure.Email;
+using DinoCars.Infrastructure.GoogleReviews;
 using DinoCars.Infrastructure.Media;
 using DinoCars.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -44,6 +45,9 @@ namespace DinoCars.Infrastructure
 
             // E-mail: queued by the app, sent in the background (Brevo, or only logged when not configured).
             services.AddEmail(configuration);
+
+            // Google reviews on the home page (Places API), and the reviewers' photos served through this site.
+            services.AddGoogleReviews(configuration);
 
             // GDPR: daily clean-up of customer data older than the retention period.
             services.Configure<DataRetentionOptions>(configuration.GetSection(DataRetentionOptions.SectionName));

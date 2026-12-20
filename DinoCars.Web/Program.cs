@@ -10,6 +10,7 @@ using DinoCars.Infrastructure.Media;
 using DinoCars.Web.Components;
 using DinoCars.Web.Components.Account;
 using DinoCars.Web.Endpoints;
+using DinoCars.Web.Reviews;
 using DinoCars.Web.Security;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -41,6 +42,7 @@ builder.Services.Configure<BookingProtectionOptions>(builder.Configuration.GetSe
 builder.Services.Configure<QuoteProtectionOptions>(builder.Configuration.GetSection(QuoteProtectionOptions.SectionName));
 builder.Services.Configure<NotificationOptions>(builder.Configuration.GetSection(NotificationOptions.SectionName));
 builder.Services.AddAppLogic();
+builder.Services.AddSingleton<ReviewAvatarLinks>();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
@@ -127,6 +129,9 @@ app.MapAdditionalIdentityEndpoints();
 
 // SEO: robots.txt and sitemap.xml (see Endpoints/SeoEndpoints.cs).
 app.MapSeoEndpoints();
+
+// Google reviewers' profile photos, served by this site (see Endpoints/ReviewAvatarEndpoints.cs).
+app.MapReviewAvatarEndpoints();
 
 app.MapHealthChecks("/health");
 

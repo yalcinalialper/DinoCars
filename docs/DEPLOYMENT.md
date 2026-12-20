@@ -83,6 +83,7 @@ account the *Contributor* role on the resource group.
 | `Notifications__SiteUrl` | `https://www.dinocars.be` (or the azurewebsites.net address until the domain works) |
 | `Email__BrevoApiKey` | From section 7 |
 | `Email__SenderEmail` | A sender verified in Brevo, e.g. `website@dinocars.be` |
+| `GooglePlaces__ApiKey` | From section 8 (optional) |
 | `AllowedHosts` | `www.dinocars.be;dinocars.be;dinocars.azurewebsites.net` |
 
 Secrets live only here (they are encrypted at rest), never in the repository.
@@ -132,7 +133,33 @@ are not undone automatically, so only add migrations that keep working with the 
 
 Without a key the app still works: it only logs that an e-mail would have been sent.
 
-## 8. Domain name and HTTPS
+## 8. Google reviews (optional)
+
+The home page has a "Wat klanten zeggen op Google" section. Without a key it shows only the buttons
+*Schrijf een review* and *Alle reviews op Google*. With a key it also shows the rating and up to five
+reviews, fetched live from Google's Places API.
+
+1. Check the place ID in `appsettings.json` (`GooglePlaces:PlaceId`) with Google's
+   [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder)
+   (search "Dino Cars Alken"). A place ID is public, not a secret.
+2. In Dino's name: [Google Cloud console](https://console.cloud.google.com) → new project
+   `dinocars-website` → link a billing account (Google requires one, even for free usage).
+3. *APIs & Services* → *Library* → enable **Places API (New)**.
+4. *APIs & Services* → *Credentials* → *Create credentials* → *API key*. Edit the key:
+   *API restrictions* → *Restrict key* → only **Places API (New)**.
+5. *Billing* → *Budgets & alerts* → a budget of €1 with an e-mail alert, so any cost is noticed at once.
+6. Put the key in `GooglePlaces__ApiKey`. Locally:
+   `dotnet user-secrets set "GooglePlaces:ApiKey" "<key>" --project DinoCars.Web`. Never commit it.
+
+**Cost.** Google's terms don't allow caching reviews, so every home page view costs one request.
+Google gives 1,000 free requests a month for this; `GooglePlaces__MaxRequestsPerDay` (default 30)
+keeps the site under that. Once the day's budget is used, the section shows only the buttons until
+midnight (UTC). A higher limit costs about $25 per 1,000 extra requests.
+
+**Privacy.** The server fetches the reviews and the reviewers' photos and serves them itself
+(`/reviews/avatar`), so visitors' browsers never connect to Google and the CSP stays `img-src 'self'`.
+
+## 9. Domain name and HTTPS
 
 1. Find out whether Dino already owns `dinocars.be` (registered via Versio since April 2024).
    Otherwise register another name at any .be registrar.
@@ -146,7 +173,7 @@ Without a key the app still works: it only logs that an e-mail would have been s
 vingerafdruk) only once `www.dinocars.be` works; passkeys made on the azurewebsites.net address
 won't work on the real domain. Then add `https://www.dinocars.be/beheer` to his phone's home screen.
 
-## 9. After launch
+## 10. After launch
 
 - **Backups**: Azure SQL keeps 7 days of point-in-time restore; App Service backs up `/home`
   (code and photos) hourly, kept for 30 days.

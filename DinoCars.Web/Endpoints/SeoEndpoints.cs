@@ -24,6 +24,7 @@ namespace DinoCars.Web.Endpoints
             User-agent: *
             Disallow: /beheer
             Disallow: /Account
+            Disallow: /reviews/
 
             Sitemap: {BaseUrl(request)}/sitemap.xml
             """, "text/plain");

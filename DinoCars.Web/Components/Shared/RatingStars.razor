@@ -1,0 +1,32 @@
+@* Five stars for a rating from 1 to 5 (halves allowed). Screen readers hear "4,8 van 5 sterren". *@
+
+<span class="stars @(Small ? "stars-small" : null)" role="img" aria-label="@Label">
+    @for (var star = 1; star <= MaxStars; star++)
+    {
+        <span class="star @StarClass(star)" aria-hidden="true">★</span>
+    }
+</span>
+
+@code {
+    private const int MaxStars = 5;
+
+    /// <summary>The rating, 1 to 5.</summary>
+    [Parameter, EditorRequired]
+    public double Value { get; set; }
+
+    /// <summary>Smaller stars, e.g. on a single review.</summary>
+    [Parameter]
+    public bool Small { get; set; }
+
+    private string Label => $"{ReviewFormat.Rating(Value)} van {MaxStars} sterren";
+
+    /// <summary>Rounded to the nearest half star: 4.8 shows five full stars, 4.3 four and a half.</summary>
+    private double RoundedToHalf => Math.Round(Value * 2, MidpointRounding.AwayFromZero) / 2;
+
+    private string StarClass(int star)
+    {
+        var rounded = RoundedToHalf;
+        if (rounded >= star) return "full";
+        return rounded >= star - 0.5 ? "half" : "empty";
+    }
+}

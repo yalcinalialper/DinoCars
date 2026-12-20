@@ -265,8 +265,25 @@ h1:focus { outline: none; }
 
 .blazor-error-boundary::after { content: "Er is een fout opgetreden."; }
 
+/* ===== Page sections (home page and its components) ===== */
+.section { padding: 3rem 0; }
+
+.section h2 {
+    margin: .35rem 0 1.5rem;
+    font-size: 1.45rem;
+}
+
+.section.dark {
+    background: var(--black);
+    color: #fff;
+}
+
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
+    .section { padding: 3.25rem 0; }
+    .section.dark { padding: 2.5rem 0; }
+    .section h2 { margin-bottom: 2rem; font-size: 1.75rem; }
+
     h1 { font-size: 2rem; }
     h2 { font-size: 1.5rem; }
     h3 { font-size: 1.125rem; }
@@ -283,6 +300,11 @@ h1:focus { outline: none; }
     .form-page-header { margin-bottom: 1.75rem; }
     .form-page-header h1 { font-size: 1.875rem; }
     .btn-submit { width: auto; }
+}
+
+/* ===== Desktop and up ===== */
+@media (min-width: 960px) {
+    .section { padding: 3.5rem 0; }
 }
 
 /* ===== Respect "reduce motion" settings ===== */

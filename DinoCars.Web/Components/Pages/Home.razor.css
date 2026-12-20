@@ -33,21 +33,6 @@
     margin-top: -2.5rem;
 }
 
-/* ===== Sections ===== */
-.section {
-    padding: 3rem 0;
-}
-
-    .section h2 {
-        margin: .35rem 0 1.5rem;
-        font-size: 1.45rem;
-    }
-
-    .section.dark {
-        background: var(--black);
-        color: #fff;
-    }
-
 /* ===== Services: compact tiles, 1 column on phones ===== */
 .services {
     display: grid;
@@ -122,19 +107,6 @@
         font-size: 1.075rem;
     }
 
-    .section {
-        padding: 3.25rem 0;
-    }
-
-        .section.dark {
-            padding: 2.5rem 0;
-        }
-
-        .section h2 {
-            margin-bottom: 2rem;
-            font-size: 1.75rem;
-        }
-
     .services {
         grid-template-columns: repeat(2, 1fr);
         gap: .75rem;
@@ -164,10 +136,6 @@
 
     .visit {
         margin-top: -4rem;
-    }
-
-    .section {
-        padding: 3.5rem 0;
     }
 
     .services {
