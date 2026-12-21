@@ -23,11 +23,7 @@
                     }
                     <li><a class="nav-dropdown-item" href="/Account/Manage" data-enhance-nav="false">Account</a></li>
                     <li>
-                        <form action="/Account/Logout" method="post">
-                            <AntiforgeryToken />
-                            <input type="hidden" name="ReturnUrl" value="" />
-                            <button type="submit" class="nav-dropdown-item">Uitloggen</button>
-                        </form>
+                        <LogoutForm ButtonClass="nav-dropdown-item" />
                     </li>
                 </ul>
             </ChildContent>

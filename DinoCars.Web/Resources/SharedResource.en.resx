@@ -286,6 +286,12 @@
   <data name="Er ging iets mis bij het versturen. Probeer het opnieuw of bel ons even." xml:space="preserve">
     <value>Something went wrong while sending. Please try again or give us a call.</value>
   </data>
+  <data name="Er ging iets mis met je aanvraag" xml:space="preserve">
+    <value>Something went wrong with your request</value>
+  </data>
+  <data name="Er ging iets mis – Dino Cars" xml:space="preserve">
+    <value>Something went wrong – Dino Cars</value>
+  </data>
   <data name="Er is een onverwachte fout opgetreden." xml:space="preserve">
     <value>An unexpected error has occurred.</value>
   </data>
@@ -432,6 +438,9 @@
   </data>
   <data name="Kleur" xml:space="preserve">
     <value>Colour</value>
+  </data>
+  <data name="Laad de pagina opnieuw en probeer het nog eens." xml:space="preserve">
+    <value>Please reload the page and try again.</value>
   </data>
   <data name="Laatst bijgewerkt: {0}" xml:space="preserve">
     <value>Last updated: {0}</value>

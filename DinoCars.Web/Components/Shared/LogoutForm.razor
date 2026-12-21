@@ -1,0 +1,20 @@
+@*
+    The "Uitloggen" button (phone menu and the desktop staff menu). Posts to /Account/Logout, which only exists
+    without a language prefix: an absolute action, so it also works on /en/... pages. Afterwards the visitor lands
+    on the home page in the language they were browsing in.
+*@
+
+<form action="/Account/Logout" method="post" class="@Class">
+    <AntiforgeryToken />
+    <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
+    <button type="submit" class="@ButtonClass">Uitloggen</button>
+</form>
+
+@code {
+    [Parameter] public string? Class { get; set; }
+
+    [Parameter] public string? ButtonClass { get; set; }
+
+    // The logout endpoint redirects to "~/" + ReturnUrl: "" (Dutch home) or "en/" (English home).
+    private static string ReturnUrl => SiteLanguageExtensions.LocalizedPath(SiteLanguageExtensions.CurrentLanguage, "").TrimStart('/');
+}
