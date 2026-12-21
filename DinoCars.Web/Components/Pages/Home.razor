@@ -65,14 +65,15 @@
 <CallToActionBanner Image="@Photos.Workshop" />
 
 @code {
-    // Decorative photos (wwwroot/images/home). null: the card or banner shows the dark house-style placeholder.
+    // Decorative photos in wwwroot/images/home (sources and licence: docs/IMAGES.md). Without a photo (null)
+    // the card or banner shows the dark house-style placeholder.
     private static class Photos
     {
-        public const string? Maintenance = null;
-        public const string? Repairs = null;
-        public const string? UsedCars = null;
-        public const string? Contact = null;
-        public const string? Workshop = null;
+        public const string Maintenance = "/images/home/maintenance";
+        public const string Repairs = "/images/home/repairs";
+        public const string UsedCars = "/images/home/used-cars";
+        public const string Contact = "/images/home/contact";
+        public const string Workshop = "/images/home/workshop";
     }
 
     private static readonly string[] Services =

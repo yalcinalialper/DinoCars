@@ -6,7 +6,8 @@
 <section class="cta-banner" aria-labelledby="cta-title">
     @if (Image is not null)
     {
-        <img class="background" src="@Image" alt="" loading="lazy" decoding="async" />
+        <img class="background" src="@($"{Image}-1920.webp")" srcset="@($"{Image}-960.webp 960w, {Image}-1920.webp 1920w")"
+             sizes="100vw" alt="" loading="lazy" decoding="async" />
     }
     <div class="container content">
         <ul class="values">
@@ -24,6 +25,7 @@
 </section>
 
 @code {
-    /// <summary>Root-relative path of a decorative background photo, e.g. "/images/home/workshop.webp".</summary>
+    /// <summary>Decorative background photo: root-relative path without size and extension, e.g. "/images/home/workshop"
+    /// for workshop-960.webp and workshop-1920.webp (3:2).</summary>
     [Parameter] public string? Image { get; set; }
 }
