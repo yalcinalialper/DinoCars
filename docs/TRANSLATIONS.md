@@ -1,12 +1,13 @@
 # Languages and translations
 
-The public website speaks **Dutch** (default), **English**, **French** and **Arabic**. The back office is Dutch only.
+The public website speaks **Dutch** (default), **English**, **French**, **Turkish** and **Arabic**. The back office is Dutch only.
 
 | Language | Address              | Formatting (culture) |
 |----------|----------------------|----------------------|
 | Dutch    | `/afspraak`          | `nl-BE`              |
 | English  | `/en/afspraak`       | `en-IE` (euro, "123,456 km") |
 | French   | `/fr/afspraak`       | `fr-BE`              |
+| Turkish  | `/tr/afspraak`       | `tr-BE` (euro)       |
 | Arabic   | `/ar/afspraak`       | `ar-BE` (right-to-left, Gregorian calendar, euro) |
 
 ## How it works
@@ -27,8 +28,8 @@ translation is simply shown in Dutch.
 
 | File | Contains |
 |------|----------|
-| `DinoCars.Web/Resources/SharedResource.{en,fr,ar}.resx` | Everything on the website, form errors |
-| `DinoCars.AppLogic/Localization/Resources/AppText.{en,fr,ar}.resx` | Customer e-mails, service names, the WhatsApp/e-mail starters in the back office |
+| `DinoCars.Web/Resources/SharedResource.{en,fr,tr,ar}.resx` | Everything on the website, form errors |
+| `DinoCars.AppLogic/Localization/Resources/AppText.{en,fr,tr,ar}.resx` | Customer e-mails, service names, the WhatsApp/e-mail starters in the back office |
 
 In Razor: `@T["Dutch text"]`, with placeholders `@T["Bedankt, {0}!", name]`.
 In the application layer: `AppText.Get("Dutch text", culture)` / `AppText.Format(culture, "…{0}…", value)`.
@@ -38,7 +39,7 @@ Visual Studio's resource editor shows the four languages side by side (open the 
 ## Changing a text
 
 1. Change the Dutch text in the `.razor` / `.cs` file.
-2. Change the **key** (the `name`) of that text in the `.en`, `.fr` and `.ar` files to the new Dutch text, and update
+2. Change the **key** (the `name`) of that text in the `.en`, `.fr`, `.tr` and `.ar` files to the new Dutch text, and update
    the translations. If you forget, the page still works but shows that text in Dutch.
 3. Keep `{0}`, `{1}`… placeholders in every language.
 4. Two keys can't differ only in upper/lower case (`.resx` treats them as the same).
@@ -54,4 +55,11 @@ exact name to the `AppText` files.
 - Phone numbers, licence plates, e-mail addresses and VINs are kept left-to-right (`dir="ltr"` / `<bdi>`).
 - Arabic e-mails also get a right-to-left HTML version, so mail apps align them to the right.
 
-The translations were written carefully, but have the Arabic (and ideally the French) checked once by a native speaker.
+## Language switcher
+
+`Components/Shared/LanguageSwitcher.razor`: a dropdown with flags in the desktop header, flags with names in the phone
+menu and footer. Flags are SVG (`Flag.razor`), because Windows shows flag emoji as letters. Arabic has a neutral ع badge
+instead of one country's flag. To add a language: add it to `SiteLanguages`, add its flag, and add a `.xx.resx` file
+next to the others.
+
+The translations were written carefully, but have the Arabic, French and Turkish checked once by a native speaker.

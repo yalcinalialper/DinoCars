@@ -159,6 +159,6 @@ won't work on the real domain. Then add `https://www.dinocars.be/beheer` to his 
 
 ### Languages
 
-The site also runs in English (`/en`), French (`/fr`) and Arabic (`/ar`); see `docs/TRANSLATIONS.md`.
-After a deployment, open `/en/`, `/fr/` and `/ar/` once, and in Google Search Console submit `sitemap.xml` again so
+The site also runs in English (`/en`), French (`/fr`), Turkish (`/tr`) and Arabic (`/ar`); see `docs/TRANSLATIONS.md`.
+After a deployment, open `/en/`, `/fr/`, `/tr/` and `/ar/` once, and in Google Search Console submit `sitemap.xml` again so
 Google picks up the new language pages.

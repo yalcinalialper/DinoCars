@@ -5,7 +5,7 @@ namespace DinoCars.AppLogic.Localization
 {
     /// <summary>
     /// Translations of the application's own texts: the e-mails to customers and the names of the garage's
-    /// services (Localization/Resources/AppText.{en,fr,ar}.resx). The keys are the Dutch texts themselves,
+    /// services (Localization/Resources/AppText.{en,fr,tr,ar}.resx). The keys are the Dutch texts themselves,
     /// so Dutch needs no translation and anything untranslated (e.g. a service Dino adds later) stays Dutch.
     /// The culture is always passed in: e-mails go out in the customer's language, also when Dino triggers them
     /// from the Dutch back office.

@@ -69,6 +69,6 @@ namespace DinoCars.Web.Localization
         }
     }
 
-    /// <summary>The language a request was made in (only set for /en, /fr and /ar).</summary>
+    /// <summary>The language a request was made in (only set for /en, /fr, /tr and /ar).</summary>
     public sealed record SiteLanguageFeature(string Language);
 }

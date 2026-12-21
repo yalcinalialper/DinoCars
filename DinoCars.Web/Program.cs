@@ -28,7 +28,7 @@ builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Public site in Dutch (default), English (/en), French (/fr) and Arabic (/ar). See Localization/.
+// Public site in Dutch (default), English (/en), French (/fr), Turkish (/tr) and Arabic (/ar). See Localization/.
 builder.Services.AddSiteLanguages();
 
 builder.Services.AddCascadingAuthenticationState();
