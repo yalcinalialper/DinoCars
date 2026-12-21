@@ -1,4 +1,5 @@
 ﻿using DinoCars.AppLogic.Availability;
+using DinoCars.AppLogic.Notifications;
 using DinoCars.Domain;
 using DinoCars.Domain.Common;
 using DinoCars.Domain.Enums;
@@ -14,6 +15,7 @@ namespace DinoCars.AppLogic.Reservations.Admin
         IReservationRepository reservations,
         IUnitOfWork unitOfWork,
         IClock clock,
+        ICustomerNotifier customerNotifier,
         IOptions<WorkshopOptions> options) : IReservationAdminService
     {
         private readonly TimeZoneInfo _timeZone = TimeZoneInfo.FindSystemTimeZoneById(options.Value.TimeZoneId);
@@ -34,18 +36,22 @@ namespace DinoCars.AppLogic.Reservations.Admin
         }
 
         public Task ApproveAsync(Guid reservationId, CancellationToken cancellationToken = default) =>
-            ChangeStatusAsync(reservationId, r => r.Approve(), cancellationToken);
+            ChangeStatusAsync(reservationId, r => r.Approve(), customerNotifier.BookingConfirmed, cancellationToken);
 
         public Task RejectAsync(Guid reservationId, CancellationToken cancellationToken = default) =>
-            ChangeStatusAsync(reservationId, r => r.Reject(), cancellationToken);
+            ChangeStatusAsync(reservationId, r => r.Reject(), customerNotifier.BookingDeclined, cancellationToken);
 
         public Task CancelAsync(Guid reservationId, CancellationToken cancellationToken = default) =>
-            ChangeStatusAsync(reservationId, r => r.Cancel(), cancellationToken);
+            ChangeStatusAsync(reservationId, r => r.Cancel(), customerNotifier.BookingCancelled, cancellationToken);
 
         public Task CompleteAsync(Guid reservationId, CancellationToken cancellationToken = default) =>
-            ChangeStatusAsync(reservationId, r => r.Complete(), cancellationToken);
+            ChangeStatusAsync(reservationId, r => r.Complete(), notifyCustomer: null, cancellationToken);
 
-        private async Task ChangeStatusAsync(Guid reservationId, Action<Reservation> change, CancellationToken cancellationToken)
+        private async Task ChangeStatusAsync(
+            Guid reservationId,
+            Action<Reservation> change,
+            Action<BookingEmailDetails>? notifyCustomer,
+            CancellationToken cancellationToken)
         {
             var reservation = await reservations.GetByIdAsync(reservationId, cancellationToken)
                 ?? throw new DomainException("Reservatie niet gevonden.");
@@ -53,7 +59,8 @@ namespace DinoCars.AppLogic.Reservations.Admin
             change(reservation);   // the domain decides whether this transition is allowed
             await unitOfWork.SaveChangesAsync(cancellationToken);
 
-            // Later: notify the customer here (email / WhatsApp).
+            // Only once the change is saved: the customer hears about it (if they gave an e-mail address).
+            notifyCustomer?.Invoke(BookingEmailDetails.From(reservation));
         }
 
         private ReservationOverview ToOverview(Reservation r)

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using DinoCars.Domain.Common;
 
 namespace DinoCars.Web.Components.Pages.Appointments
 {
@@ -44,7 +45,7 @@ namespace DinoCars.Web.Components.Pages.Appointments
         [MaxLength(30)]
         public string Phone { get; set; } = "";
 
-        [EmailAddress(ErrorMessage = "Geef een geldig e-mailadres in.")]
+        [RegularExpression(EmailAddressFormat.Pattern, ErrorMessage = EmailAddressFormat.InvalidMessage)]
         [MaxLength(256)]
         public string? Email
         {

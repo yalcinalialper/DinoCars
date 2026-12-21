@@ -16,6 +16,7 @@ namespace DinoCars.AppLogic.Reservations
         IUnitOfWork unitOfWork,
         IClock clock,
         IStaffNotifier staffNotifier,
+        ICustomerNotifier customerNotifier,
         IOptions<BookingProtectionOptions> protectionOptions) : IReservationBookingService
     {
         // Every booking (online and staff) takes this lock. Bookings therefore happen one after another,
@@ -42,7 +43,7 @@ namespace DinoCars.AppLogic.Reservations
             var durationMinutes = selectedServices.Sum(s => s.DurationMinutes);
 
             // 2. Everything from here on runs under the booking lock, inside one transaction.
-            var confirmation = await unitOfWork.ExecuteExclusivelyAsync(BookingLockName, async () =>
+            var saved = await unitOfWork.ExecuteExclusivelyAsync(BookingLockName, async () =>
             {
                 var now = clock.UtcNow;
 
@@ -62,6 +63,10 @@ namespace DinoCars.AppLogic.Reservations
                     customer = new Customer(request.FirstName, request.LastName, phone, request.Email, now);
                     customers.Add(customer);
                 }
+                else
+                {
+                    customer.UpdateEmail(request.Email);   // confirmations go to the address they use now
+                }
 
                 // 6. Reuse their car if we know it, otherwise add it.
                 var vehicle = customer.FindVehicle(request.LicensePlate)
@@ -80,20 +85,29 @@ namespace DinoCars.AppLogic.Reservations
                 // 8. Customer, vehicle and reservation are saved together, or nothing is.
                 await unitOfWork.SaveChangesAsync(cancellationToken);
 
-                return new BookingConfirmation(reservation.Id, reservation.AccessToken, reservation.StartUtc, reservation.EndUtc);
+                return (
+                    Confirmation: new BookingConfirmation(reservation.Id, reservation.AccessToken, reservation.StartUtc, reservation.EndUtc),
+                    Email: BookingEmailDetails.From(reservation, customer));
             }, cancellationToken);
 
-            // 9. Only after the booking is safely saved: let the garage know a customer is waiting.
-            //    Staff bookings need no e-mail, the garage made them itself.
-            if (!isStaffBooking)
+            // 9. Only after the booking is safely saved, the e-mails:
+            //    online → the garage hears a customer is waiting, the customer that we received it;
+            //    staff  → the garage agreed on it with the customer, who gets the confirmation.
+            if (isStaffBooking)
+            {
+                customerNotifier.BookingConfirmed(saved.Email);
+            }
+            else
             {
                 staffNotifier.NewOnlineBooking(
                     $"{request.FirstName.Trim()} {request.LastName.Trim()}",
-                    confirmation.StartUtc,
+                    saved.Email.Email,
+                    saved.Confirmation.StartUtc,
                     selectedServices.Select(service => service.Name));
+                customerNotifier.BookingReceived(saved.Email);
             }
 
-            return confirmation;
+            return saved.Confirmation;
         }
 
         private async Task EnsureWithinLimitsAsync(string phone, DateTime nowUtc, CancellationToken cancellationToken)

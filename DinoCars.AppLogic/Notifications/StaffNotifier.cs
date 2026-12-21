@@ -19,7 +19,7 @@ namespace DinoCars.AppLogic.Notifications
         private readonly NotificationOptions _options = notificationOptions.Value;
         private readonly TimeZoneInfo _timeZone = TimeZoneInfo.FindSystemTimeZoneById(workshopOptions.Value.TimeZoneId);
 
-        public void NewOnlineBooking(string customerName, DateTime startUtc, IEnumerable<string> serviceNames)
+        public void NewOnlineBooking(string customerName, string? customerEmail, DateTime startUtc, IEnumerable<string> serviceNames)
         {
             var start = TimeZoneInfo.ConvertTimeFromUtc(startUtc, _timeZone);
 
@@ -34,7 +34,9 @@ namespace DinoCars.AppLogic.Notifications
 
                     De klant wacht op uw bevestiging. Bevestig of weiger de afspraak in het beheer:
                     {Link("beheer")}
-                    """);
+                    {ReplyHint(customerEmail)}
+                    """,
+                replyTo: customerEmail);
         }
 
         public void NewQuoteRequest(QuoteRequest quoteRequest)
@@ -51,16 +53,25 @@ namespace DinoCars.AppLogic.Notifications
 
                     Bekijk de aanvraag en de omschrijving in het beheer:
                     {Link("beheer/offertes")}
-                    """);
+                    {ReplyHint(quoteRequest.Email)}
+                    """,
+                replyTo: quoteRequest.Email);
         }
 
-        private void Send(string subject, string body)
+        private void Send(string subject, string body, string? replyTo)
         {
             if (string.IsNullOrWhiteSpace(_options.StaffEmail))
                 return; // not configured (e.g. locally): no e-mails
 
-            outbox.Queue(new EmailMessage(_options.StaffEmail, subject, body));
+            outbox.Queue(new EmailMessage(_options.StaffEmail, subject, body.TrimEnd(), NullIfEmpty(replyTo)));
         }
+
+        private static string ReplyHint(string? customerEmail) =>
+            string.IsNullOrWhiteSpace(customerEmail)
+                ? string.Empty
+                : "\nAntwoorden op deze e-mail gaat rechtstreeks naar de klant.";
+
+        private static string? NullIfEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
         private string Link(string path) => $"{_options.SiteUrl.TrimEnd('/')}/{path}";
     }

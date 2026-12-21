@@ -79,7 +79,7 @@ account the *Contributor* role on the resource group.
 |---|---|
 | `StaffAccount__Email` | Dino's login e-mail |
 | `StaffAccount__Password` | A long password (12+ characters). Dino can change it later under Account. |
-| `Notifications__StaffEmail` | Where Dino wants the "new booking / quote" e-mails |
+| `Notifications__StaffEmail` | Where Dino wants the "new booking / quote" e-mails. Also the Reply-To of the e-mails to customers, so their replies reach Dino |
 | `Notifications__SiteUrl` | `https://www.dinocars.be` (or the azurewebsites.net address until the domain works) |
 | `Email__BrevoApiKey` | From section 7 |
 | `Email__SenderEmail` | A sender verified in Brevo, e.g. `website@dinocars.be` |
@@ -117,7 +117,9 @@ App Service's hourly automatic backups.
 2. On start-up the app creates the database tables, the service types and the staff account.
    *Log stream* in the portal shows `Applying N database migration(s)`.
 3. Open `https://dinocars.azurewebsites.net/beheer` and log in with the staff account.
-4. Test a booking and a quote request; Dino should receive both e-mails.
+4. Test a booking and a quote request; Dino should receive both e-mails, and "Reply" should go to the customer.
+   Book with your own e-mail address: you should get the "received" e-mail, and a "confirmed" e-mail once
+   Dino approves it in the back office (rejecting or cancelling sends an e-mail too; "afgerond" doesn't).
 
 **Rolling back**: GitHub → *Actions* → open the last good run → *Re-run all jobs*. Database migrations
 are not undone automatically, so only add migrations that keep working with the previous code.
