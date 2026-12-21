@@ -12,10 +12,10 @@ document.addEventListener('click', (event) => {
     }
 });
 
-// The language dropdown (<details>) opens and closes by itself; this closes it on a click outside it
+// The header dropdowns (<details>: language, staff) open and close by themselves; this closes an open one on a click outside it
 // or on Escape, like any menu.
 document.addEventListener('click', (event) => {
-    document.querySelectorAll('details.language-switcher[open]').forEach((menu) => {
+    document.querySelectorAll('details.nav-dropdown[open]').forEach((menu) => {
         if (!menu.contains(event.target)) {
             menu.open = false;
         }
@@ -27,7 +27,7 @@ document.addEventListener('keydown', (event) => {
         return;
     }
 
-    document.querySelectorAll('details.language-switcher[open]').forEach((menu) => {
+    document.querySelectorAll('details.nav-dropdown[open]').forEach((menu) => {
         menu.open = false;
         menu.querySelector('summary')?.focus();
     });

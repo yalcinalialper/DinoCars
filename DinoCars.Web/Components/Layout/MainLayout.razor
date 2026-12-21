@@ -17,11 +17,11 @@
             <NavLink href="offerte">@T["Offerte"]</NavLink>
             <a href="./#contact">@T["Contact"]</a>
 
-            @* The back office only exists in Dutch: absolute links (not relative to /en/ etc.) and a full page load,
-               so the page also switches back to Dutch and left-to-right. *@
+            @* Phone menu only (on desktop: StaffMenu). The back office only exists in Dutch: absolute links
+               (not relative to /en/ etc.) and a full page load, so the page also switches back to Dutch. *@
             <AuthorizeView Roles="@AppRoles.Staff">
-                <NavLink href="/beheer" data-enhance-nav="false">Beheer</NavLink>
-                <NavLink href="/Account/Manage" data-enhance-nav="false">Account</NavLink>
+                <NavLink href="/beheer" class="staff-link" data-enhance-nav="false">Beheer</NavLink>
+                <NavLink href="/Account/Manage" class="staff-link" data-enhance-nav="false">Account</NavLink>
             </AuthorizeView>
 
             <AuthorizeView>
@@ -36,7 +36,8 @@
 
             @* Phone menu: flags with names. Desktop: a compact dropdown. CSS shows one of the two. *@
             <LanguageSwitcher Class="in-menu" />
-            <LanguageSwitcher Dropdown="true" Class="in-header" />
+            <LanguageSwitcher Dropdown="true" />
+            <StaffMenu />
         </nav>
 
         @* Outside the menu, so it's always visible, also on phones *@

@@ -1,6 +1,9 @@
-/* ===== Shared ===== */
+/* The list (phone menu and footer). The dropdown's look is in NavDropdown.razor.css. */
 
 .language-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -8,8 +11,7 @@
 
 /* Two classes per selector, so these win over the header and footer link styles */
 .language-switcher .option,
-.language-switcher.list a.option,
-.language-switcher.dropdown a.option {
+.language-switcher a.option {
     display: flex;
     align-items: center;
     gap: .6rem;
@@ -28,25 +30,23 @@
     font-weight: 600;
 }
 
-.language-switcher .check {
+.language-switcher .check { display: none; }
+
+/* In the dropdown: the tick after the current language */
+.check {
     width: .9rem;
     height: .9rem;
     margin-inline-start: auto;
 }
 
-/* ===== List: phone menu and footer ===== */
-
-.language-switcher.list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1rem;
-}
-
-.language-switcher.list .check { display: none; }
-
+/* Phone menu: under the menu items, separated by a line. On desktop the dropdown takes over. */
 .language-switcher.in-menu {
     padding-top: .5rem;
     border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+@media (min-width: 960px) {
+    .language-switcher.in-menu { display: none; }
 }
 
 .language-switcher.in-footer {
@@ -68,86 +68,6 @@
     height: 1rem;
 }
 
-/* ===== Dropdown: desktop header ===== */
-
-.language-switcher.dropdown {
-    position: relative;
-}
-
-.language-switcher.dropdown summary {
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    min-height: 2.5rem;
-    padding: 0 .65rem;
-    border: 1px solid rgba(255, 255, 255, .15);
-    border-radius: 999px;
-    color: #fff;
-    font-size: .8rem;
-    font-weight: 600;
-    letter-spacing: .04em;
-    list-style: none;
-    cursor: pointer;
-    user-select: none;
-    transition: border-color .15s, background-color .15s;
-}
-
-.language-switcher.dropdown summary::-webkit-details-marker { display: none; }
-
-.language-switcher.dropdown summary:focus-visible {
-    outline: 2px solid var(--yellow);
-    outline-offset: 2px;
-}
-
-.language-switcher.dropdown .chevron {
-    width: .75rem;
-    height: .75rem;
-    opacity: .7;
-    transition: transform .15s;
-}
-
-.language-switcher.dropdown[open] summary {
-    border-color: rgba(255, 255, 255, .35);
-    background: rgba(255, 255, 255, .06);
-}
-
-.language-switcher.dropdown[open] .chevron { transform: rotate(180deg); }
-
-.language-switcher.dropdown .options {
-    position: absolute;
-    top: calc(100% + .5rem);
-    inset-inline-end: 0;
-    z-index: 30;
-    min-width: 12rem;
-    margin: 0;
-    padding: .35rem;
-    list-style: none;
-    border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 12px;
-    background: #1c1c1c;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
-}
-
-.language-switcher.dropdown .option,
-.language-switcher.dropdown a.option {
-    min-height: 2.5rem;
-    padding: 0 .7rem;
-    border-radius: 8px;
-}
-
 @media (hover: hover) {
-    .language-switcher.dropdown summary:hover { border-color: rgba(255, 255, 255, .35); }
-
-    .language-switcher.list a.option:hover,
-    .language-switcher.dropdown a.option:hover { color: var(--yellow); }
-
-    .language-switcher.dropdown a.option:hover { background: rgba(255, 255, 255, .06); }
-}
-
-/* The header shows the list in the phone menu and the dropdown from 960px; one of the two is hidden */
-.language-switcher.dropdown.in-header { display: none; }
-
-@media (min-width: 960px) {
-    .language-switcher.list.in-menu { display: none; }
-    .language-switcher.dropdown.in-header { display: block; }
+    .language-switcher a.option:hover { color: var(--yellow); }
 }
