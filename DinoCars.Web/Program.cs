@@ -10,11 +10,11 @@ using DinoCars.Infrastructure.Media;
 using DinoCars.Web.Components;
 using DinoCars.Web.Components.Account;
 using DinoCars.Web.Endpoints;
+using DinoCars.Web.Errors;
 using DinoCars.Web.Helpers;
 using DinoCars.Web.Hosting;
 using DinoCars.Web.Localization;
 using DinoCars.Web.Security;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -42,10 +42,8 @@ builder.Services.AddAuthentication(options =>
     })
     .AddIdentityCookies();
 
-// Cookies only ever travel over HTTPS (the "Secure" flag), also when a proxy forgets to say the request was HTTPS.
-// ConfigureAll covers every Identity cookie: sign-in, two-factor and "remember this device".
-builder.Services.ConfigureAll<CookieAuthenticationOptions>(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
-builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
+// Cookie rules (HTTPS only, one cookie for every language path): see CookieExtensions.
+builder.Services.AddSecureCookies();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.Configure<WorkshopOptions>(builder.Configuration.GetSection(WorkshopOptions.SectionName));
@@ -139,6 +137,7 @@ app.UseCanonicalHost();
 app.UseSiteLanguages();
 
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+app.UseErrorPagesAsPageViews();
 app.UseHttpsRedirection();
 app.UseRateLimiter();
 app.UseMediaFiles();

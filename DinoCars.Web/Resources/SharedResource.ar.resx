@@ -286,6 +286,12 @@
   <data name="Er ging iets mis bij het versturen. Probeer het opnieuw of bel ons even." xml:space="preserve">
     <value>حدث خطأ أثناء الإرسال. حاول مرة أخرى أو اتصل بنا.</value>
   </data>
+  <data name="Er ging iets mis met je aanvraag" xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك</value>
+  </data>
+  <data name="Er ging iets mis – Dino Cars" xml:space="preserve">
+    <value>حدث خطأ – Dino Cars</value>
+  </data>
   <data name="Er is een onverwachte fout opgetreden." xml:space="preserve">
     <value>حدث خطأ غير متوقع.</value>
   </data>
@@ -432,6 +438,9 @@
   </data>
   <data name="Kleur" xml:space="preserve">
     <value>اللون</value>
+  </data>
+  <data name="Laad de pagina opnieuw en probeer het nog eens." xml:space="preserve">
+    <value>يرجى إعادة تحميل الصفحة والمحاولة مرة أخرى.</value>
   </data>
   <data name="Laatst bijgewerkt: {0}" xml:space="preserve">
     <value>آخر تحديث: {0}</value>
