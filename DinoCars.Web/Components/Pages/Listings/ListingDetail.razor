@@ -9,29 +9,29 @@
 
 @if (_listing is not null)
 {
-    <Seo Title="@($"{_listing.Title} ({_listing.Year}) te koop – Dino Cars Alken")"
+    <Seo Title="@T["{0} ({1}) te koop – Dino Cars Alken", _listing.Title, _listing.Year]"
          Description="@MetaDescription"
          ImageUrl="@_listing.Photos.FirstOrDefault()?.LargeUrl">
         <ListingSchema Listing="_listing" />
     </Seo>
 
     <article class="listing container">
-        <a class="back" href="occasies">← Alle occasies</a>
+        <a class="back" href="occasies"><span class="arrow" aria-hidden="true">←</span> @T["Alle occasies"]</a>
 
         <div class="layout">
             <div class="gallery">
                 @if (_listing.Photos.Count == 0)
                 {
-                    <div class="no-photo">Foto's volgen</div>
+                    <div class="no-photo">@T["Foto's volgen"]</div>
                 }
                 else
                 {
-                    <div class="slides" tabindex="0" aria-label="Foto's van de @_listing.Title">
+                    <div class="slides" tabindex="0" aria-label="@T["Foto's van de {0}", _listing.Title]">
                         @for (var i = 0; i < _listing.Photos.Count; i++)
                         {
                             var photo = _listing.Photos[i];
                             <figure id="@PhotoAnchor(i)">
-                                <img src="@photo.LargeUrl" alt="@($"{_listing.Title}, foto {i + 1}")"
+                                <img src="@photo.LargeUrl" alt="@T["{0}, foto {1}", _listing.Title, i + 1]"
                                      width="@photo.Width" height="@photo.Height"
                                      loading="@(i == 0 ? "eager" : "lazy")" decoding="async" />
                             </figure>
@@ -40,13 +40,13 @@
 
                     @if (_listing.Photos.Count > 1)
                     {
-                        <p class="swipe-hint">Swipe voor meer foto's · @_listing.Photos.Count foto's</p>
+                        <p class="swipe-hint">@T["Swipe voor meer foto's · {0} foto's", _listing.Photos.Count]</p>
 
                         <ol class="thumbs">
                             @for (var i = 0; i < _listing.Photos.Count; i++)
                             {
                                 <li>
-                                    <a href="@($"{PageUrl}#{PhotoAnchor(i)}")" aria-label="Toon foto @(i + 1)">
+                                    <a href="@($"{PageUrl}#{PhotoAnchor(i)}")" aria-label="@T["Toon foto {0}", i + 1]">
                                         <img src="@_listing.Photos[i].ThumbnailUrl" alt="" loading="lazy" decoding="async" />
                                     </a>
                                 </li>
@@ -59,49 +59,49 @@
             <aside class="panel">
                 @if (_listing.Status != ListingStatus.ForSale)
                 {
-                    <span class="status status-@_listing.Status.ToString().ToLowerInvariant()">@ListingFormat.StatusLabel(_listing.Status)</span>
+                    <span class="status status-@_listing.Status.ToString().ToLowerInvariant()">@T[ListingFormat.StatusLabel(_listing.Status)]</span>
                 }
 
                 <h1>@_listing.Title</h1>
-                <p class="subtitle">@ListingFormat.Summary(_listing.Year, _listing.Mileage, _listing.FuelType, _listing.Transmission)</p>
+                <p class="subtitle">@ListingFormat.Summary(_listing.Year, _listing.Mileage, _listing.FuelType, _listing.Transmission, T)</p>
                 <p class="price">@ListingFormat.Price(_listing.Price)</p>
 
                 @if (_listing.Status == ListingStatus.Sold)
                 {
                     <div class="sold-note">
-                        <p>Deze wagen is verkocht. Op zoek naar iets gelijkaardigs? Laat het ons weten, dan zoeken we mee.</p>
-                        <a class="btn btn-yellow" href="occasies">Bekijk andere occasies</a>
+                        <p>@T["Deze wagen is verkocht. Op zoek naar iets gelijkaardigs? Laat het ons weten, dan zoeken we mee."]</p>
+                        <a class="btn btn-yellow" href="occasies">@T["Bekijk andere occasies"]</a>
                     </div>
                 }
                 else
                 {
                     <div class="actions">
-                        <a class="btn btn-yellow" href="@GarageInfo.PhoneLink">Bel @GarageInfo.Phone</a>
+                        <a class="btn btn-yellow" href="@GarageInfo.PhoneLink">@T["Bel"] <bdi dir="ltr">@GarageInfo.Phone</bdi></a>
                         <a class="btn btn-whatsapp" href="@WhatsAppLink.Create(GarageInfo.Phone, WhatsAppMessage)"
-                           target="_blank" rel="noopener">Stuur een WhatsApp</a>
+                           target="_blank" rel="noopener">@T["Stuur een WhatsApp"]</a>
                     </div>
-                    <p class="note">Bezichtiging en proefrit op afspraak in onze garage in @GarageInfo.City.</p>
+                    <p class="note">@T["Bezichtiging en proefrit op afspraak in onze garage in {0}.", GarageInfo.City]</p>
                 }
 
-                <h2>Kenmerken</h2>
+                <h2>@T["Kenmerken"]</h2>
                 <dl class="specs">
-                    <dt>Merk</dt><dd>@_listing.Make</dd>
-                    <dt>Model</dt><dd>@_listing.Model</dd>
+                    <dt>@T["Merk"]</dt><dd><bdi>@_listing.Make</bdi></dd>
+                    <dt>@T["Model"]</dt><dd><bdi>@_listing.Model</bdi></dd>
                     @if (_listing.Version is not null)
                     {
-                        <dt>Uitvoering</dt><dd>@_listing.Version</dd>
+                        <dt>@T["Uitvoering"]</dt><dd><bdi>@_listing.Version</bdi></dd>
                     }
-                    <dt>Bouwjaar</dt><dd>@_listing.Year</dd>
-                    <dt>Kilometerstand</dt><dd>@ListingFormat.Mileage(_listing.Mileage)</dd>
-                    <dt>Brandstof</dt><dd>@ListingFormat.FuelLabel(_listing.FuelType)</dd>
-                    <dt>Versnellingsbak</dt><dd>@ListingFormat.TransmissionLabel(_listing.Transmission)</dd>
+                    <dt>@T["Bouwjaar"]</dt><dd>@_listing.Year</dd>
+                    <dt>@T["Kilometerstand"]</dt><dd><bdi>@ListingFormat.Mileage(_listing.Mileage)</bdi></dd>
+                    <dt>@T["Brandstof"]</dt><dd>@T[ListingFormat.FuelLabel(_listing.FuelType)]</dd>
+                    <dt>@T["Versnellingsbak"]</dt><dd>@T[ListingFormat.TransmissionLabel(_listing.Transmission)]</dd>
                     @if (_listing.PowerKw is { } powerKw)
                     {
-                        <dt>Vermogen</dt><dd>@ListingFormat.Power(powerKw)</dd>
+                        <dt>@T["Vermogen"]</dt><dd><bdi>@ListingFormat.Power(powerKw, T)</bdi></dd>
                     }
                     @if (_listing.Color is not null)
                     {
-                        <dt>Kleur</dt><dd>@_listing.Color</dd>
+                        <dt>@T["Kleur"]</dt><dd><bdi>@_listing.Color</bdi></dd>
                     }
                 </dl>
             </aside>
@@ -110,8 +110,9 @@
         @if (_listing.Description is not null)
         {
             <section class="description">
-                <h2>Omschrijving</h2>
-                <p>@_listing.Description</p>
+                <h2>@T["Omschrijving"]</h2>
+                @* Written by the garage in Dutch; lang tells browsers and screen readers so *@
+                <p lang="nl" dir="auto">@_listing.Description</p>
             </section>
         }
     </article>
@@ -126,12 +127,12 @@
     private string PageUrl => ListingFormat.Url(_listing!.Reference, _listing.Slug);
 
     private string MetaDescription =>
-        $"{_listing!.Title}, {ListingFormat.Summary(_listing.Year, _listing.Mileage, _listing.FuelType, _listing.Transmission)}. " +
-        $"{ListingFormat.Price(_listing.Price)}. Te koop bij {GarageInfo.Name} in {GarageInfo.City}.";
+        $"{_listing!.Title}, {ListingFormat.Summary(_listing.Year, _listing.Mileage, _listing.FuelType, _listing.Transmission, T)}. " +
+        $"{ListingFormat.Price(_listing.Price)}. " + T["Te koop bij {0} in {1}.", GarageInfo.Name, GarageInfo.City];
 
     private string WhatsAppMessage =>
-        $"Hallo {GarageInfo.Name}, ik heb interesse in de {_listing!.Title} ({_listing.Year}, {ListingFormat.Price(_listing.Price)}). " +
-        Navigation.ToAbsoluteUri(PageUrl);
+        T["Hallo {0}, ik heb interesse in de {1} ({2}, {3}).", GarageInfo.Name, _listing!.Title, _listing.Year, ListingFormat.Price(_listing.Price)] +
+        " " + Navigation.ToAbsoluteUri(PageUrl);
 
     protected override async Task OnInitializedAsync()
     {

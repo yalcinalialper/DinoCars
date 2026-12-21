@@ -8,13 +8,13 @@
 .opening-hours th {
     padding: .2rem 1rem .2rem 0;
     font-weight: 600;
-    text-align: left;
+    text-align: start;
     text-transform: capitalize;
 }
 
 .opening-hours td {
     padding: .2rem 0;
-    text-align: right;
+    text-align: end;
     white-space: nowrap;
 }
 

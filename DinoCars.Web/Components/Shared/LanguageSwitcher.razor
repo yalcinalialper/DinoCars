@@ -1,0 +1,37 @@
+@*
+    Links to the same page in the other languages. A full page load (data-enhance-nav="false"), because the
+    language also changes <html lang/dir> and the <base href>.
+*@
+@using DinoCars.Domain.Common
+@inject NavigationManager Navigation
+
+<ul class="language-switcher @Class" aria-label="@T["Taal"]">
+    @foreach (var language in SiteLanguages.All)
+    {
+        <li>
+            @if (language == SiteLanguageExtensions.CurrentLanguage)
+            {
+                <span aria-current="true" lang="@language">@Label(language)</span>
+            }
+            else
+            {
+                <a href="@UrlFor(language)" hreflang="@language" lang="@language" data-enhance-nav="false">@Label(language)</a>
+            }
+        </li>
+    }
+</ul>
+
+@code {
+    /// <summary>"in-menu" (header) or "in-footer": where it sits, for the styling.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    // Full name ("Français"), plus a short code for the compact desktop header ("FR"); CSS shows one of the two.
+    private static RenderFragment Label(string language) =>
+        @<text><span class="name">@SiteLanguages.NativeName(language)</span><span class="code" aria-hidden="true">@ShortCode(language)</span></text>;
+
+    private static string ShortCode(string language) =>
+        language == SiteLanguages.Arabic ? "عربي" : language.ToUpperInvariant();
+
+    private string UrlFor(string language) =>
+        SiteLanguageExtensions.LocalizedPath(language, Navigation.ToBaseRelativePath(Navigation.Uri));
+}

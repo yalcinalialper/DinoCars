@@ -38,6 +38,9 @@
 
 .logo span { color: var(--yellow); }
 
+/* The logo is the brand name in Latin letters: it keeps its look in every language */
+.logo { direction: ltr; unicode-bidi: isolate; }
+
 /* --- Menu toggle (checkbox hack) --- */
 
 /* Visually hidden, but still reachable with the keyboard */
@@ -58,7 +61,7 @@
     place-items: center;
     width: var(--tap);
     height: var(--tap);
-    margin-right: -.5rem;
+    margin-inline-end: -.5rem;
     border-radius: 8px;
     cursor: pointer;
 }
@@ -83,7 +86,7 @@
 .nav-toggle-label span::after {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
 }
 
 .nav-toggle-label span::before { top: -7px; }
@@ -121,7 +124,7 @@
     font-family: inherit;
     font-size: 1rem;
     font-weight: 500;
-    text-align: left;
+    text-align: start;
     text-decoration: none;
     cursor: pointer;
     transition: color .15s;
@@ -154,6 +157,17 @@
     .logout button:hover { color: #fff; }
 
     .header-inner ::deep .nav-cta:hover { background: var(--yellow-hover); color: var(--black); }
+}
+
+/* Small phones (360px): the button text is longer in French and English ("Prendre rendez-vous"),
+   so logo and button get a bit smaller and the header stays on one line. */
+@media (max-width: 400px) {
+    .logo { font-size: 1.3rem; }
+
+    .header-inner ::deep .nav-cta {
+        padding: 0 .65rem;
+        font-size: .8rem;
+    }
 }
 
 /* =====================================================================
@@ -236,7 +250,7 @@ main { min-height: 60vh; }
         flex-direction: row;
         align-items: center;
         gap: 1.5rem;
-        margin-left: auto;
+        margin-inline-start: auto;
         padding: 0;
     }
 
@@ -271,7 +285,7 @@ main { min-height: 60vh; }
     display: none;
     position: fixed;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     z-index: 1000;
     padding: .6rem 1.25rem .7rem;
@@ -281,7 +295,7 @@ main { min-height: 60vh; }
 
 #blazor-error-ui .dismiss {
     position: absolute;
-    right: .75rem;
+    inset-inline-end: .75rem;
     top: .5rem;
     cursor: pointer;
 }

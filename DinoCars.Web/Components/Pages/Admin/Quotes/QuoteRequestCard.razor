@@ -1,4 +1,5 @@
 @using System.Globalization
+@using DinoCars.AppLogic.Localization
 @using DinoCars.AppLogic.Quotes.Admin
 @using DinoCars.Domain.Common
 @using DinoCars.Domain.Quotes
@@ -19,6 +20,10 @@
             <strong>@Quote.CustomerName</strong>
             <a href="tel:@Quote.Phone">@PhoneNumberFormat.Display(Quote.Phone)</a>
             <a href="mailto:@Quote.Email">@Quote.Email</a>
+            @if (Quote.Language != SiteLanguages.Default)
+            {
+                <span class="language">Schreef in het @SiteLanguages.DutchName(Quote.Language): antwoord liefst in die taal</span>
+            }
         </div>
         <div>
             <span class="label">Voertuig</span>
@@ -65,10 +70,14 @@
 
     private bool NoteChanged => (string.IsNullOrWhiteSpace(_note) ? null : _note.Trim()) != Quote.StaffNote;
 
-    private string Subject => $"Offerte {Quote.Vehicle} ({Quote.LicensePlate}) – {GarageInfo.Name}";
+    // Replies start in the language the customer wrote in; Dino writes the rest.
+    private CultureInfo CustomerCulture => SiteLanguages.Culture(Quote.Language);
 
-    private string ReplyMessage =>
-        $"Hallo {Quote.FirstName}, hier {GarageInfo.Name} over uw offerteaanvraag voor uw {Quote.Vehicle} ({Quote.LicensePlate}).";
+    private string Subject => AppText.Format(CustomerCulture, "Offerte {0} ({1}) – {2}", Quote.Vehicle, Quote.LicensePlate, GarageInfo.Name);
+
+    private string ReplyMessage => AppText.Format(CustomerCulture,
+        "Hallo {0}, hier {1} over uw offerteaanvraag voor uw {2} ({3}).",
+        Quote.FirstName, GarageInfo.Name, Quote.Vehicle, Quote.LicensePlate);
 
     private string MailLink =>
         $"mailto:{Quote.Email}?subject={Uri.EscapeDataString(Subject)}&body={Uri.EscapeDataString(ReplyMessage + "\n\n")}";

@@ -1,15 +1,15 @@
 ﻿@page "/"
 
-<Seo Title="Dino Cars – Garage in Alken | Onderhoud, herstellingen en airco"
-     Description="Garage Dino Cars in Alken: onderhoud, herstellingen, olie verversen, airco, remmen, banden en diagnose. Vakkundig, eerlijk en betaalbaar. Maak online een afspraak.">
+<Seo Title="@T["Dino Cars – Garage in Alken | Onderhoud, herstellingen en airco"]"
+     Description="@T["Garage Dino Cars in Alken: onderhoud, herstellingen, olie verversen, airco, remmen, banden en diagnose. Vakkundig, eerlijk en betaalbaar. Maak online een afspraak."]">
     <LocalBusinessSchema />
 </Seo>
 
 <section class="hero">
     <div class="container">
-        <p class="eyebrow">Garage in Alken</p>
-        <h1>Uw auto in<br /><span>goede handen!</span></h1>
-        <p class="lead">Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar.</p>
+        <p class="eyebrow">@T["Garage in Alken"]</p>
+        <h1>@T["Uw auto in"]<br /><span>@T["goede handen!"]</span></h1>
+        <p class="lead">@T["Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar."]</p>
     </div>
 </section>
 
@@ -20,26 +20,26 @@
 
 <section id="diensten" class="section">
     <div class="container">
-        <p class="eyebrow">Wat we doen</p>
-        <h2>Onze diensten</h2>
+        <p class="eyebrow">@T["Wat we doen"]</p>
+        <h2>@T["Onze diensten"]</h2>
 
         <ul class="services">
             @foreach (var service in Services)
             {
-                <li class="service">@service</li>
+                <li class="service">@T[service]</li>
             }
         </ul>
 
-        <p class="quote-hint">Eerst weten wat het kost? <a href="offerte">Vraag vrijblijvend een offerte aan</a>.</p>
+        <p class="quote-hint">@T["Eerst weten wat het kost?"] <a href="offerte">@T["Vraag vrijblijvend een offerte aan"]</a>.</p>
     </div>
 </section>
 
 <section class="section dark">
     <div class="container">
         <ul class="values">
-            <li>Betrouwbaar</li>
-            <li>Transparant</li>
-            <li>Betaalbaar</li>
+            <li>@T["Betrouwbaar"]</li>
+            <li>@T["Transparant"]</li>
+            <li>@T["Betaalbaar"]</li>
         </ul>
     </div>
 </section>
