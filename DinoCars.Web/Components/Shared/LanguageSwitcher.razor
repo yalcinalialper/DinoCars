@@ -1,35 +1,64 @@
 @*
-    Links to the same page in the other languages. A full page load (data-enhance-nav="false"), because the
-    language also changes <html lang/dir> and the <base href>.
+    The same page in the other languages.
+    Dropdown: a compact button in the desktop header ("🇬🇧 EN ▾"), built on <details>, so it works without
+    JavaScript; js/nav.js only closes it on a click outside or Escape.
+    List: flags with names, in the phone menu and the footer.
+    Links do a full page load (data-enhance-nav="false"), because the language also changes <html lang/dir>
+    and the <base href>.
 *@
 @using DinoCars.Domain.Common
 @inject NavigationManager Navigation
 
-<ul class="language-switcher @Class" aria-label="@T["Taal"]">
-    @foreach (var language in SiteLanguages.All)
-    {
-        <li>
-            @if (language == SiteLanguageExtensions.CurrentLanguage)
+@if (Dropdown)
+{
+    <details class="language-switcher dropdown @Class">
+        <summary aria-label="@T["Taal"]: @SiteLanguages.NativeName(Current)">
+            <Flag Language="@Current" />
+            <span class="code">@Code(Current)</span>
+            <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </summary>
+        <ul class="options">
+            @foreach (var language in SiteLanguages.All)
             {
-                <span aria-current="true" lang="@language">@Label(language)</span>
+                <li>@Option(language)</li>
             }
-            else
-            {
-                <a href="@UrlFor(language)" hreflang="@language" lang="@language" data-enhance-nav="false">@Label(language)</a>
-            }
-        </li>
-    }
-</ul>
+        </ul>
+    </details>
+}
+else
+{
+    <ul class="language-switcher list @Class" aria-label="@T["Taal"]">
+        @foreach (var language in SiteLanguages.All)
+        {
+            <li>@Option(language)</li>
+        }
+    </ul>
+}
 
 @code {
-    /// <summary>"in-menu" (header) or "in-footer": where it sits, for the styling.</summary>
+    /// <summary>true: the compact dropdown for the desktop header; false: a list of flags with names.</summary>
+    [Parameter] public bool Dropdown { get; set; }
+
+    /// <summary>Where it sits ("in-menu", "in-footer"), for the styling.</summary>
     [Parameter] public string? Class { get; set; }
 
-    // Full name ("Français"), plus a short code for the compact desktop header ("FR"); CSS shows one of the two.
-    private static RenderFragment Label(string language) =>
-        @<text><span class="name">@SiteLanguages.NativeName(language)</span><span class="code" aria-hidden="true">@ShortCode(language)</span></text>;
+    private static string Current => SiteLanguageExtensions.CurrentLanguage;
 
-    private static string ShortCode(string language) =>
+    private RenderFragment Option(string language) => language == Current
+        ? @<span class="option" aria-current="true" lang="@language">
+              <Flag Language="@language" /><span class="name">@SiteLanguages.NativeName(language)</span>
+              <svg class="check" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <path d="M2.5 6.3 5 8.8l4.5-5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+          </span>
+        : @<a class="option" href="@UrlFor(language)" hreflang="@language" lang="@language" data-enhance-nav="false">
+              <Flag Language="@language" /><span class="name">@SiteLanguages.NativeName(language)</span>
+          </a>;
+
+    // "EN", "FR", …; Arabic as "عربي" (Latin letters "AR" mean little to Arabic readers).
+    private static string Code(string language) =>
         language == SiteLanguages.Arabic ? "عربي" : language.ToUpperInvariant();
 
     private string UrlFor(string language) =>

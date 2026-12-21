@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Translations of e-mails to customers, service names and back-office message starters. Key = the Dutch text, value = the tr text. Keep {0} placeholders. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=", " xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="12V-accu testen" xml:space="preserve">
+    <value>12V akü testi</value>
+  </data>
+  <data name="Adres:" xml:space="preserve">
+    <value>Adres:</value>
+  </data>
+  <data name="Airco invullen" xml:space="preserve">
+    <value>Klima gazı dolumu</value>
+  </data>
+  <data name="Auto poleren" xml:space="preserve">
+    <value>Pasta cila</value>
+  </data>
+  <data name="Autoruit herstel / vervanging" xml:space="preserve">
+    <value>Cam tamiri / değişimi</value>
+  </data>
+  <data name="Banden wisselen &amp; balanceren" xml:space="preserve">
+    <value>Lastik değişimi ve balans</value>
+  </data>
+  <data name="Bedankt voor uw aanvraag. We bekijken onze planning en bevestigen uw afspraak zo snel mogelijk." xml:space="preserve">
+    <value>Talebiniz için teşekkür ederiz. Programımızı kontrol edip randevunuzu en kısa sürede onaylayacağız.</value>
+  </data>
+  <data name="Beste {0}," xml:space="preserve">
+    <value>Merhaba {0},</value>
+  </data>
+  <data name="ddd d MMM 'om' HH:mm" xml:space="preserve">
+    <value>d MMM ddd 'saat' HH:mm</value>
+  </data>
+  <data name="dddd d MMMM 'om' HH:mm" xml:space="preserve">
+    <value>d MMMM dddd 'saat' HH:mm</value>
+  </data>
+  <data name="dddd d MMMM yyyy 'om' HH:mm" xml:space="preserve">
+    <value>d MMMM yyyy dddd 'saat' HH:mm</value>
+  </data>
+  <data name="Diagnose" xml:space="preserve">
+    <value>Arıza tespiti</value>
+  </data>
+  <data name="Diensten:" xml:space="preserve">
+    <value>Hizmetler:</value>
+  </data>
+  <data name="Goed nieuws: uw afspraak is bevestigd. We kijken ernaar uit u te zien." xml:space="preserve">
+    <value>Güzel haber: randevunuz onaylandı. Sizi görmeyi dört gözle bekliyoruz.</value>
+  </data>
+  <data name="Hallo {0}, helaas kunnen we uw afspraak op {1} niet inplannen. Zullen we samen een ander moment zoeken?" xml:space="preserve">
+    <value>Merhaba {0}, maalesef {1} tarihli randevunuzu planlayamıyoruz. Birlikte başka bir zaman bulalım mı?</value>
+  </data>
+  <data name="Hallo {0}, hier {1} over uw afspraak op {2} ({3})." xml:space="preserve">
+    <value>Merhaba {0}, {1} olarak {2} tarihli randevunuz ({3}) hakkında yazıyoruz.</value>
+  </data>
+  <data name="Hallo {0}, hier {1} over uw offerteaanvraag voor uw {2} ({3})." xml:space="preserve">
+    <value>Merhaba {0}, {1} olarak {2} ({3}) aracınız için fiyat teklifi talebiniz hakkında yazıyoruz.</value>
+  </data>
+  <data name="Hallo {0}, uw afspraak bij {1} op {2} ({3}) is bevestigd. Tot dan! Details: {4}" xml:space="preserve">
+    <value>Merhaba {0}, {1} ile {2} tarihli randevunuz ({3}) onaylandı. Görüşmek üzere! Ayrıntılar: {4}</value>
+  </data>
+  <data name="Hallo {0}, uw afspraak bij {1} op {2} is geannuleerd." xml:space="preserve">
+    <value>Merhaba {0}, {1} ile {2} tarihli randevunuz iptal edildi.</value>
+  </data>
+  <data name="Helaas kunnen we uw afspraak op {0} niet bevestigen." xml:space="preserve">
+    <value>Maalesef {0} tarihli randevunuzu onaylayamıyoruz.</value>
+  </data>
+  <data name="Kies gerust een ander moment via {0}" xml:space="preserve">
+    <value>Başka bir zaman seçmek için: {0}</value>
+  </data>
+  <data name="Kunt u toch niet komen? Laat het ons zo snel mogelijk weten: bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
+    <value>Gelemeyecek misiniz? Lütfen en kısa sürede bize haber verin: {0} numarasını arayın, WhatsApp'tan yazın veya bu e-postayı yanıtlayın.</value>
+  </data>
+  <data name="Lichten checken" xml:space="preserve">
+    <value>Far ve lamba kontrolü</value>
+  </data>
+  <data name="Met vriendelijke groeten," xml:space="preserve">
+    <value>Saygılarımızla,</value>
+  </data>
+  <data name="of neem contact met ons op: bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
+    <value>ya da bizimle iletişime geçin: {0} numarasını arayın, WhatsApp'tan yazın veya bu e-postayı yanıtlayın.</value>
+  </data>
+  <data name="Offerte {0} ({1}) – {2}" xml:space="preserve">
+    <value>Fiyat teklifi {0} ({1}) – {2}</value>
+  </data>
+  <data name="Olie verversen" xml:space="preserve">
+    <value>Yağ değişimi</value>
+  </data>
+  <data name="Onderhoud" xml:space="preserve">
+    <value>Bakım</value>
+  </data>
+  <data name="Onze planning laat het op dat moment niet toe." xml:space="preserve">
+    <value>Programımız o saatte buna izin vermiyor.</value>
+  </data>
+  <data name="Overige" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Remmen controleren" xml:space="preserve">
+    <value>Fren kontrolü</value>
+  </data>
+  <data name="Route:" xml:space="preserve">
+    <value>Yol tarifi:</value>
+  </data>
+  <data name="U krijgt daarover nog een e-mail." xml:space="preserve">
+    <value>Bu konuda size ayrıca bir e-posta göndereceğiz.</value>
+  </data>
+  <data name="Uw afspraak bekijken:" xml:space="preserve">
+    <value>Randevunuzu görüntüleyin:</value>
+  </data>
+  <data name="Uw afspraak bij {0} is bevestigd – {1}" xml:space="preserve">
+    <value>{0} randevunuz onaylandı – {1}</value>
+  </data>
+  <data name="Uw afspraak bij {0} is geannuleerd – {1}" xml:space="preserve">
+    <value>{0} randevunuz iptal edildi – {1}</value>
+  </data>
+  <data name="Uw afspraak op {0} is geannuleerd." xml:space="preserve">
+    <value>{0} tarihli randevunuz iptal edildi.</value>
+  </data>
+  <data name="Uw afspraakaanvraag bij {0} – {1}" xml:space="preserve">
+    <value>{0} randevu talebiniz – {1}</value>
+  </data>
+  <data name="Wagen:" xml:space="preserve">
+    <value>Araç:</value>
+  </data>
+  <data name="Wanneer:" xml:space="preserve">
+    <value>Tarih:</value>
+  </data>
+  <data name="Was dit niet de bedoeling, of wilt u een nieuwe afspraak? Maak er een via {0}" xml:space="preserve">
+    <value>Bu bir hata mıydı, yoksa yeni bir randevu mu istiyorsunuz? Yeni randevu için: {0}</value>
+  </data>
+  <data name="We hebben uw afspraakaanvraag ontvangen – {0}" xml:space="preserve">
+    <value>Randevu talebinizi aldık – {0}</value>
+  </data>
+  <data name="Wilt u nog iets wijzigen of heeft u een vraag? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
+    <value>Bir şeyi değiştirmek mi istiyorsunuz veya bir sorunuz mu var? {0} numarasını arayın, WhatsApp'tan yazın veya bu e-postayı yanıtlayın.</value>
+  </data>
+</root>

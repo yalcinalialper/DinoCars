@@ -1,86 +1,153 @@
-/* Language switcher: a row of four links. In the header's phone menu and in the footer: full names.
-   In the desktop header: short codes (NL EN FR عربي), so the menu still fits on one line.
-   Two classes per selector, so these win over the header and footer link styles. */
+/* ===== Shared ===== */
 
 .language-switcher {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.language-switcher.in-menu a,
-.language-switcher.in-menu span[aria-current],
-.language-switcher.in-footer a,
-.language-switcher.in-footer span[aria-current] {
-    display: inline-flex;
+/* Two classes per selector, so these win over the header and footer link styles */
+.language-switcher .option,
+.language-switcher.list a.option,
+.language-switcher.dropdown a.option {
+    display: flex;
     align-items: center;
+    gap: .6rem;
     width: auto;
     min-height: var(--tap);
     padding: 0;
     border: none;
-    color: rgba(255, 255, 255, .7);
+    color: rgba(255, 255, 255, .78);
     font-size: .95rem;
     font-weight: 500;
     text-decoration: none;
 }
 
-.language-switcher.in-menu span[aria-current],
-.language-switcher.in-footer span[aria-current] {
+.language-switcher .option[aria-current] {
     color: var(--yellow);
     font-weight: 600;
 }
 
-.language-switcher .code { display: none; }
+.language-switcher .check {
+    width: .9rem;
+    height: .9rem;
+    margin-inline-start: auto;
+}
 
-/* In the phone menu: under the menu items, separated by a line */
+/* ===== List: phone menu and footer ===== */
+
+.language-switcher.list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+}
+
+.language-switcher.list .check { display: none; }
+
 .language-switcher.in-menu {
-    padding-top: .25rem;
+    padding-top: .5rem;
     border-top: 1px solid rgba(255, 255, 255, .08);
 }
 
-.language-switcher.in-footer { margin-bottom: .75rem; }
+.language-switcher.in-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    margin-bottom: .75rem;
+}
 
-.language-switcher.in-footer a,
-.language-switcher.in-footer span[aria-current] {
+.language-switcher.in-footer .option,
+.language-switcher.in-footer a.option {
     min-height: 0;
-    padding-block: .2rem;
+    padding-block: .3rem;
     font-size: .85rem;
 }
 
-@media (hover: hover) {
-    .language-switcher.in-menu a:hover,
-    .language-switcher.in-footer a:hover { color: var(--yellow); }
+.language-switcher.in-footer ::deep .flag {
+    width: 1rem;
+    height: 1rem;
 }
 
+/* ===== Dropdown: desktop header ===== */
+
+.language-switcher.dropdown {
+    position: relative;
+}
+
+.language-switcher.dropdown summary {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2.5rem;
+    padding: 0 .65rem;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 999px;
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s, background-color .15s;
+}
+
+.language-switcher.dropdown summary::-webkit-details-marker { display: none; }
+
+.language-switcher.dropdown summary:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.language-switcher.dropdown .chevron {
+    width: .75rem;
+    height: .75rem;
+    opacity: .7;
+    transition: transform .15s;
+}
+
+.language-switcher.dropdown[open] summary {
+    border-color: rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .06);
+}
+
+.language-switcher.dropdown[open] .chevron { transform: rotate(180deg); }
+
+.language-switcher.dropdown .options {
+    position: absolute;
+    top: calc(100% + .5rem);
+    inset-inline-end: 0;
+    z-index: 30;
+    min-width: 12rem;
+    margin: 0;
+    padding: .35rem;
+    list-style: none;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 12px;
+    background: #1c1c1c;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+
+.language-switcher.dropdown .option,
+.language-switcher.dropdown a.option {
+    min-height: 2.5rem;
+    padding: 0 .7rem;
+    border-radius: 8px;
+}
+
+@media (hover: hover) {
+    .language-switcher.dropdown summary:hover { border-color: rgba(255, 255, 255, .35); }
+
+    .language-switcher.list a.option:hover,
+    .language-switcher.dropdown a.option:hover { color: var(--yellow); }
+
+    .language-switcher.dropdown a.option:hover { background: rgba(255, 255, 255, .06); }
+}
+
+/* The header shows the list in the phone menu and the dropdown from 960px; one of the two is hidden */
+.language-switcher.dropdown.in-header { display: none; }
+
 @media (min-width: 960px) {
-    .language-switcher.in-menu {
-        gap: .75rem;
-        padding: 0;
-        padding-inline-start: 1.25rem;
-        border-top: none;
-        border-inline-start: 1px solid rgba(255, 255, 255, .15);
-    }
-
-    .language-switcher.in-menu a,
-    .language-switcher.in-menu span[aria-current] {
-        min-height: 0;
-        font-size: .8rem;
-        font-weight: 600;
-        letter-spacing: .04em;
-    }
-
-    /* Short code on screen; the full name stays readable for screen readers */
-    .language-switcher.in-menu .code { display: inline; }
-
-    .language-switcher.in-menu .name {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
+    .language-switcher.list.in-menu { display: none; }
+    .language-switcher.dropdown.in-header { display: block; }
 }

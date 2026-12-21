@@ -4,7 +4,7 @@ namespace DinoCars.Domain.Common
 {
     /// <summary>
     /// The languages the public website speaks. Dutch is the default (and the only language of the back office);
-    /// the others live under /en, /fr and /ar. Every language formats prices in euro and dates in the Gregorian
+    /// the others live under /en, /fr, /tr and /ar. Every language formats prices in euro and dates in the Gregorian
     /// calendar (also Arabic: "ar-SA" would switch to the Hijri calendar and Saudi riyal).
     /// </summary>
     public static class SiteLanguages
@@ -12,15 +12,16 @@ namespace DinoCars.Domain.Common
         public const string Dutch = "nl";
         public const string English = "en";
         public const string French = "fr";
+        public const string Turkish = "tr";
         public const string Arabic = "ar";
 
         public const string Default = Dutch;
 
         /// <summary>In the order of the language switcher.</summary>
-        public static readonly IReadOnlyList<string> All = [Dutch, English, French, Arabic];
+        public static readonly IReadOnlyList<string> All = [Dutch, English, French, Turkish, Arabic];
 
-        /// <summary>The languages with a URL prefix (/en, /fr, /ar): all but the default.</summary>
-        public static readonly IReadOnlyList<string> Prefixed = [English, French, Arabic];
+        /// <summary>The languages with a URL prefix (/en, /fr, /tr, /ar): all but the default.</summary>
+        public static readonly IReadOnlyList<string> Prefixed = [English, French, Turkish, Arabic];
 
         public static bool IsSupported(string? code) => code is not null && All.Contains(code);
 
@@ -40,6 +41,7 @@ namespace DinoCars.Domain.Common
         {
             English => "en-IE",
             French => "fr-BE",
+            Turkish => "tr-BE",
             Arabic => "ar-BE",
             _ => "nl-BE"
         });
@@ -49,6 +51,7 @@ namespace DinoCars.Domain.Common
         {
             English => "en_GB",
             French => "fr_FR",
+            Turkish => "tr_TR",
             Arabic => "ar_AR",
             _ => "nl_BE"
         };
@@ -60,6 +63,7 @@ namespace DinoCars.Domain.Common
         {
             English => "English",
             French => "Français",
+            Turkish => "Türkçe",
             Arabic => "العربية",
             _ => "Nederlands"
         };
@@ -69,6 +73,7 @@ namespace DinoCars.Domain.Common
         {
             English => "Engels",
             French => "Frans",
+            Turkish => "Turks",
             Arabic => "Arabisch",
             _ => "Nederlands"
         };

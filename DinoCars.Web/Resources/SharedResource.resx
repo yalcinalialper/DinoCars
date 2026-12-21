@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- Dutch is the default: the keys ARE the Dutch texts, so this file stays empty. Translations of the website are in the .en/.fr/.ar files. -->
+  <!-- Dutch is the default: the keys ARE the Dutch texts, so this file stays empty. Translations of the website are in the .en/.fr/.tr/.ar files. -->
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
