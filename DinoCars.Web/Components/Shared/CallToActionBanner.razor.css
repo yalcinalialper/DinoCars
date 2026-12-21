@@ -1,0 +1,87 @@
+/* Slanted edges: the section is clipped to a parallelogram; padding keeps the text clear of the slants. */
+.cta-banner {
+    --slant: clamp(1.5rem, 5vw, 4.5rem);
+    position: relative;
+    isolation: isolate;
+    margin-top: 1rem;
+    padding: calc(var(--slant) + 3rem) 0 calc(var(--slant) + 3.25rem);
+    overflow: hidden;
+    background: var(--black);
+    color: #fff;
+    text-align: center;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% 55%; /* on narrow screens keep the mechanics in view */
+}
+
+/* Darkening layer: white text stays readable on any photo (WCAG contrast) */
+.cta-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(18, 18, 18, .72), rgba(18, 18, 18, .86));
+}
+
+.values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem 0;
+    margin: 0 0 .9rem;
+    padding: 0;
+    list-style: none;
+    color: var(--yellow);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+    .values li + li::before {
+        content: "•";
+        margin: 0 .7rem;
+        color: rgba(255, 255, 255, .4);
+    }
+
+h2 {
+    max-width: 720px;
+    margin: 0 auto .75rem;
+    font-family: var(--brand-font);
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+p {
+    max-width: 520px;
+    margin: 0 auto 1.6rem;
+    color: rgba(255, 255, 255, .8);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .65rem;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+    .actions {
+        flex-direction: row;
+        justify-content: center;
+        max-width: none;
+    }
+}

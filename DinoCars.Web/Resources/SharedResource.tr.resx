@@ -31,6 +31,9 @@
   <data name="Achternaam is verplicht." xml:space="preserve">
     <value>Soyad zorunludur.</value>
   </data>
+  <data name="Adres en openingsuren" xml:space="preserve">
+    <value>Adres ve çalışma saatleri</value>
+  </data>
   <data name="Afgerond" xml:space="preserve">
     <value>Tamamlandı</value>
   </data>
@@ -51,6 +54,9 @@
   </data>
   <data name="Airco invullen" xml:space="preserve">
     <value>Klima gazı dolumu</value>
+  </data>
+  <data name="Al onze diensten" xml:space="preserve">
+    <value>Tüm hizmetlerimiz</value>
   </data>
   <data name="Alle" xml:space="preserve">
     <value>Tümü</value>
@@ -91,11 +97,17 @@
   <data name="Bekijk andere occasies" xml:space="preserve">
     <value>Diğer ikinci el araçları görün</value>
   </data>
+  <data name="Bekijk de occasies" xml:space="preserve">
+    <value>İkinci el araçları görün</value>
+  </data>
   <data name="Bekijk de tweedehandswagens die Dino Cars in Alken te koop aanbiedt. Gecontroleerd door onze eigen garage. Bel of stuur een WhatsApp voor een bezichtiging." xml:space="preserve">
     <value>Dino Cars'ın Alken'de satışa sunduğu ikinci el araçlara göz atın. Kendi servisimizde kontrol edildi. İncelemek için arayın veya WhatsApp'tan yazın.</value>
   </data>
   <data name="Bekijk onze occasies" xml:space="preserve">
     <value>İkinci el araçlarımıza göz atın</value>
+  </data>
+  <data name="Bekijk onze tweedehandswagens, met foto's, prijs en alle gegevens." xml:space="preserve">
+    <value>İkinci el araçlarımıza göz atın: fotoğraflar, fiyat ve tüm detaylar.</value>
   </data>
   <data name="Bel" xml:space="preserve">
     <value>Ara:</value>
@@ -376,6 +388,9 @@
   <data name="Herladen" xml:space="preserve">
     <value>Yeniden yükle</value>
   </data>
+  <data name="Herstellingen" xml:space="preserve">
+    <value>Onarımlar</value>
+  </data>
   <data name="Hervatten" xml:space="preserve">
     <value>Devam et</value>
   </data>
@@ -435,6 +450,9 @@
   </data>
   <data name="Klacht?" xml:space="preserve">
     <value>Şikâyetiniz mi var?</value>
+  </data>
+  <data name="Klein of groot onderhoud, olie verversen en airco, voor alle merken." xml:space="preserve">
+    <value>Küçük veya büyük bakım, yağ değişimi ve klima, tüm markalar için.</value>
   </data>
   <data name="Kleur" xml:space="preserve">
     <value>Renk</value>
@@ -556,6 +574,9 @@
   <data name="Omschrijving" xml:space="preserve">
     <value>Açıklama</value>
   </data>
+  <data name="Onderhoud" xml:space="preserve">
+    <value>Bakım</value>
+  </data>
   <data name="Onderhoud &amp; herstelling" xml:space="preserve">
     <value>Bakım ve onarım</value>
   </data>
@@ -567,9 +588,6 @@
   </data>
   <data name="onjuiste gegevens te laten verbeteren;" xml:space="preserve">
     <value>yanlış verileri düzelttirmek;</value>
-  </data>
-  <data name="Onze diensten" xml:space="preserve">
-    <value>Hizmetlerimiz</value>
   </data>
   <data name="onze privacyverklaring" xml:space="preserve">
     <value>gizlilik bildirimimiz</value>
@@ -598,6 +616,9 @@
   <data name="pk" xml:space="preserve">
     <value>bg</value>
   </data>
+  <data name="Plan online uw afspraak in een paar klikken, of bel ons gewoon even." xml:space="preserve">
+    <value>Randevunuzu birkaç tıkla online alın ya da bizi arayın.</value>
+  </data>
   <data name="Plan online uw onderhoud, olie verversen, airco, remmen, banden of diagnose bij Dino Cars in Alken. Kies zelf een dag en uur." xml:space="preserve">
     <value>Alken'deki Dino Cars'ta bakım, yağ değişimi, klima, fren, lastik veya arıza tespiti için online randevu alın. Günü ve saati kendiniz seçin.</value>
   </data>
@@ -624,6 +645,9 @@
   </data>
   <data name="Remmen" xml:space="preserve">
     <value>Frenler</value>
+  </data>
+  <data name="Remmen, banden, autoruiten en diagnose van storingen. Vraag gerust eerst een prijs." xml:space="preserve">
+    <value>Frenler, lastikler, camlar ve arıza teşhisi. Önce fiyat sormaktan çekinmeyin.</value>
   </data>
   <data name="Route plannen" xml:space="preserve">
     <value>Yol tarifi al</value>
@@ -760,6 +784,9 @@
   <data name="voornaam, achternaam, telefoonnummer en (optioneel) e-mailadres." xml:space="preserve">
     <value>ad, soyad, telefon numarası ve (isteğe bağlı) e-posta adresi.</value>
   </data>
+  <data name="Vraag een offerte" xml:space="preserve">
+    <value>Teklif isteyin</value>
+  </data>
   <data name="Vraag over deze afspraak? WhatsApp ons" xml:space="preserve">
     <value>Bu randevuyla ilgili sorunuz mu var? WhatsApp'tan yazın</value>
   </data>
@@ -768,6 +795,15 @@
   </data>
   <data name="Vraag vrijblijvend een prijsofferte aan voor onderhoud, herstelling of schade aan uw auto bij Dino Cars in Alken." xml:space="preserve">
     <value>Alken'deki Dino Cars'tan aracınızın bakımı, onarımı veya hasarı için ücretsiz ve bağlayıcı olmayan fiyat teklifi isteyin.</value>
+  </data>
+  <data name="Vragen, of is uw auto toe aan onderhoud?" xml:space="preserve">
+    <value>Sorunuz mu var, yoksa aracınızın bakımı mı geldi?</value>
+  </data>
+  <data name="Vragen? Bel, stuur een WhatsApp of kom langs in Alken." xml:space="preserve">
+    <value>Sorunuz mu var? Arayın, WhatsApp gönderin veya Alken'e uğrayın.</value>
+  </data>
+  <data name="Waarmee kunnen we u helpen?" xml:space="preserve">
+    <value>Size nasıl yardımcı olabiliriz?</value>
   </data>
   <data name="Waarom gebruiken we die gegevens?" xml:space="preserve">
     <value>Bu verileri neden kullanıyoruz?</value>

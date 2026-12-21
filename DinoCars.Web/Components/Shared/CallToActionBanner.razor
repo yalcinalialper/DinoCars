@@ -1,0 +1,31 @@
+@*
+    Wide banner with slanted top and bottom edges over a darkened photo: one question and the two ways to act
+    on it (book online or call). Without a photo the banner is plain black.
+*@
+
+<section class="cta-banner" aria-labelledby="cta-title">
+    @if (Image is not null)
+    {
+        <img class="background" src="@($"{Image}-1920.webp")" srcset="@($"{Image}-960.webp 960w, {Image}-1920.webp 1920w")"
+             sizes="100vw" alt="" loading="lazy" decoding="async" />
+    }
+    <div class="container content">
+        <ul class="values">
+            <li>@T["Betrouwbaar"]</li>
+            <li>@T["Transparant"]</li>
+            <li>@T["Betaalbaar"]</li>
+        </ul>
+        <h2 id="cta-title">@T["Vragen, of is uw auto toe aan onderhoud?"]</h2>
+        <p>@T["Plan online uw afspraak in een paar klikken, of bel ons gewoon even."]</p>
+        <div class="actions">
+            <a href="afspraak" class="btn btn-yellow">@T["Maak een afspraak"]</a>
+            <a href="@GarageInfo.PhoneLink" class="btn btn-outline"><span>@T["Bel"] <bdi dir="ltr">@GarageInfo.Phone</bdi></span></a>
+        </div>
+    </div>
+</section>
+
+@code {
+    /// <summary>Decorative background photo: root-relative path without size and extension, e.g. "/images/home/workshop"
+    /// for workshop-960.webp and workshop-1920.webp (3:2).</summary>
+    [Parameter] public string? Image { get; set; }
+}
