@@ -2,7 +2,6 @@
 @using System.Globalization
 @using DinoCars.AppLogic
 @using DinoCars.AppLogic.Availability
-@using DinoCars.AppLogic.Localization
 @using DinoCars.Domain
 @using DinoCars.Domain.Common
 @using DinoCars.Domain.Enums
@@ -11,45 +10,47 @@
 @inject IOptions<WorkshopOptions> WorkshopOptions
 
 @* NoIndex: this page contains personal appointment details and must never appear in Google *@
-<Seo Title="@T["Uw afspraak – Dino Cars"]" NoIndex="true" />
+<Seo Title="Uw afspraak – Dino Cars" NoIndex="true" />
 
 <section class="confirmation">
     @if (_reservation is null)
     {
-        <h1>@T["Afspraak niet gevonden"]</h1>
-        <p>@T["Deze link is ongeldig of de afspraak bestaat niet meer."]</p>
+        <h1>Afspraak niet gevonden</h1>
+        <p>Deze link is ongeldig of de afspraak bestaat niet meer.</p>
     }
     else
     {
-        <h1>@T["Bedankt, uw aanvraag is ontvangen!"]</h1>
-        <p class="status">@T["Status:"] <strong>@T[StatusText(_reservation.Status)]</strong></p>
+        <h1>Bedankt, uw aanvraag is ontvangen!</h1>
+        <p class="status">Status: <strong>@StatusText(_reservation.Status)</strong></p>
 
         <dl>
-            <dt>@T["Datum"]</dt>
-            <dd>@ToLocal(_reservation.StartUtc).ToString("dddd d MMMM yyyy", CultureInfo.CurrentCulture)</dd>
+            <dt>Datum</dt>
+            <dd>@ToLocal(_reservation.StartUtc).ToString("dddd d MMMM yyyy", Dutch)</dd>
 
-            <dt>@T["Uur"]</dt>
-            <dd><bdi>@ToLocal(_reservation.StartUtc).ToString("HH:mm") – @ToLocal(_reservation.EndUtc).ToString("HH:mm")</bdi></dd>
+            <dt>Uur</dt>
+            <dd>@ToLocal(_reservation.StartUtc).ToString("HH:mm") – @ToLocal(_reservation.EndUtc).ToString("HH:mm")</dd>
 
-            <dt>@T["Voertuig"]</dt>
-            <dd><bdi>@_reservation.Vehicle.Make @_reservation.Vehicle.Model</bdi> (<bdi>@LicensePlateFormat.Display(_reservation.Vehicle.LicensePlate)</bdi>)</dd>
+            <dt>Voertuig</dt>
+            <dd>@_reservation.Vehicle.Make @_reservation.Vehicle.Model (@LicensePlateFormat.Display(_reservation.Vehicle.LicensePlate))</dd>
 
-            <dt>@T["Diensten"]</dt>
-            <dd>@string.Join(T[", "].Value, _reservation.Services.Select(s => AppText.ServiceName(s.ServiceType.Name, CultureInfo.CurrentUICulture)))</dd>
+            <dt>Diensten</dt>
+            <dd>@string.Join(", ", _reservation.Services.Select(s => s.ServiceType.Name))</dd>
         </dl>
 
-        <p class="hint">@T["Bewaar deze pagina: via deze link kunt u uw afspraak altijd terugvinden."]</p>
+        <p class="hint">Bewaar deze pagina: via deze link kunt u uw afspraak altijd terugvinden.</p>
         <p>
             <a class="btn btn-yellow" target="_blank" rel="noopener"
                href="@WhatsAppLink.Create(GarageInfo.Phone, QuestionMessage)">
-                @T["Vraag over deze afspraak? WhatsApp ons"]
+                Vraag over deze afspraak? WhatsApp ons
             </a>
         </p>
-        <p class="hint">@T["Of bel ons op"] <a href="@GarageInfo.PhoneLink" dir="ltr">@GarageInfo.Phone</a>.</p>
+        <p class="hint">Of bel ons op <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>.</p>
     }
 </section>
 
 @code {
+    private static readonly CultureInfo Dutch = new("nl-BE");
+
     [Parameter] public string Token { get; set; } = "";
 
     private Reservation? _reservation;
@@ -73,10 +74,9 @@
         _ => status.ToString()
     };
 
-    // The garage reads it in Dutch-speaking Belgium, but the customer writes in their own language.
     private string QuestionMessage => _reservation is null
-        ? ""
-        : T["Hallo Dino Cars, ik heb een vraag over mijn afspraak op {0} ({1}).",
-            ToLocal(_reservation.StartUtc).ToString(T["dddd d MMMM 'om' HH:mm"], CultureInfo.CurrentCulture),
-            LicensePlateFormat.Display(_reservation.Vehicle.LicensePlate)];
+    ? ""
+    : $"Hallo Dino Cars, ik heb een vraag over mijn afspraak op " +
+      $"{ToLocal(_reservation.StartUtc).ToString("dddd d MMMM 'om' HH:mm", Dutch)} " +
+      $"({LicensePlateFormat.Display(_reservation.Vehicle.LicensePlate)}).";
 }

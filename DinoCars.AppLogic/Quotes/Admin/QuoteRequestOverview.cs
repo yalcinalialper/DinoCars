@@ -17,6 +17,5 @@ namespace DinoCars.AppLogic.Quotes.Admin
         string Vin,
         int Mileage,
         string Description,
-        string? StaffNote,
-        string Language);
+        string? StaffNote);
 }

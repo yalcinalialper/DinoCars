@@ -1,25 +1,20 @@
 using System.Globalization;
 using DinoCars.Domain.Listings;
-using Microsoft.Extensions.Localization;
 
 namespace DinoCars.Web.Helpers
 {
-    /// <summary>
-    /// How listing data is shown. One place, so every page shows it the same way.
-    /// Numbers follow the page's language (all Belgian cultures, so always in euro); the labels are Dutch
-    /// and pages pass their translator (<c>T</c>) to show them in the visitor's language.
-    /// </summary>
+    /// <summary>How listing data is shown to Dutch-speaking visitors. One place, so every page shows it the same way.</summary>
     public static class ListingFormat
     {
+        private static readonly CultureInfo Dutch = new("nl-BE");
         private const double HorsepowerPerKw = 1.35962;
 
-        public static string Price(decimal price) => price.ToString("C0", CultureInfo.CurrentCulture);
+        public static string Price(decimal price) => price.ToString("C0", Dutch);
 
-        public static string Mileage(int kilometers) => $"{kilometers.ToString("N0", CultureInfo.CurrentCulture)} km";
+        public static string Mileage(int kilometers) => $"{kilometers.ToString("N0", Dutch)} km";
 
         /// <summary>"135 kW (184 pk)": Belgian buyers think in pk, the registration papers say kW.</summary>
-        public static string Power(int kw, IStringLocalizer? translate = null) =>
-            $"{kw} kW ({Math.Round(kw * HorsepowerPerKw)} {Translate("pk", translate)})";
+        public static string Power(int kw) => $"{kw} kW ({Math.Round(kw * HorsepowerPerKw)} pk)";
 
         public static string FuelLabel(FuelType fuelType) => fuelType switch
         {
@@ -48,10 +43,8 @@ namespace DinoCars.Web.Helpers
         };
 
         /// <summary>"2019 · 120.000 km · Diesel · Automaat"</summary>
-        public static string Summary(int year, int mileage, FuelType fuelType, Transmission transmission, IStringLocalizer? translate = null) =>
-            $"{year} · {Mileage(mileage)} · {Translate(FuelLabel(fuelType), translate)} · {Translate(TransmissionLabel(transmission), translate)}";
-
-        private static string Translate(string dutch, IStringLocalizer? translate) => translate is null ? dutch : translate[dutch].Value;
+        public static string Summary(int year, int mileage, FuelType fuelType, Transmission transmission) =>
+            $"{year} · {Mileage(mileage)} · {FuelLabel(fuelType)} · {TransmissionLabel(transmission)}";
 
         /// <summary>Relative URL of a car's public page, e.g. "occasies/k3f9x2ab/bmw-320d-2018".</summary>
         public static string Url(string reference, string slug) => $"occasies/{reference}/{slug}";

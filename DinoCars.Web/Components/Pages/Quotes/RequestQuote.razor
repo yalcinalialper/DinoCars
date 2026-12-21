@@ -5,95 +5,96 @@
 @using DinoCars.Domain.Exceptions
 @inject IJSRuntime JS
 
-<Seo Title="@T["Offerte aanvragen – Dino Cars, garage in Alken"]"
-     Description="@T["Vraag vrijblijvend een prijsofferte aan voor onderhoud, herstelling of schade aan uw auto bij Dino Cars in Alken."]" />
+<Seo Title="Offerte aanvragen – Dino Cars, garage in Alken"
+     Description="Vraag vrijblijvend een prijsofferte aan voor onderhoud, herstelling of schade aan uw auto bij Dino Cars in Alken." />
 
 <section class="form-page">
     @if (_submittedFirstName is not null)
     {
         <div class="thanks" role="status">
             <span class="check" aria-hidden="true">✓</span>
-            <h1>@T["Bedankt, {0}!", _submittedFirstName]</h1>
+            <h1>Bedankt, @_submittedFirstName!</h1>
             <p>
-                @T["We hebben uw aanvraag goed ontvangen. We bekijken wat er moet gebeuren en bezorgen u zo snel mogelijk een prijs per e-mail of telefoon."]
+                We hebben uw aanvraag goed ontvangen. We bekijken wat er moet gebeuren en bezorgen u
+                zo snel mogelijk een prijs per e-mail of telefoon.
             </p>
-            <p class="hint">@T["Dringend? Bel ons op"] <a href="@GarageInfo.PhoneLink" dir="ltr">@GarageInfo.Phone</a>.</p>
-            <a class="btn btn-yellow" href="./">@T["Terug naar de homepagina"]</a>
+            <p class="hint">Dringend? Bel ons op <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>.</p>
+            <a class="btn btn-yellow" href="/">Terug naar de homepagina</a>
         </div>
     }
     else
     {
         <header class="form-page-header">
-            <h1>@T["Offerte aanvragen"]</h1>
-            <p>@T["Vertel ons wat er moet gebeuren. U krijgt vrijblijvend een prijs, zonder verrassingen."]</p>
+            <h1>Offerte aanvragen</h1>
+            <p>Vertel ons wat er moet gebeuren. U krijgt vrijblijvend een prijs, zonder verrassingen.</p>
         </header>
 
         <EditForm Model="_form" OnValidSubmit="SubmitAsync">
             <DataAnnotationsValidator />
 
             <div class="step">
-                <h2><span>1</span> @T["Wat moet er gebeuren?"]</h2>
+                <h2><span>1</span> Wat moet er gebeuren?</h2>
                 <label class="field">
-                    @T["Omschrijving"]
+                    Omschrijving
                     <InputTextArea @bind-Value="_form.Description" rows="5"
-                                   placeholder="@T["bv. Grote onderhoudsbeurt, remblokken vooraan vervangen, deuk in de achterdeur…"]" />
-                    <FieldError For="() => _form.Description" />
+                                   placeholder="bv. Grote onderhoudsbeurt, remblokken vooraan vervangen, deuk in de achterdeur…" />
+                    <ValidationMessage For="() => _form.Description" />
                 </label>
             </div>
 
             <div class="step">
-                <h2><span>2</span> @T["Uw voertuig"]</h2>
+                <h2><span>2</span> Uw voertuig</h2>
                 <div class="grid">
-                    <label class="field">@T["Merk"]
-                        <InputText @bind-Value="_form.Make" placeholder="@T["bv. Volkswagen"]" />
-                        <FieldError For="() => _form.Make" />
+                    <label class="field">Merk
+                        <InputText @bind-Value="_form.Make" placeholder="bv. Volkswagen" />
+                        <ValidationMessage For="() => _form.Make" />
                     </label>
-                    <label class="field">@T["Model"]
-                        <InputText @bind-Value="_form.Model" placeholder="@T["bv. Golf"]" />
-                        <FieldError For="() => _form.Model" />
+                    <label class="field">Model
+                        <InputText @bind-Value="_form.Model" placeholder="bv. Golf" />
+                        <ValidationMessage For="() => _form.Model" />
                     </label>
-                    <label class="field">@T["Bouwjaar"]
+                    <label class="field">Bouwjaar
                         <InputNumber @bind-Value="_form.Year" inputmode="numeric" />
-                        <FieldError For="() => _form.Year" />
+                        <ValidationMessage For="() => _form.Year" />
                     </label>
-                    <label class="field">@T["Kilometerstand"]
+                    <label class="field">Kilometerstand
                         <InputNumber @bind-Value="_form.Mileage" inputmode="numeric" />
-                        <FieldError For="() => _form.Mileage" />
+                        <ValidationMessage For="() => _form.Mileage" />
                     </label>
-                    <label class="field">@T["Nummerplaat"]
-                        <InputText @bind-Value="_form.LicensePlate" placeholder="1-ABC-123" dir="ltr" />
-                        <FieldError For="() => _form.LicensePlate" />
+                    <label class="field">Nummerplaat
+                        <InputText @bind-Value="_form.LicensePlate" placeholder="1-ABC-123" />
+                        <ValidationMessage For="() => _form.LicensePlate" />
                     </label>
-                    <label class="field">@T["Chassisnummer (VIN)"]
-                        <InputText @bind-Value="_form.Vin" dir="ltr" autocapitalize="characters" autocomplete="off"
+                    <label class="field">Chassisnummer (VIN)
+                        <InputText @bind-Value="_form.Vin" autocapitalize="characters" autocomplete="off"
                                    spellcheck="false" maxlength="25" />
-                        <FieldError For="() => _form.Vin" />
+                        <ValidationMessage For="() => _form.Vin" />
                     </label>
                 </div>
                 <p class="vin-help">
-                    @T["Het chassisnummer (17 tekens) staat op uw inschrijvingsbewijs in vak E, of onderaan de voorruit aan de bestuurderskant."]
-                    @T["We hebben het nodig om de juiste onderdelen en prijzen op te zoeken."]
+                    Het chassisnummer (17 tekens) staat op uw inschrijvingsbewijs in vak <strong>E</strong>,
+                    of onderaan de voorruit aan de bestuurderskant. We hebben het nodig om de juiste onderdelen en prijzen op te zoeken.
                 </p>
             </div>
 
             <div class="step">
-                <h2><span>3</span> @T["Uw gegevens"]</h2>
+                <h2><span>3</span> Uw gegevens</h2>
                 <div class="grid">
-                    <label class="field">@T["Voornaam"]
+                    <label class="field">Voornaam
                         <InputText @bind-Value="_form.FirstName" autocomplete="given-name" />
-                        <FieldError For="() => _form.FirstName" />
+                        <ValidationMessage For="() => _form.FirstName" />
                     </label>
-                    <label class="field">@T["Achternaam"]
+                    <label class="field">Achternaam
                         <InputText @bind-Value="_form.LastName" autocomplete="family-name" />
-                        <FieldError For="() => _form.LastName" />
+                        <ValidationMessage For="() => _form.LastName" />
                     </label>
-                    <label class="field">@T["Telefoon"]
-                        <InputText @bind-Value="_form.Phone" type="tel" autocomplete="tel" placeholder="0491 23 45 67" dir="ltr" />
-                        <FieldError For="() => _form.Phone" />
+                    <label class="field">Telefoon
+                        <InputText @bind-Value="_form.Phone" type="tel" autocomplete="tel" placeholder="0491 23 45 67" />
+                        <ValidationMessage For="() => _form.Phone" />
                     </label>
-                    <label class="field">@T["E-mail"]
-                        <InputText @bind-Value="_form.Email" type="email" autocomplete="email" dir="ltr" />
-                        <FieldError For="() => _form.Email" />
+                    <label class="field">E-mail
+                        <InputText @bind-Value="_form.Email" type="email" autocomplete="email" />
+                        <ValidationMessage For="() => _form.Email" />
                     </label>
                 </div>
             </div>
@@ -109,11 +110,11 @@
             <ErrorMessage Message="@_errorMessage" />
 
             <button type="submit" class="btn-submit" disabled="@_submitting">
-                @(_submitting ? T["Bezig…"] : T["Offerte aanvragen"])
+                @(_submitting ? "Bezig…" : "Offerte aanvragen")
             </button>
             <p class="hint">
-                @T["We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren."]
-                @T["Meer info in"] <a href="privacy">@T["onze privacyverklaring"]</a>.
+                We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren.
+                Meer info in onze <a href="privacy">privacyverklaring</a>.
             </p>
         </EditForm>
     }
@@ -132,11 +133,11 @@
 
         if (_spamGuard.LooksLikeBot(_form.Website))
         {
-            _errorMessage = T[FormSpamGuard.RejectionMessage];
+            _errorMessage = FormSpamGuard.RejectionMessage;
             return;
         }
 
-        var details = _form.ToDetails(SiteLanguageExtensions.CurrentLanguage);
+        var details = _form.ToDetails();
 
         _submitting = true;
         try
@@ -149,7 +150,7 @@
         }
         catch (DomainException ex)
         {
-            _errorMessage = T[ex.Message];
+            _errorMessage = ex.Message;
         }
         finally
         {

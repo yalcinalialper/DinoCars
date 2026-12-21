@@ -7,7 +7,6 @@
 .back {
     display: inline-flex;
     align-items: center;
-    gap: .35rem;
     min-height: var(--tap);
     margin-bottom: .25rem;
     color: var(--muted);
@@ -177,8 +176,8 @@
     font-size: .925rem;
 }
 
-.specs dt { padding-inline-end: 1.5rem; color: var(--muted); }
-.specs dd { font-weight: 500; text-align: end; }
+.specs dt { padding-right: 1.5rem; color: var(--muted); }
+.specs dd { font-weight: 500; text-align: right; }
 
 /* ----- Description ----- */
 .description {

@@ -7,15 +7,15 @@
     @foreach (var day in Week)
     {
         <tr>
-            <th>@CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day)</th>
+            <th>@Dutch.DateTimeFormat.GetDayName(day)</th>
             <td>
                 @if (WorkshopOptions.Value.OpeningHours.TryGetValue(day, out var hours))
                 {
-                    <bdi>@hours.Open.ToString("HH:mm")<text> – </text>@hours.Close.ToString("HH:mm")</bdi>
+                    @hours.Open.ToString("HH:mm")<text> – </text>@hours.Close.ToString("HH:mm")
                 }
                 else
                 {
-                    <span class="closed">@T["Gesloten"]</span>
+                    <span class="closed">Gesloten</span>
                 }
             </td>
         </tr>
@@ -23,6 +23,8 @@
 </table>
 
 @code {
+    private static readonly CultureInfo Dutch = new("nl-BE");
+
     private static readonly DayOfWeek[] Week =
     [
         DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday,

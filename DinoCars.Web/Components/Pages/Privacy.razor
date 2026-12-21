@@ -1,8 +1,6 @@
 @page "/privacy"
-@using System.Globalization
 @using DinoCars.Infrastructure.Data
 @using Microsoft.Extensions.Options
-@using DinoCars.Domain.Common
 @inject IOptions<DataRetentionOptions> RetentionOptions
 
 @*
@@ -10,91 +8,100 @@
     This is a solid starting point, not legal advice: let Dino (or his accountant) check it before launch.
 *@
 
-<Seo Title="@T["Privacyverklaring – Dino Cars"]"
-     Description="@T["Hoe Dino Cars in Alken omgaat met uw persoonsgegevens wanneer u een afspraak maakt of een offerte aanvraagt."]" />
+<Seo Title="Privacyverklaring – Dino Cars"
+     Description="Hoe Dino Cars in Alken omgaat met uw persoonsgegevens wanneer u een afspraak maakt of een offerte aanvraagt." />
 
 <article class="privacy container">
-    <h1>@T["Privacyverklaring"]</h1>
-    <p class="updated">@T["Laatst bijgewerkt: {0}", new DateOnly(2026, 12, 21).ToString("d MMMM yyyy", CultureInfo.CurrentCulture)]</p>
+    <h1>Privacyverklaring</h1>
+    <p class="updated">Laatst bijgewerkt: 19 december 2026</p>
 
-    @if (SiteLanguageExtensions.CurrentLanguage != SiteLanguages.Default)
-    {
-        <p class="hint">@T["Bij verschillen tussen de vertalingen geldt de Nederlandse versie."] <a href="/privacy" lang="nl" hreflang="nl" data-enhance-nav="false">Nederlands</a></p>
-    }
-
-    <p>@T["Bij {0} gaan we zorgvuldig om met uw persoonsgegevens. Hieronder leest u welke gegevens we verzamelen wanneer u een afspraak maakt of een offerte aanvraagt, waarom we dat doen en welke rechten u heeft.", GarageInfo.Name]</p>
-
-    <h2>@T["Wie zijn wij?"]</h2>
     <p>
-        @T["{0}, eenmanszaak van {1}, is verantwoordelijk voor de verwerking van uw gegevens.", GarageInfo.Name, GarageInfo.LegalOwner]<br />
-        <bdi>@GarageInfo.Address</bdi><br />
-        @T["Ondernemings- en btw-nummer:"] <bdi>@GarageInfo.CompanyNumber</bdi><br />
-        <a href="mailto:@GarageInfo.Email" dir="ltr">@GarageInfo.Email</a> · <a href="@GarageInfo.PhoneLink" dir="ltr">@GarageInfo.Phone</a>
+        Bij @GarageInfo.Name gaan we zorgvuldig om met uw persoonsgegevens. Hieronder leest u welke gegevens
+        we verzamelen wanneer u een afspraak maakt of een offerte aanvraagt, waarom we dat doen en welke rechten u heeft.
     </p>
 
-    <h2>@T["Welke gegevens verzamelen we?"]</h2>
+    <h2>Wie zijn wij?</h2>
+    <p>
+        @GarageInfo.Name, eenmanszaak van @GarageInfo.LegalOwner, is verantwoordelijk voor de verwerking van uw gegevens.<br />
+        @GarageInfo.Address<br />
+        Ondernemings- en btw-nummer: @GarageInfo.CompanyNumber<br />
+        <a href="mailto:@GarageInfo.Email">@GarageInfo.Email</a> · <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>
+    </p>
+
+    <h2>Welke gegevens verzamelen we?</h2>
     <ul>
-        <li><strong>@T["Contactgegevens:"]</strong> @T["voornaam, achternaam, telefoonnummer en (optioneel) e-mailadres."]</li>
-        <li><strong>@T["Voertuiggegevens:"]</strong> @T["merk, model, nummerplaat, kilometerstand en (optioneel) chassisnummer."]</li>
-        <li><strong>@T["Afspraakgegevens:"]</strong> @T["de gekozen diensten, datum en uur, uw opmerkingen en de taal waarin u de afspraak maakte."]</li>
+        <li><strong>Contactgegevens:</strong> voornaam, achternaam, telefoonnummer en (optioneel) e-mailadres.</li>
+        <li><strong>Voertuiggegevens:</strong> merk, model, nummerplaat, kilometerstand en (optioneel) chassisnummer.</li>
+        <li><strong>Afspraakgegevens:</strong> de gekozen diensten, datum en uur, en uw opmerkingen.</li>
         <li>
-            <strong>@T["Offerteaanvragen:"]</strong> @T["uw omschrijving van de werken, uw contactgegevens (inclusief e-mailadres), de gegevens van uw voertuig (inclusief bouwjaar en chassisnummer) en de taal waarin u de aanvraag deed."]
+            <strong>Offerteaanvragen:</strong> uw omschrijving van de werken, uw contactgegevens (inclusief e-mailadres)
+            en de gegevens van uw voertuig, inclusief bouwjaar en chassisnummer.
         </li>
     </ul>
 
-    <h2>@T["Waarom gebruiken we die gegevens?"]</h2>
+    <h2>Waarom gebruiken we die gegevens?</h2>
     <p>
-        @T["We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen."]
-        @T["Dat doen we omdat het nodig is om onze dienstverlening aan u uit te voeren of op uw verzoek voor te bereiden (artikel 6.1.b AVG). We gebruiken uw gegevens niet voor reclame."]
+        We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren
+        (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen.
+        Dat doen we omdat het nodig is om onze dienstverlening aan u uit te voeren of op uw verzoek voor te bereiden
+        (artikel 6.1.b AVG). We gebruiken uw gegevens niet voor reclame.
     </p>
 
-    <h2>@T["Hoe lang bewaren we uw gegevens?"]</h2>
+    <h2>Hoe lang bewaren we uw gegevens?</h2>
     <p>
-        @T["We bewaren uw gegevens zolang u klant bij ons bent. Heeft u {0} jaar geen afspraak meer gehad, dan worden uw gegevens automatisch verwijderd.", RetentionOptions.Value.RetentionYears]
+        We bewaren uw gegevens zolang u klant bij ons bent. Heeft u <strong>@RetentionOptions.Value.RetentionYears jaar</strong>
+        geen afspraak meer gehad, dan worden uw gegevens automatisch verwijderd.
     </p>
     <p>
-        @T["Een offerteaanvraag wordt automatisch verwijderd wanneer ze {0} maanden niet meer gewijzigd is.", RetentionOptions.Value.QuoteRequestRetentionMonths]
+        Een offerteaanvraag wordt automatisch verwijderd wanneer ze
+        <strong>@RetentionOptions.Value.QuoteRequestRetentionMonths maanden</strong> niet meer gewijzigd is.
     </p>
 
-    <h2>@T["Met wie delen we uw gegevens?"]</h2>
+    <h2>Met wie delen we uw gegevens?</h2>
     <p>
-        @T["We verkopen uw gegevens nooit en geven ze niet door aan derden voor hun eigen doeleinden. Twee dienstverleners verwerken gegevens alleen in onze opdracht (als verwerker):"]
+        We verkopen uw gegevens nooit en geven ze niet door aan derden voor hun eigen doeleinden.
+        Twee dienstverleners verwerken gegevens alleen in onze opdracht (als verwerker):
     </p>
     <ul>
         <li>
-            <strong>Microsoft (Azure)</strong> @T["host onze website en database, op servers in de Europese Unie."]
+            <strong>Microsoft (Azure)</strong> host onze website en database, op servers in de Europese Unie.
         </li>
         <li>
-            <strong>Brevo</strong> @T["(Frankrijk) verstuurt onze e-mails: de melding aan ons bij een nieuwe afspraak- of offerteaanvraag, en, als u een e-mailadres opgaf, de e-mails aan u over uw afspraak (ontvangen, bevestigd, geweigerd of geannuleerd)."]
-            @T["Die e-mails bevatten enkel wat daarvoor nodig is: uw naam en e-mailadres, het tijdstip, uw wagen en de gekozen diensten. Uw telefoonnummer staat er niet in."]
+            <strong>Brevo</strong> (Frankrijk) verstuurt onze e-mails: de melding aan ons bij een nieuwe afspraak- of
+            offerteaanvraag, en, als u een e-mailadres opgaf, de e-mails aan u over uw afspraak (ontvangen, bevestigd,
+            geweigerd of geannuleerd). Die e-mails bevatten enkel wat daarvoor nodig is: uw naam en e-mailadres, het
+            tijdstip, uw wagen en de gekozen diensten. Uw telefoonnummer staat er niet in.
         </li>
     </ul>
     <p>
-        @T["Neemt u contact met ons op via WhatsApp, dan verloopt dat gesprek via WhatsApp (Meta). Daarop is ook het privacybeleid van WhatsApp van toepassing."]
+        Neemt u contact met ons op via WhatsApp, dan verloopt dat gesprek via WhatsApp (Meta). Daarop is ook
+        het privacybeleid van WhatsApp van toepassing.
     </p>
 
-    <h2>@T["Cookies"]</h2>
+    <h2>Cookies</h2>
     <p>
-        @T["Onze website gebruikt alleen cookies die nodig zijn om de site te laten werken en te beveiligen (bijvoorbeeld voor het inloggen van ons personeel). We gebruiken geen cookies om u te volgen of voor reclame."]
+        Onze website gebruikt alleen cookies die nodig zijn om de site te laten werken en te beveiligen
+        (bijvoorbeeld voor het inloggen van ons personeel). We gebruiken geen cookies om u te volgen of voor reclame.
     </p>
 
-    <h2>@T["Uw rechten"]</h2>
-    <p>@T["U heeft het recht om:"]</p>
+    <h2>Uw rechten</h2>
+    <p>U heeft het recht om:</p>
     <ul>
-        <li>@T["uw gegevens in te kijken;"]</li>
-        <li>@T["onjuiste gegevens te laten verbeteren;"]</li>
-        <li>@T["uw gegevens te laten verwijderen;"]</li>
-        <li>@T["de verwerking te laten beperken of er bezwaar tegen te maken;"]</li>
-        <li>@T["uw gegevens in een gangbaar formaat te ontvangen."]</li>
+        <li>uw gegevens in te kijken;</li>
+        <li>onjuiste gegevens te laten verbeteren;</li>
+        <li>uw gegevens te laten verwijderen;</li>
+        <li>de verwerking te laten beperken of er bezwaar tegen te maken;</li>
+        <li>uw gegevens in een gangbaar formaat te ontvangen.</li>
     </ul>
     <p>
-        @T["Stuur hiervoor een e-mail naar"] <a href="mailto:@GarageInfo.Email" dir="ltr">@GarageInfo.Email</a>.
-        @T["We antwoorden binnen een maand."]
+        Stuur hiervoor een e-mail naar <a href="mailto:@GarageInfo.Email">@GarageInfo.Email</a>.
+        We antwoorden binnen een maand.
     </p>
 
-    <h2>@T["Klacht?"]</h2>
+    <h2>Klacht?</h2>
     <p>
-        @T["Bent u niet tevreden over hoe we met uw gegevens omgaan, laat het ons dan eerst weten. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit:"]
-        <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener" dir="ltr">www.gegevensbeschermingsautoriteit.be</a>.
+        Bent u niet tevreden over hoe we met uw gegevens omgaan, laat het ons dan eerst weten.
+        U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit:
+        <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">www.gegevensbeschermingsautoriteit.be</a>.
     </p>
 </article>

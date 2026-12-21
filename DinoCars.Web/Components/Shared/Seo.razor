@@ -3,10 +3,7 @@
     used by WhatsApp and Facebook when someone shares a link).
     Use it instead of <PageTitle>. Extra head content (like structured data) can go between the tags.
     Pages that should not appear in Google (confirmation, back office) use NoIndex="true".
-    Indexed pages also list their versions in the other languages (hreflang), so Google shows each
-    visitor the right one.
 *@
-@using DinoCars.Domain.Common
 @inject NavigationManager Navigation
 
 <PageTitle>@Title</PageTitle>
@@ -26,12 +23,6 @@
     {
         <link rel="canonical" href="@CanonicalUrl" />
         <meta property="og:url" content="@CanonicalUrl" />
-
-        @foreach (var language in SiteLanguages.All)
-        {
-            <link rel="alternate" hreflang="@language" href="@UrlIn(language)" />
-        }
-        <link rel="alternate" hreflang="x-default" href="@UrlIn(SiteLanguages.Default)" />
     }
 
     @if (!string.IsNullOrWhiteSpace(ImageUrl))
@@ -42,7 +33,7 @@
     <meta property="og:title" content="@Title" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="@GarageInfo.Name" />
-    <meta property="og:locale" content="@OgLocale" />
+    <meta property="og:locale" content="nl_BE" />
 
     @ChildContent
 </HeadContent>
@@ -58,14 +49,4 @@
 
     // The page address without ?query or #fragment: one "official" URL per page for Google.
     private string CanonicalUrl => new Uri(Navigation.Uri).GetLeftPart(UriPartial.Path);
-
-    // The same page (without ?query) in another language, as an absolute URL.
-    private string UrlIn(string language)
-    {
-        var page = new Uri(CanonicalUrl);
-        var baseRelative = Navigation.ToBaseRelativePath(page.ToString());
-        return new Uri(page, SiteLanguageExtensions.LocalizedPath(language, baseRelative)).ToString();
-    }
-
-    private static string OgLocale => SiteLanguages.OpenGraphLocale(SiteLanguageExtensions.CurrentLanguage);
 }

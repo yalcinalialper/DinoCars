@@ -5,23 +5,23 @@
 @* Static page (no live connection): fast on phones and fully readable by Google.
    The filters are a normal GET form, so every filtered view has its own shareable URL. *@
 
-<Seo Title="@T["Occasies te koop – Dino Cars, garage in Alken"]"
-     Description="@T["Bekijk de tweedehandswagens die Dino Cars in Alken te koop aanbiedt. Gecontroleerd door onze eigen garage. Bel of stuur een WhatsApp voor een bezichtiging."]" />
+<Seo Title="Occasies te koop – Dino Cars, garage in Alken"
+     Description="Bekijk de tweedehandswagens die Dino Cars in Alken te koop aanbiedt. Gecontroleerd door onze eigen garage. Bel of stuur een WhatsApp voor een bezichtiging." />
 
 <section class="listings container">
     <header class="page-header">
-        <p class="eyebrow">@T["Occasies"]</p>
-        <h1>@T["Wagens te koop"]</h1>
-        <p class="lead">@T["Tweedehandswagens, nagekeken in onze eigen garage. Bezichtiging en proefrit op afspraak."]</p>
+        <p class="eyebrow">Occasies</p>
+        <h1>Wagens te koop</h1>
+        <p class="lead">Tweedehandswagens, nagekeken in onze eigen garage. Bezichtiging en proefrit op afspraak.</p>
     </header>
 
     @if (_hasAnyListings)
     {
         <form class="filters" method="get" action="occasies" data-auto-submit>
             <label class="field">
-                @T["Merk"]
+                Merk
                 <select name="merk">
-                    <option value="">@T["Alle merken"]</option>
+                    <option value="">Alle merken</option>
                     @foreach (var make in _makes)
                     {
                         <option value="@make" selected="@(make == _search.Make)">@make</option>
@@ -30,20 +30,20 @@
             </label>
 
             <label class="field">
-                @T["Brandstof"]
+                Brandstof
                 <select name="brandstof">
-                    <option value="">@T["Alle"]</option>
+                    <option value="">Alle</option>
                     @foreach (var fuelType in ListingFilterOptions.FuelTypes)
                     {
-                        <option value="@ListingFilterOptions.FuelValue(fuelType)" selected="@(fuelType == _search.FuelType)">@T[ListingFormat.FuelLabel(fuelType)]</option>
+                        <option value="@ListingFilterOptions.FuelValue(fuelType)" selected="@(fuelType == _search.FuelType)">@ListingFormat.FuelLabel(fuelType)</option>
                     }
                 </select>
             </label>
 
             <label class="field">
-                @T["Max. prijs"]
+                Max. prijs
                 <select name="maxprijs">
-                    <option value="">@T["Geen maximum"]</option>
+                    <option value="">Geen maximum</option>
                     @foreach (var price in ListingFilterOptions.MaxPrices)
                     {
                         <option value="@price" selected="@(price == _search.MaxPrice)">@ListingFormat.Price(price)</option>
@@ -52,24 +52,24 @@
             </label>
 
             <label class="field">
-                @T["Sorteren"]
+                Sorteren
                 <select name="sorteer">
                     @foreach (var sort in ListingFilterOptions.Sorts)
                     {
-                        <option value="@sort.Value" selected="@(sort.Sort == _search.Sort)">@T[sort.Label]</option>
+                        <option value="@sort.Value" selected="@(sort.Sort == _search.Sort)">@sort.Label</option>
                     }
                 </select>
             </label>
 
             @* Changing a filter submits automatically; this button is for browsers without JavaScript. *@
-            <noscript><button type="submit" class="btn btn-yellow">@T["Toon resultaten"]</button></noscript>
+            <noscript><button type="submit" class="btn btn-yellow">Toon resultaten</button></noscript>
         </form>
 
         <p class="result-count" aria-live="polite">
-            @(_results.Count == 1 ? T["1 wagen"] : T["{0} wagens", _results.Count])
+            @(_results.Count == 1 ? "1 wagen" : $"{_results.Count} wagens")
             @if (IsFiltered)
             {
-                <a href="occasies">@T["Filters wissen"]</a>
+                <a href="occasies">Filters wissen</a>
             }
         </p>
     }
@@ -88,17 +88,17 @@
         <div class="empty">
             @if (_hasAnyListings)
             {
-                <h2>@T["Geen wagens gevonden"]</h2>
-                <p>@T["Er zijn momenteel geen wagens die aan uw zoekopdracht voldoen."] <a href="occasies">@T["Bekijk alle occasies"]</a>.</p>
+                <h2>Geen wagens gevonden</h2>
+                <p>Er zijn momenteel geen wagens die aan uw zoekopdracht voldoen. <a href="occasies">Bekijk alle occasies</a>.</p>
             }
             else
             {
-                <h2>@T["Momenteel geen occasies te koop"]</h2>
-                <p>@T["Op zoek naar een bepaalde wagen? We denken graag met u mee."]</p>
+                <h2>Momenteel geen occasies te koop</h2>
+                <p>Op zoek naar een bepaalde wagen? We denken graag met u mee.</p>
             }
             <p>
-                @T["Bel ons op"] <a href="@GarageInfo.PhoneLink" dir="ltr">@GarageInfo.Phone</a> @T["of stuur een bericht via"]
-                <a href="@WhatsAppLink.Create(GarageInfo.Phone, T["Hallo Dino Cars, ik ben op zoek naar een wagen."])" target="_blank" rel="noopener">WhatsApp</a>.
+                Bel ons op <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a> of stuur een bericht via
+                <a href="@WhatsAppLink.Create(GarageInfo.Phone, "Hallo Dino Cars, ik ben op zoek naar een wagen.")" target="_blank" rel="noopener">WhatsApp</a>.
             </p>
         </div>
     }

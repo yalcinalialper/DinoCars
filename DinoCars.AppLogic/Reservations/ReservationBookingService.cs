@@ -74,8 +74,7 @@ namespace DinoCars.AppLogic.Reservations
 
                 // 7. Create the reservation. All domain rules are checked inside Create.
                 var reservation = Reservation.Create(
-                    vehicle, request.StartUtc, selectedServices, request.Mileage, request.CustomerNotes, now, request.Source,
-                    request.Language);
+                    vehicle, request.StartUtc, selectedServices, request.Mileage, request.CustomerNotes, now, request.Source);
 
                 // The garage already agreed on this time with the customer, so it's confirmed immediately.
                 if (isStaffBooking)
@@ -103,7 +102,6 @@ namespace DinoCars.AppLogic.Reservations
                 staffNotifier.NewOnlineBooking(
                     $"{request.FirstName.Trim()} {request.LastName.Trim()}",
                     saved.Email.Email,
-                    saved.Email.Language,
                     saved.Confirmation.StartUtc,
                     selectedServices.Select(service => service.Name));
                 customerNotifier.BookingReceived(saved.Email);

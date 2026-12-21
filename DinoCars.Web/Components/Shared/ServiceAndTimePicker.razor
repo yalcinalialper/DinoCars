@@ -1,7 +1,5 @@
 ﻿@inherits ScopedComponentBase
-@using System.Globalization
 @using DinoCars.AppLogic
-@using DinoCars.AppLogic.Localization
 @using DinoCars.AppLogic.Availability
 @using DinoCars.Domain
 @using Microsoft.Extensions.Options
@@ -9,11 +7,11 @@
 @inject IOptions<WorkshopOptions> WorkshopOptions
 
 <div class="step">
-    <h2><span>1</span> @T["Wat mogen we doen?"]</h2>
+    <h2><span>1</span> Wat mogen we doen?</h2>
 
     @if (_serviceTypes is null)
     {
-        <p class="hint">@T["Laden…"]</p>
+        <p class="hint">Laden…</p>
     }
     else
     {
@@ -23,7 +21,7 @@
                 <label class="service @(IsSelected(service) ? "selected" : null)">
                     <input type="checkbox" checked="@IsSelected(service)"
                            @onchange="e => ToggleServiceAsync(service, e)" />
-                    <span>@AppText.ServiceName(service.Name, CultureInfo.CurrentUICulture)</span>
+                    <span>@service.Name</span>
                 </label>
             }
         </div>
@@ -33,29 +31,29 @@
 </div>
 
 <div class="step">
-    <h2><span>2</span> @T["Kies een moment"]</h2>
+    <h2><span>2</span> Kies een moment</h2>
 
     @if (SelectedServices.Count == 0)
     {
-        <p class="hint">@T["Kies eerst minstens één dienst."]</p>
+        <p class="hint">Kies eerst minstens één dienst.</p>
     }
     else
     {
-        <p class="hint">@T["Geschatte duur: {0} minuten", TotalDuration]</p>
+        <p class="hint">Geschatte duur: @TotalDuration minuten</p>
 
         <label class="field date">
-            @T["Datum"]
+            Datum
             <InputDate @bind-Value="_date" @bind-Value:after="LoadSlotsAsync"
                        min="@_today.ToString("yyyy-MM-dd")" />
         </label>
 
         @if (_loadingSlots)
         {
-            <p class="hint">@T["Beschikbare uren laden…"]</p>
+            <p class="hint">Beschikbare uren laden…</p>
         }
         else if (_slots.Count == 0)
         {
-            <p class="hint">@T["Geen vrije uren op deze dag. Kies een andere datum."]</p>
+            <p class="hint">Geen vrije uren op deze dag. Kies een andere datum.</p>
         }
         else
         {

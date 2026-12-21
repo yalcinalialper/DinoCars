@@ -19,6 +19,5 @@ namespace DinoCars.AppLogic.Reservations.Admin
         int Mileage,
         IReadOnlyList<string> Services,
         string? Notes,
-        string AccessToken,
-        string Language);
+        string AccessToken);
 }

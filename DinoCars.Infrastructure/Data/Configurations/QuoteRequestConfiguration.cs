@@ -25,7 +25,6 @@ namespace DinoCars.Infrastructure.Data.Configurations
 
             builder.Property(q => q.Description).HasMaxLength(QuoteRequest.MaxDescriptionLength).IsRequired();
             builder.Property(q => q.StaffNote).HasMaxLength(QuoteRequest.MaxStaffNoteLength);
-            builder.Property(q => q.Language).HasMaxLength(2).IsUnicode(false).IsRequired();
 
             // Enum as text: readable in the database, and safe if enum values are reordered later.
             builder.Property(q => q.Status).HasConversion<string>().HasMaxLength(20);

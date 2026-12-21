@@ -156,9 +156,3 @@ won't work on the real domain. Then add `https://www.dinocars.be/beheer` to his 
 - **Google**: add the site to Google Search Console and submit `https://www.dinocars.be/sitemap.xml`.
 - **Security checks**: [securityheaders.com](https://securityheaders.com) and
   [SSL Labs](https://www.ssllabs.com/ssltest/) should give an A for the live domain.
-
-### Languages
-
-The site also runs in English (`/en`), French (`/fr`) and Arabic (`/ar`); see `docs/TRANSLATIONS.md`.
-After a deployment, open `/en/`, `/fr/` and `/ar/` once, and in Google Search Console submit `sitemap.xml` again so
-Google picks up the new language pages.

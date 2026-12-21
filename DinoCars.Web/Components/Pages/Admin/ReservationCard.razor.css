@@ -151,14 +151,3 @@ footer button:disabled { opacity: .5; cursor: default; }
 
     .whatsapp { margin-left: auto; }
 }
-
-/* The customer used the English, French or Arabic site: a reminder to answer in that language */
-.language {
-    padding: .15rem .55rem;
-    border-radius: 999px;
-    background: #e8f1ff;
-    color: #1d4ed8;
-    font-size: .75rem;
-    font-weight: 600;
-    white-space: nowrap;
-}

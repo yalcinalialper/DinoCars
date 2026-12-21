@@ -1,6 +1,5 @@
 using System.Globalization;
 using DinoCars.AppLogic.Availability;
-using DinoCars.Domain.Common;
 using DinoCars.Domain.Quotes;
 using Microsoft.Extensions.Options;
 
@@ -20,7 +19,7 @@ namespace DinoCars.AppLogic.Notifications
         private readonly NotificationOptions _options = notificationOptions.Value;
         private readonly TimeZoneInfo _timeZone = TimeZoneInfo.FindSystemTimeZoneById(workshopOptions.Value.TimeZoneId);
 
-        public void NewOnlineBooking(string customerName, string? customerEmail, string language, DateTime startUtc, IEnumerable<string> serviceNames)
+        public void NewOnlineBooking(string customerName, string? customerEmail, DateTime startUtc, IEnumerable<string> serviceNames)
         {
             var start = TimeZoneInfo.ConvertTimeFromUtc(startUtc, _timeZone);
 
@@ -31,7 +30,7 @@ namespace DinoCars.AppLogic.Notifications
 
                     Wanneer: {start.ToString("dddd d MMMM yyyy 'om' HH:mm", Dutch)}
                     Klant: {customerName}
-                    Diensten: {string.Join(", ", serviceNames)}{LanguageLine(language)}
+                    Diensten: {string.Join(", ", serviceNames)}
 
                     De klant wacht op uw bevestiging. Bevestig of weiger de afspraak in het beheer:
                     {Link("beheer")}
@@ -50,7 +49,7 @@ namespace DinoCars.AppLogic.Notifications
                     Er is een nieuwe offerteaanvraag binnengekomen via de website.
 
                     Klant: {quoteRequest.CustomerName}
-                    Wagen: {quoteRequest.Make} {quoteRequest.Model} ({quoteRequest.Year}){LanguageLine(quoteRequest.Language)}
+                    Wagen: {quoteRequest.Make} {quoteRequest.Model} ({quoteRequest.Year})
 
                     Bekijk de aanvraag en de omschrijving in het beheer:
                     {Link("beheer/offertes")}
@@ -66,12 +65,6 @@ namespace DinoCars.AppLogic.Notifications
 
             outbox.Queue(new EmailMessage(_options.StaffEmail, subject, body.TrimEnd(), NullIfEmpty(replyTo)));
         }
-
-        /// <summary>Only for customers who used the English, French or Arabic site: answer them in their language.</summary>
-        private static string LanguageLine(string language) =>
-            SiteLanguages.Normalize(language) == SiteLanguages.Default
-                ? string.Empty
-                : $"\nTaal van de klant: {SiteLanguages.DutchName(language)}";
 
         private static string ReplyHint(string? customerEmail) =>
             string.IsNullOrWhiteSpace(customerEmail)

@@ -81,8 +81,7 @@ namespace DinoCars.AppLogic.Reservations.Admin
                 r.Mileage,
                 r.Services.Select(s => s.ServiceType.Name).ToList(),
                 r.CustomerNotes,
-                r.AccessToken,
-                r.Language);
+                r.AccessToken);
         }
 
         private DateTime ToUtc(DateOnly localDate) =>

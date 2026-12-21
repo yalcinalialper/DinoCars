@@ -12,7 +12,6 @@ using DinoCars.Web.Components.Account;
 using DinoCars.Web.Endpoints;
 using DinoCars.Web.Helpers;
 using DinoCars.Web.Hosting;
-using DinoCars.Web.Localization;
 using DinoCars.Web.Security;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -27,9 +26,6 @@ builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-
-// Public site in Dutch (default), English (/en), French (/fr) and Arabic (/ar). See Localization/.
-builder.Services.AddSiteLanguages();
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddScoped<IdentityRedirectManager>();
@@ -135,18 +131,11 @@ else
 // dinocarsalken.be → https://www.dinocarsalken.be (Site:CanonicalHost); after HSTS so the redirect carries it too.
 app.UseCanonicalHost();
 
-// "/en/afspraak" → page "/afspraak" in English. Before routing, so the pages match without the prefix.
-app.UseSiteLanguages();
-
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 app.UseRateLimiter();
 app.UseMediaFiles();
 
-// Explicit, so routing (and sign-in checks) run after the language prefix is removed.
-app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
 app.UseAntiforgery();
 
 app.MapStaticAssets();

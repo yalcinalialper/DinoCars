@@ -15,7 +15,6 @@ namespace DinoCars.Infrastructure.Data.Configurations
             builder.Property(r => r.Status).HasConversion<string>().HasMaxLength(20);
             builder.Property(r => r.CustomerNotes).HasMaxLength(1000);
             builder.Property(r => r.AccessToken).HasMaxLength(64).IsRequired();
-            builder.Property(r => r.Language).HasMaxLength(2).IsUnicode(false).IsRequired();
 
             builder.HasIndex(r => r.AccessToken).IsUnique();
             builder.HasIndex(r => r.StartUtc);

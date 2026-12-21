@@ -5,7 +5,6 @@
 @using DinoCars.AppLogic.Availability
 @using DinoCars.AppLogic.Reservations
 @using DinoCars.Domain
-@using DinoCars.Domain.Common
 @using DinoCars.Domain.Enums
 @using DinoCars.Domain.Exceptions
 @using DinoCars.Infrastructure.Identity
@@ -30,16 +29,7 @@
                 <option value="@ReservationSource.WalkIn">Langs geweest</option>
             </select>
         </label>
-        <label class="field source">
-            Taal van de klant
-            <select @bind="_language">
-                @foreach (var language in SiteLanguages.All)
-                {
-                    <option value="@language">@SiteLanguages.DutchName(language)</option>
-                }
-            </select>
-        </label>
-        <p class="hint">Deze afspraak wordt meteen bevestigd. Met een e-mailadres krijgt de klant de bevestiging in deze taal.</p>
+        <p class="hint">Deze afspraak wordt meteen bevestigd.</p>
     </div>
 
     <EditForm Model="_form" OnValidSubmit="SubmitAsync">
@@ -111,7 +101,6 @@
     private ServiceAndTimePicker _picker = null!;
     private AvailableSlot? _selectedSlot;
     private ReservationSource _source = ReservationSource.Phone;
-    private string _language = SiteLanguages.Default;
     private bool _submitting;
     private string? _errorMessage;
 
@@ -129,7 +118,7 @@
             _form.FirstName, _form.LastName, _form.Phone, _form.Email,
             _form.Make, _form.Model, _form.LicensePlate, _form.Vin, _form.Mileage!.Value,
             _selected.Select(s => s.Id).ToList(), _selectedSlot.StartUtc, _form.Notes,
-            _source, _language);
+            _source);
 
         _submitting = true;
         try

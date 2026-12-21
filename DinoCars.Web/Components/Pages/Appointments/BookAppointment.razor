@@ -8,13 +8,13 @@
 @using DinoCars.AppLogic.Availability
 @inject NavigationManager Navigation
 
-<Seo Title="@T["Afspraak maken – Dino Cars, garage in Alken"]"
-     Description="@T["Plan online uw onderhoud, olie verversen, airco, remmen, banden of diagnose bij Dino Cars in Alken. Kies zelf een dag en uur."]" />
+<Seo Title="Afspraak maken – Dino Cars, garage in Alken"
+     Description="Plan online uw onderhoud, olie verversen, airco, remmen, banden of diagnose bij Dino Cars in Alken. Kies zelf een dag en uur." />
 
 <section class="form-page">
     <header class="form-page-header">
-        <h1>@T["Afspraak maken"]</h1>
-        <p>@T["Uw auto in goede handen!"]</p>
+        <h1>Afspraak maken</h1>
+        <p>Uw auto in goede handen!</p>
     </header>
 
     <EditForm Model="_form" OnValidSubmit="SubmitAsync">
@@ -25,55 +25,55 @@
                               @bind-SelectedSlot="_selectedSlot"
                               ServicesChanged="StateHasChanged">
             <label class="field notes">
-                @(RequiresNotes ? T["Omschrijf het probleem (verplicht)"] : T["Opmerkingen (optioneel)"])
+                @(RequiresNotes ? "Omschrijf het probleem (verplicht)" : "Opmerkingen (optioneel)")
                 <InputTextArea @bind-Value="_form.Notes" rows="3" />
             </label>
         </ServiceAndTimePicker>
 
         <div class="step">
-            <h2><span>3</span> @T["Uw voertuig"]</h2>
+            <h2><span>3</span> Uw voertuig</h2>
             <div class="grid">
-                <label class="field">@T["Merk"]
-                    <InputText @bind-Value="_form.Make" placeholder="@T["bv. Volkswagen"]" />
-                    <FieldError For="() => _form.Make" />
+                <label class="field">Merk
+                    <InputText @bind-Value="_form.Make" placeholder="bv. Volkswagen" />
+                    <ValidationMessage For="() => _form.Make" />
                 </label>
-                <label class="field">@T["Model"]
-                    <InputText @bind-Value="_form.Model" placeholder="@T["bv. Golf"]" />
-                    <FieldError For="() => _form.Model" />
+                <label class="field">Model
+                    <InputText @bind-Value="_form.Model" placeholder="bv. Golf" />
+                    <ValidationMessage For="() => _form.Model" />
                 </label>
-                <label class="field">@T["Nummerplaat"]
-                    <InputText @bind-Value="_form.LicensePlate" placeholder="1-ABC-123" dir="ltr" />
-                    <FieldError For="() => _form.LicensePlate" />
+                <label class="field">Nummerplaat
+                    <InputText @bind-Value="_form.LicensePlate" placeholder="1-ABC-123" />
+                    <ValidationMessage For="() => _form.LicensePlate" />
                 </label>
-                <label class="field">@T["Kilometerstand"]
+                <label class="field">Kilometerstand
                     <InputNumber @bind-Value="_form.Mileage" />
-                    <FieldError For="() => _form.Mileage" />
+                    <ValidationMessage For="() => _form.Mileage" />
                 </label>
-                <label class="field full">@T["Chassisnummer / VIN (optioneel)"]
-                    <InputText @bind-Value="_form.Vin" dir="ltr" />
-                    <FieldError For="() => _form.Vin" />
+                <label class="field full">Chassisnummer / VIN (optioneel)
+                    <InputText @bind-Value="_form.Vin" />
+                    <ValidationMessage For="() => _form.Vin" />
                 </label>
             </div>
         </div>
 
         <div class="step">
-            <h2><span>4</span> @T["Uw gegevens"]</h2>
+            <h2><span>4</span> Uw gegevens</h2>
             <div class="grid">
-                <label class="field">@T["Voornaam"]
+                <label class="field">Voornaam
                     <InputText @bind-Value="_form.FirstName" />
-                    <FieldError For="() => _form.FirstName" />
+                    <ValidationMessage For="() => _form.FirstName" />
                 </label>
-                <label class="field">@T["Achternaam"]
+                <label class="field">Achternaam
                     <InputText @bind-Value="_form.LastName" />
-                    <FieldError For="() => _form.LastName" />
+                    <ValidationMessage For="() => _form.LastName" />
                 </label>
-                <label class="field">@T["Telefoon"]
-                    <InputText @bind-Value="_form.Phone" type="tel" autocomplete="tel" placeholder="0491 23 45 67" dir="ltr" />
-                    <FieldError For="() => _form.Phone" />
+                <label class="field">Telefoon
+                    <InputText @bind-Value="_form.Phone" placeholder="0491 23 45 67" />
+                    <ValidationMessage For="() => _form.Phone" />
                 </label>
-                <label class="field">@T["E-mail (optioneel)"]
-                    <InputText @bind-Value="_form.Email" type="email" autocomplete="email" dir="ltr" />
-                    <FieldError For="() => _form.Email" />
+                <label class="field">E-mail (optioneel)
+                    <InputText @bind-Value="_form.Email" />
+                    <ValidationMessage For="() => _form.Email" />
                 </label>
             </div>
         </div>
@@ -92,12 +92,12 @@
         }
 
         <button type="submit" class="btn-submit" disabled="@_submitting">
-            @(_submitting ? T["Bezig…"] : T["Afspraak aanvragen"])
+            @(_submitting ? "Bezig…" : "Afspraak aanvragen")
         </button>
-        <p class="hint">@T["De garage bekijkt uw aanvraag en bevestigt ze zo snel mogelijk. Vult u uw e-mailadres in, dan krijgt u de bevestiging ook per e-mail."]</p>
+        <p class="hint">De garage bekijkt uw aanvraag en bevestigt ze zo snel mogelijk. Vult u uw e-mailadres in, dan krijgt u de bevestiging ook per e-mail.</p>
         <p class="hint">
-            @T["We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren."]
-            @T["Meer info in"] <a href="privacy">@T["onze privacyverklaring"]</a>.
+            We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren.
+            Meer info in onze <a href="privacy">privacyverklaring</a>.
         </p>
     </EditForm>
 </section>
@@ -120,19 +120,18 @@
 
         if (_spamGuard.LooksLikeBot(_form.Website))
         {
-            _errorMessage = T[FormSpamGuard.RejectionMessage];
+            _errorMessage = FormSpamGuard.RejectionMessage;
             return;
         }
 
-        if (_selected.Count == 0) { _errorMessage = T["Kies minstens één dienst."]; return; }
-        if (_selectedSlot is null) { _errorMessage = T["Kies een datum en een uur."]; return; }
-        if (RequiresNotes && string.IsNullOrWhiteSpace(_form.Notes)) { _errorMessage = T["Omschrijf het probleem bij 'Overige'."]; return; }
+        if (_selected.Count == 0) { _errorMessage = "Kies minstens één dienst."; return; }
+        if (_selectedSlot is null) { _errorMessage = "Kies een datum en een uur."; return; }
+        if (RequiresNotes && string.IsNullOrWhiteSpace(_form.Notes)) { _errorMessage = "Omschrijf het probleem bij 'Overige'."; return; }
 
         var request = new BookReservationRequest(
             _form.FirstName, _form.LastName, _form.Phone, _form.Email,
             _form.Make, _form.Model, _form.LicensePlate, _form.Vin, _form.Mileage!.Value,
-            _selected.Select(s => s.Id).ToList(), _selectedSlot.StartUtc, _form.Notes,
-            Language: SiteLanguageExtensions.CurrentLanguage);
+            _selected.Select(s => s.Id).ToList(), _selectedSlot.StartUtc, _form.Notes);
 
         _submitting = true;
         try
@@ -140,12 +139,11 @@
             var confirmation = await RunScopedAsync<IReservationBookingService, BookingConfirmation>(
                 booking => booking.BookAsync(request));
 
-            // Relative: stays in the visitor's language ("/en/afspraak/…")
-            Navigation.NavigateTo($"afspraak/{confirmation.AccessToken}");
+            Navigation.NavigateTo($"/afspraak/{confirmation.AccessToken}");
         }
         catch (DomainException ex)
         {
-            _errorMessage = T[ex.Message];
+            _errorMessage = ex.Message;
             await _picker.RefreshSlotsAsync(); // the slot may have just been taken
         }
         finally
