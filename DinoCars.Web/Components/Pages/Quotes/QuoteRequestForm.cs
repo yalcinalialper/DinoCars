@@ -63,9 +63,9 @@ namespace DinoCars.Web.Components.Pages.Quotes
         public string? Website { get; set; }
 
         /// <summary>Only call after validation succeeded: the required values are then filled in.</summary>
-        public QuoteRequestDetails ToDetails() => new(
+        public QuoteRequestDetails ToDetails(string language) => new(
             FirstName, LastName, Phone, Email,
             Make, Model, Year!.Value, LicensePlate, Vin, Mileage!.Value,
-            Description);
+            Description, language);
     }
 }

@@ -2,32 +2,32 @@
 
 <section id="contact" class="visit-card" aria-labelledby="visit-title">
     <div class="address">
-        <p class="eyebrow">Bezoek onze garage</p>
+        <p class="eyebrow">@T["Bezoek onze garage"]</p>
         <h2 id="visit-title">
-            <span>@GarageInfo.Street</span>
-            <span>@GarageInfo.PostalCode @GarageInfo.City</span>
+            <span><bdi>@GarageInfo.Street</bdi></span>
+            <span><bdi>@GarageInfo.PostalCode @GarageInfo.City</bdi></span>
         </h2>
 
-        <a class="btn btn-yellow route" href="@GarageInfo.MapsLink" target="_blank" rel="noopener">Route plannen</a>
+        <a class="btn btn-yellow route" href="@GarageInfo.MapsLink" target="_blank" rel="noopener">@T["Route plannen"]</a>
 
         <ul class="contact">
             <li>
-                <span class="label">Telefoon</span>
-                <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a>
+                <span class="label">@T["Telefoon"]</span>
+                <a href="@GarageInfo.PhoneLink" dir="ltr">@GarageInfo.Phone</a>
             </li>
             <li>
                 <span class="label">WhatsApp</span>
-                <a href="@WhatsAppLink.Create(GarageInfo.Phone)" target="_blank" rel="noopener">Stuur een bericht</a>
+                <a href="@WhatsAppLink.Create(GarageInfo.Phone)" target="_blank" rel="noopener">@T["Stuur een bericht"]</a>
             </li>
             <li>
-                <span class="label">E-mail</span>
-                <a href="mailto:@GarageInfo.Email">@GarageInfo.Email</a>
+                <span class="label">@T["E-mail"]</span>
+                <a href="mailto:@GarageInfo.Email" dir="ltr">@GarageInfo.Email</a>
             </li>
         </ul>
     </div>
 
     <div class="hours">
-        <h3>Openingsuren</h3>
+        <h3>@T["Openingsuren"]</h3>
         <OpeningHours />
     </div>
 </section>

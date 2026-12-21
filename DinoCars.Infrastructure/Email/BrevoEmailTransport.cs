@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -25,7 +26,8 @@ namespace DinoCars.Infrastructure.Email
                 To: [new BrevoContact(message.To)],
                 Subject: message.Subject,
                 TextContent: message.TextBody,
-                ReplyTo: message.ReplyTo is null ? null : new BrevoContact(message.ReplyTo));
+                ReplyTo: message.ReplyTo is null ? null : new BrevoContact(message.ReplyTo),
+                HtmlContent: message.RightToLeft ? RightToLeftHtml(message.TextBody) : null);
 
             using var httpRequest = new HttpRequestMessage(HttpMethod.Post, "smtp/email")
             {
@@ -45,11 +47,19 @@ namespace DinoCars.Infrastructure.Email
             }
         }
 
+        /// <summary>The plain text, encoded, in a right-to-left block that keeps its line breaks.</summary>
+        private static string RightToLeftHtml(string text) =>
+            "<!DOCTYPE html><html dir=\"rtl\"><head><meta charset=\"utf-8\"></head><body>" +
+            "<div dir=\"rtl\" style=\"white-space:pre-wrap;text-align:right;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6\">" +
+            WebUtility.HtmlEncode(text) +
+            "</div></body></html>";
+
         private static string Truncate(string text, int maxLength) =>
             text.Length <= maxLength ? text : text[..maxLength];
 
         private sealed record BrevoEmailRequest(
-            BrevoContact Sender, IReadOnlyList<BrevoContact> To, string Subject, string TextContent, BrevoContact? ReplyTo);
+            BrevoContact Sender, IReadOnlyList<BrevoContact> To, string Subject, string TextContent, BrevoContact? ReplyTo,
+            string? HtmlContent);
 
         private sealed record BrevoContact(string Email, string? Name = null);
     }

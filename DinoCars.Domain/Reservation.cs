@@ -1,4 +1,5 @@
-﻿using DinoCars.Domain.Enums;
+﻿using DinoCars.Domain.Common;
+using DinoCars.Domain.Enums;
 using DinoCars.Domain.Exceptions;
 using System.Security.Cryptography;
 
@@ -20,6 +21,10 @@ namespace DinoCars.Domain
         public int Mileage { get; private set; }
         public string? CustomerNotes { get; private set; }
         public string AccessToken { get; private set; } = null!;
+
+        /// <summary>The language the customer booked in (nl, en, fr, ar): e-mails about the appointment use it.</summary>
+        public string Language { get; private set; } = SiteLanguages.Default;
+
         public DateTime CreatedAtUtc { get; private set; }
 
         public IReadOnlyCollection<ReservationService> Services => _services.AsReadOnly();
@@ -33,7 +38,8 @@ namespace DinoCars.Domain
             int mileage,
             string? customerNotes,
             DateTime nowUtc,
-            ReservationSource source = ReservationSource.Online)
+            ReservationSource source = ReservationSource.Online,
+            string? language = null)
         {
             ArgumentNullException.ThrowIfNull(vehicle, nameof(vehicle));
             ArgumentNullException.ThrowIfNull(serviceTypes, nameof(serviceTypes));
@@ -69,7 +75,8 @@ namespace DinoCars.Domain
                 CustomerNotes = notes,
                 AccessToken = GenerateAccessToken(),
                 CreatedAtUtc = nowUtc,
-                Source = source
+                Source = source,
+                Language = SiteLanguages.Normalize(language)
             };
 
             foreach (var serviceType in serviceTypes.DistinctBy(s => s.Id))

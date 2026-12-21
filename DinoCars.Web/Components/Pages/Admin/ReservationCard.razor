@@ -1,4 +1,5 @@
 ﻿@using System.Globalization
+@using DinoCars.AppLogic.Localization
 @using DinoCars.AppLogic.Reservations.Admin
 @using DinoCars.Domain.Common
 @using DinoCars.Domain.Enums
@@ -13,6 +14,10 @@
         @if (Reservation.Source != ReservationSource.Online)
         {
             <span class="source">via @SourceText</span>
+        }
+        @if (Reservation.Language != SiteLanguages.Default)
+        {
+            <span class="language" title="De klant boekte in het @LanguageName: antwoord liefst in die taal">@LanguageName</span>
         }
         <span class="badge">@StatusText</span>
     </header>
@@ -70,6 +75,8 @@
     [Parameter] public EventCallback<ReservationAction> OnAction { get; set; }
     [Parameter] public bool Disabled { get; set; }
 
+    private string LanguageName => SiteLanguages.DutchName(Reservation.Language);
+
     // Goedkeuren, weigeren and annuleren e-mail the customer automatically; "afgerond" doesn't.
     private string MailNote => Reservation.Status == ReservationStatus.Requested
         ? "Goedkeuren of weigeren stuurt de klant automatisch een e-mail."
@@ -93,26 +100,32 @@
         _ => ""
     };
 
-    private string CustomerLink => $"{Navigation.BaseUri}afspraak/{Reservation.AccessToken}";
+    // The customer's page, in the language they booked in ("…/en/afspraak/…").
+    private string CustomerLink =>
+        Navigation.ToAbsoluteUri(SiteLanguageExtensions.LocalizedPath(Reservation.Language, $"afspraak/{Reservation.AccessToken}")).ToString();
+
+    // The WhatsApp message Dino sends is in the customer's language, not in the back office's Dutch.
+    private CultureInfo CustomerCulture => SiteLanguages.Culture(Reservation.Language);
 
     private string When =>
-        $"{Reservation.StartLocal.ToString("dddd d MMMM", Dutch)} om {Reservation.StartLocal:HH:mm}";
+        Reservation.StartLocal.ToString(AppText.Get("dddd d MMMM 'om' HH:mm", CustomerCulture), CustomerCulture);
 
     private string WhatsAppMessage => Reservation.Status switch
     {
-        ReservationStatus.Approved =>
-            $"Hallo {Reservation.CustomerName}, uw afspraak bij {GarageInfo.Name} op {When} " +
-            $"({Reservation.LicensePlate}) is bevestigd. Tot dan! Details: {CustomerLink}",
+        ReservationStatus.Approved => AppText.Format(CustomerCulture,
+            "Hallo {0}, uw afspraak bij {1} op {2} ({3}) is bevestigd. Tot dan! Details: {4}",
+            Reservation.CustomerName, GarageInfo.Name, When, Reservation.LicensePlate, CustomerLink),
 
-        ReservationStatus.Rejected =>
-            $"Hallo {Reservation.CustomerName}, helaas kunnen we uw afspraak op {When} niet inplannen. " +
-            $"Zullen we samen een ander moment zoeken?",
+        ReservationStatus.Rejected => AppText.Format(CustomerCulture,
+            "Hallo {0}, helaas kunnen we uw afspraak op {1} niet inplannen. Zullen we samen een ander moment zoeken?",
+            Reservation.CustomerName, When),
 
-        ReservationStatus.Cancelled =>
-            $"Hallo {Reservation.CustomerName}, uw afspraak bij {GarageInfo.Name} op {When} is geannuleerd.",
+        ReservationStatus.Cancelled => AppText.Format(CustomerCulture,
+            "Hallo {0}, uw afspraak bij {1} op {2} is geannuleerd.",
+            Reservation.CustomerName, GarageInfo.Name, When),
 
-        _ =>
-            $"Hallo {Reservation.CustomerName}, hier {GarageInfo.Name} over uw afspraak op {When} " +
-            $"({Reservation.LicensePlate})."
+        _ => AppText.Format(CustomerCulture,
+            "Hallo {0}, hier {1} over uw afspraak op {2} ({3}).",
+            Reservation.CustomerName, GarageInfo.Name, When, Reservation.LicensePlate)
     };
 }
