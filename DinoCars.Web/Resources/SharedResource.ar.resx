@@ -457,6 +457,9 @@
   <data name="Kleur" xml:space="preserve">
     <value>اللون</value>
   </data>
+  <data name="Kom gewoon langs tijdens de openingsuren." xml:space="preserve">
+    <value>تفضل بزيارتنا خلال ساعات العمل.</value>
+  </data>
   <data name="Laad de pagina opnieuw en probeer het nog eens." xml:space="preserve">
     <value>يرجى إعادة تحميل الصفحة والمحاولة مرة أخرى.</value>
   </data>
@@ -465,6 +468,12 @@
   </data>
   <data name="Laden…" xml:space="preserve">
     <value>جارٍ التحميل…</value>
+  </data>
+  <data name="Lichten afstellen" xml:space="preserve">
+    <value>ضبط المصابيح الأمامية</value>
+  </data>
+  <data name="Lichten afstellen?" xml:space="preserve">
+    <value>هل تحتاج إلى ضبط المصابيح الأمامية؟</value>
   </data>
   <data name="LPG" xml:space="preserve">
     <value>غاز البترول المسال (LPG)</value>
@@ -624,6 +633,9 @@
   </data>
   <data name="Plug-in hybride" xml:space="preserve">
     <value>هجينة قابلة للشحن</value>
+  </data>
+  <data name="Pre-technische controle" xml:space="preserve">
+    <value>فحص ما قبل الفحص الفني</value>
   </data>
   <data name="Prijs: hoog naar laag" xml:space="preserve">
     <value>السعر: من الأعلى إلى الأقل</value>
@@ -849,6 +861,9 @@
   </data>
   <data name="Wie zijn wij?" xml:space="preserve">
     <value>من نحن؟</value>
+  </data>
+  <data name="Zonder afspraak" xml:space="preserve">
+    <value>بدون موعد</value>
   </data>
   <data name="{0} ({1}) te koop – Dino Cars Alken" xml:space="preserve">
     <value>{0} ({1}) للبيع – Dino Cars ألكن</value>

@@ -10,6 +10,16 @@
         <p class="eyebrow">@T["Garage in Alken"]</p>
         <h1>@T["Uw auto in"]<br /><span>@T["goede handen!"]</span></h1>
         <p class="lead">@T["Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar."]</p>
+
+        @* Walk-in service, in the brand yellow so it stands out on the black hero. Links to the address and hours. *@
+        <a class="walk-in" href="#contact">
+            <span class="tag"><span class="pulse" aria-hidden="true"></span>@T["Zonder afspraak"]</span>
+            <span class="text">
+                <strong>@T["Lichten afstellen?"]</strong>
+                @T["Kom gewoon langs tijdens de openingsuren."]
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
     </div>
 </section>
 
@@ -54,7 +64,13 @@
         <ul class="services">
             @foreach (var service in Services)
             {
-                <li class="service">@T[service]</li>
+                <li class="service">
+                    @T[service.Name]
+                    @if (service.WalkIn)
+                    {
+                        <span class="badge">@T["Zonder afspraak"]</span>
+                    }
+                </li>
             }
         </ul>
 
@@ -76,16 +92,21 @@
         public const string Workshop = "/images/home/workshop";
     }
 
-    private static readonly string[] Services =
+    /// <summary>A service in the full list. WalkIn: no appointment needed (shown with a badge).</summary>
+    private sealed record Service(string Name, bool WalkIn = false);
+
+    private static readonly Service[] Services =
     [
-        "Onderhoud & herstelling",
-        "Olie verversen",
-        "Airco invullen",
-        "Diagnose",
-        "Remmen",
-        "Banden & velgen",
-        "Autoruiten",
-        "Auto poleren",
-        "Auto's kopen & verkopen"
+        new("Onderhoud & herstelling"),
+        new("Olie verversen"),
+        new("Airco invullen"),
+        new("Diagnose"),
+        new("Pre-technische controle"),
+        new("Lichten afstellen", WalkIn: true),
+        new("Remmen"),
+        new("Banden & velgen"),
+        new("Autoruiten"),
+        new("Auto poleren"),
+        new("Auto's kopen & verkopen")
     ];
 }
