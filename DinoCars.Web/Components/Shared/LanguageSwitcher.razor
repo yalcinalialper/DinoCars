@@ -1,7 +1,6 @@
 @*
     The same page in the other languages.
-    Dropdown: a compact button in the desktop header ("🇬🇧 EN ▾"), built on <details>, so it works without
-    JavaScript; js/nav.js only closes it on a click outside or Escape.
+    Dropdown: a compact button in the desktop header ("🇬🇧 EN ▾"), see NavDropdown.
     List: flags with names, in the phone menu and the footer.
     Links do a full page load (data-enhance-nav="false"), because the language also changes <html lang/dir>
     and the <base href>.
@@ -11,25 +10,24 @@
 
 @if (Dropdown)
 {
-    <details class="language-switcher dropdown @Class">
-        <summary aria-label="@T["Taal"]: @SiteLanguages.NativeName(Current)">
+    <NavDropdown Label="@($"{T["Taal"]}: {SiteLanguages.NativeName(Current)}")">
+        <Summary>
             <Flag Language="@Current" />
-            <span class="code">@Code(Current)</span>
-            <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-        </summary>
-        <ul class="options">
-            @foreach (var language in SiteLanguages.All)
-            {
-                <li>@Option(language)</li>
-            }
-        </ul>
-    </details>
+            <span class="nav-dropdown-label">@Code(Current)</span>
+        </Summary>
+        <ChildContent>
+            <ul>
+                @foreach (var language in SiteLanguages.All)
+                {
+                    <li>@Option(language)</li>
+                }
+            </ul>
+        </ChildContent>
+    </NavDropdown>
 }
 else
 {
-    <ul class="language-switcher list @Class" aria-label="@T["Taal"]">
+    <ul class="language-switcher @Class" aria-label="@T["Taal"]">
         @foreach (var language in SiteLanguages.All)
         {
             <li>@Option(language)</li>
@@ -41,20 +39,21 @@ else
     /// <summary>true: the compact dropdown for the desktop header; false: a list of flags with names.</summary>
     [Parameter] public bool Dropdown { get; set; }
 
-    /// <summary>Where it sits ("in-menu", "in-footer"), for the styling.</summary>
+    /// <summary>Where the list sits ("in-menu", "in-footer"), for the styling.</summary>
     [Parameter] public string? Class { get; set; }
 
     private static string Current => SiteLanguageExtensions.CurrentLanguage;
 
+    // "option" styles it in the list, "nav-dropdown-item" in the dropdown.
     private RenderFragment Option(string language) => language == Current
-        ? @<span class="option" aria-current="true" lang="@language">
-              <Flag Language="@language" /><span class="name">@SiteLanguages.NativeName(language)</span>
+        ? @<span class="option nav-dropdown-item" aria-current="true" lang="@language">
+              <Flag Language="@language" /><span>@SiteLanguages.NativeName(language)</span>
               <svg class="check" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
                   <path d="M2.5 6.3 5 8.8l4.5-5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
           </span>
-        : @<a class="option" href="@UrlFor(language)" hreflang="@language" lang="@language" data-enhance-nav="false">
-              <Flag Language="@language" /><span class="name">@SiteLanguages.NativeName(language)</span>
+        : @<a class="option nav-dropdown-item" href="@UrlFor(language)" hreflang="@language" lang="@language" data-enhance-nav="false">
+              <Flag Language="@language" /><span>@SiteLanguages.NativeName(language)</span>
           </a>;
 
     // "EN", "FR", …; Arabic as "عربي" (Latin letters "AR" mean little to Arabic readers).

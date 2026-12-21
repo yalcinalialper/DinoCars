@@ -232,9 +232,10 @@ main { min-height: 60vh; }
    Desktop and up: inline navigation, no hamburger
    ===================================================================== */
 @media (min-width: 960px) {
+    /* Spacing shrinks a little on narrower screens, so longer menus (English, French, logged-in staff) fit */
     .header-inner {
         flex-wrap: nowrap;
-        gap: 1.5rem;
+        gap: clamp(1rem, 1.6vw, 1.5rem);
         min-height: 68px;
     }
 
@@ -249,7 +250,7 @@ main { min-height: 60vh; }
         flex-basis: auto;
         flex-direction: row;
         align-items: center;
-        gap: 1.5rem;
+        gap: clamp(.9rem, 1.6vw, 1.5rem);
         margin-inline-start: auto;
         padding: 0;
     }
@@ -263,7 +264,12 @@ main { min-height: 60vh; }
         border-top: none;
         color: rgba(255, 255, 255, .75);
         font-size: .9rem;
+        white-space: nowrap; /* "Used cars" stays on one line */
     }
+
+    /* Staff links: in the "Personeel" dropdown on desktop (StaffMenu) */
+    .main-nav ::deep a.staff-link,
+    .logout { display: none; }
 
     .header-inner ::deep .nav-cta {
         order: 2;
@@ -298,4 +304,9 @@ main { min-height: 60vh; }
     inset-inline-end: .75rem;
     top: .5rem;
     cursor: pointer;
+}
+
+/* Narrow laptops: a slightly smaller logo, so the whole menu fits on one line */
+@media (min-width: 960px) and (max-width: 1149px) {
+    .logo { font-size: 1.45rem; }
 }

@@ -1,0 +1,113 @@
+/* Desktop only: on phones the same links are in the ☰ menu */
+.nav-dropdown {
+    position: relative;
+    display: none;
+}
+
+@media (min-width: 960px) {
+    .nav-dropdown { display: block; }
+}
+
+.nav-dropdown summary {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2.5rem;
+    padding: 0 .65rem;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 999px;
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s, background-color .15s;
+}
+
+.nav-dropdown summary::-webkit-details-marker { display: none; }
+
+/* Narrow laptops: icon (flag, person) only, so the whole menu fits on one line */
+@media (min-width: 960px) and (max-width: 1149px) {
+    .nav-dropdown summary ::deep .nav-dropdown-label {
+        display: none;
+    }
+}
+
+.nav-dropdown summary:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.chevron {
+    width: .75rem;
+    height: .75rem;
+    opacity: .7;
+    transition: transform .15s;
+}
+
+.nav-dropdown[open] summary {
+    border-color: rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .06);
+}
+
+.nav-dropdown[open] .chevron { transform: rotate(180deg); }
+
+.nav-dropdown-panel {
+    position: absolute;
+    top: calc(100% + .5rem);
+    inset-inline-end: 0;
+    z-index: 30;
+    min-width: 12rem;
+    padding: .35rem;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 12px;
+    background: #1c1c1c;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+
+.nav-dropdown-panel ::deep ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-dropdown-panel ::deep form { margin: 0; }
+
+/* Links and buttons look the same. Three-part selectors, so they win over the header's own link styles. */
+.nav-dropdown-panel ::deep .nav-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0 .7rem;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: rgba(255, 255, 255, .78);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.nav-dropdown-panel ::deep .nav-dropdown-item[aria-current] {
+    color: var(--yellow);
+    font-weight: 600;
+}
+
+@media (hover: hover) {
+    .nav-dropdown summary:hover { border-color: rgba(255, 255, 255, .35); }
+
+    .nav-dropdown-panel ::deep .nav-dropdown-item:hover {
+        background: rgba(255, 255, 255, .06);
+        color: var(--yellow);
+    }
+}
