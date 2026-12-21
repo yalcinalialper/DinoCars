@@ -31,6 +31,9 @@
   <data name="Achternaam is verplicht." xml:space="preserve">
     <value>Last name is required.</value>
   </data>
+  <data name="Adres en openingsuren" xml:space="preserve">
+    <value>Address and opening hours</value>
+  </data>
   <data name="Afgerond" xml:space="preserve">
     <value>Completed</value>
   </data>
@@ -51,6 +54,9 @@
   </data>
   <data name="Airco invullen" xml:space="preserve">
     <value>Air conditioning recharge</value>
+  </data>
+  <data name="Al onze diensten" xml:space="preserve">
+    <value>All our services</value>
   </data>
   <data name="Alle" xml:space="preserve">
     <value>All</value>
@@ -91,11 +97,17 @@
   <data name="Bekijk andere occasies" xml:space="preserve">
     <value>View other used cars</value>
   </data>
+  <data name="Bekijk de occasies" xml:space="preserve">
+    <value>View our used cars</value>
+  </data>
   <data name="Bekijk de tweedehandswagens die Dino Cars in Alken te koop aanbiedt. Gecontroleerd door onze eigen garage. Bel of stuur een WhatsApp voor een bezichtiging." xml:space="preserve">
     <value>Browse the used cars Dino Cars in Alken has for sale. Checked by our own garage. Call or send a WhatsApp to arrange a viewing.</value>
   </data>
   <data name="Bekijk onze occasies" xml:space="preserve">
     <value>View our used cars</value>
+  </data>
+  <data name="Bekijk onze tweedehandswagens, met foto's, prijs en alle gegevens." xml:space="preserve">
+    <value>Browse our used cars, with photos, price and all the details.</value>
   </data>
   <data name="Bel" xml:space="preserve">
     <value>Call</value>
@@ -376,6 +388,9 @@
   <data name="Herladen" xml:space="preserve">
     <value>Reload</value>
   </data>
+  <data name="Herstellingen" xml:space="preserve">
+    <value>Repairs</value>
+  </data>
   <data name="Hervatten" xml:space="preserve">
     <value>Resume</value>
   </data>
@@ -435,6 +450,9 @@
   </data>
   <data name="Klacht?" xml:space="preserve">
     <value>Complaint?</value>
+  </data>
+  <data name="Klein of groot onderhoud, olie verversen en airco, voor alle merken." xml:space="preserve">
+    <value>Minor or major servicing, oil changes and air conditioning, for all makes.</value>
   </data>
   <data name="Kleur" xml:space="preserve">
     <value>Colour</value>
@@ -556,6 +574,9 @@
   <data name="Omschrijving" xml:space="preserve">
     <value>Description</value>
   </data>
+  <data name="Onderhoud" xml:space="preserve">
+    <value>Servicing</value>
+  </data>
   <data name="Onderhoud &amp; herstelling" xml:space="preserve">
     <value>Maintenance &amp; repair</value>
   </data>
@@ -567,9 +588,6 @@
   </data>
   <data name="onjuiste gegevens te laten verbeteren;" xml:space="preserve">
     <value>have incorrect data corrected;</value>
-  </data>
-  <data name="Onze diensten" xml:space="preserve">
-    <value>Our services</value>
   </data>
   <data name="onze privacyverklaring" xml:space="preserve">
     <value>our privacy statement</value>
@@ -598,6 +616,9 @@
   <data name="pk" xml:space="preserve">
     <value>hp</value>
   </data>
+  <data name="Plan online uw afspraak in een paar klikken, of bel ons gewoon even." xml:space="preserve">
+    <value>Book your appointment online in a few clicks, or just give us a call.</value>
+  </data>
   <data name="Plan online uw onderhoud, olie verversen, airco, remmen, banden of diagnose bij Dino Cars in Alken. Kies zelf een dag en uur." xml:space="preserve">
     <value>Book your maintenance, oil change, air conditioning, brakes, tyres or diagnostics online at Dino Cars in Alken. Choose your own day and time.</value>
   </data>
@@ -624,6 +645,9 @@
   </data>
   <data name="Remmen" xml:space="preserve">
     <value>Brakes</value>
+  </data>
+  <data name="Remmen, banden, autoruiten en diagnose van storingen. Vraag gerust eerst een prijs." xml:space="preserve">
+    <value>Brakes, tyres, windscreens and fault diagnosis. Feel free to ask for a price first.</value>
   </data>
   <data name="Route plannen" xml:space="preserve">
     <value>Get directions</value>
@@ -760,6 +784,9 @@
   <data name="voornaam, achternaam, telefoonnummer en (optioneel) e-mailadres." xml:space="preserve">
     <value>first name, last name, phone number and (optionally) email address.</value>
   </data>
+  <data name="Vraag een offerte" xml:space="preserve">
+    <value>Request a quote</value>
+  </data>
   <data name="Vraag over deze afspraak? WhatsApp ons" xml:space="preserve">
     <value>Question about this appointment? WhatsApp us</value>
   </data>
@@ -768,6 +795,15 @@
   </data>
   <data name="Vraag vrijblijvend een prijsofferte aan voor onderhoud, herstelling of schade aan uw auto bij Dino Cars in Alken." xml:space="preserve">
     <value>Request a free, no-obligation quote for maintenance, repairs or damage to your car at Dino Cars in Alken.</value>
+  </data>
+  <data name="Vragen, of is uw auto toe aan onderhoud?" xml:space="preserve">
+    <value>Questions, or is your car due for a service?</value>
+  </data>
+  <data name="Vragen? Bel, stuur een WhatsApp of kom langs in Alken." xml:space="preserve">
+    <value>Questions? Call, send a WhatsApp or drop by in Alken.</value>
+  </data>
+  <data name="Waarmee kunnen we u helpen?" xml:space="preserve">
+    <value>How can we help you?</value>
   </data>
   <data name="Waarom gebruiken we die gegevens?" xml:space="preserve">
     <value>Why do we use this data?</value>

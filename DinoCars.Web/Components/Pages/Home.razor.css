@@ -1,4 +1,4 @@
-/* ===== Hero (mobile first) ===== */
+﻿/* ===== Hero (mobile first) ===== */
 .hero {
     padding: 2.5rem 0 4rem; /* extra room at the bottom: the visit card overlaps it */
     background: var(--black);
@@ -43,10 +43,20 @@
         font-size: 1.45rem;
     }
 
-    .section.dark {
-        background: var(--black);
-        color: #fff;
-    }
+/* ===== Highlights: photo cards (PhotoCard). 1 column on phones, 2 on tablets, 4 on desktop ===== */
+.highlights {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 0 0 2.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.all-services {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+}
 
 /* ===== Services: compact tiles, 1 column on phones ===== */
 .services {
@@ -93,21 +103,6 @@
         text-underline-offset: 3px;
     }
 
-/* ===== Values: stacked on phones ===== */
-.values {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: .75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--yellow);
-    font-size: 1.15rem;
-    font-weight: 700;
-    text-align: center;
-}
-
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
     .hero {
@@ -126,33 +121,20 @@
         padding: 3.25rem 0;
     }
 
-        .section.dark {
-            padding: 2.5rem 0;
-        }
-
         .section h2 {
             margin-bottom: 2rem;
             font-size: 1.75rem;
         }
 
+    .highlights {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
     .services {
         grid-template-columns: repeat(2, 1fr);
         gap: .75rem;
     }
-
-    /* Values in one row, separated by dots */
-    .values {
-        flex-direction: row;
-        justify-content: center;
-        gap: 0;
-        font-size: 1.25rem;
-    }
-
-        .values li + li::before {
-            content: "•";
-            margin: 0 1.25rem;
-            color: rgba(255, 255, 255, .35);
-        }
 
 }
 
@@ -168,6 +150,11 @@
 
     .section {
         padding: 3.5rem 0;
+    }
+
+    .highlights {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 3.25rem;
     }
 
     .services {
