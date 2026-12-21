@@ -29,6 +29,7 @@ namespace DinoCars.AppLogic
 
             // E-mails to the garage about new requests
             services.AddScoped<IStaffNotifier, StaffNotifier>();
+            services.AddScoped<ICustomerNotifier, CustomerNotifier>();
 
             return services;
         }

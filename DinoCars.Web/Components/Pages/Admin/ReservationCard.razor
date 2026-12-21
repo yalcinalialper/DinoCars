@@ -54,6 +54,11 @@
 
             <a class="whatsapp" href="@WhatsAppLink.Create(Reservation.Phone, WhatsAppMessage)"
                target="_blank" rel="noopener">WhatsApp klant</a>
+
+            @if (Reservation.Email is not null)
+            {
+                <p class="mail-note">@MailNote</p>
+            }
         </footer>
     }
 </article>
@@ -64,6 +69,11 @@
     [Parameter, EditorRequired] public ReservationOverview Reservation { get; set; } = null!;
     [Parameter] public EventCallback<ReservationAction> OnAction { get; set; }
     [Parameter] public bool Disabled { get; set; }
+
+    // Goedkeuren, weigeren and annuleren e-mail the customer automatically; "afgerond" doesn't.
+    private string MailNote => Reservation.Status == ReservationStatus.Requested
+        ? "Goedkeuren of weigeren stuurt de klant automatisch een e-mail."
+        : "Annuleren stuurt de klant automatisch een e-mail.";
 
     private string StatusText => Reservation.Status switch
     {

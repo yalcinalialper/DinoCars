@@ -24,7 +24,8 @@ namespace DinoCars.Infrastructure.Email
                 Sender: new BrevoContact(_options.SenderEmail, _options.SenderName),
                 To: [new BrevoContact(message.To)],
                 Subject: message.Subject,
-                TextContent: message.TextBody);
+                TextContent: message.TextBody,
+                ReplyTo: message.ReplyTo is null ? null : new BrevoContact(message.ReplyTo));
 
             using var httpRequest = new HttpRequestMessage(HttpMethod.Post, "smtp/email")
             {
@@ -47,7 +48,8 @@ namespace DinoCars.Infrastructure.Email
         private static string Truncate(string text, int maxLength) =>
             text.Length <= maxLength ? text : text[..maxLength];
 
-        private sealed record BrevoEmailRequest(BrevoContact Sender, IReadOnlyList<BrevoContact> To, string Subject, string TextContent);
+        private sealed record BrevoEmailRequest(
+            BrevoContact Sender, IReadOnlyList<BrevoContact> To, string Subject, string TextContent, BrevoContact? ReplyTo);
 
         private sealed record BrevoContact(string Email, string? Name = null);
     }

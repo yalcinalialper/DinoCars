@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using DinoCars.Domain.Common;
 using DinoCars.Domain.Quotes;
 
 namespace DinoCars.Web.Components.Pages.Quotes
@@ -54,7 +55,7 @@ namespace DinoCars.Web.Components.Pages.Quotes
         public string Phone { get; set; } = "";
 
         [Required(ErrorMessage = "E-mailadres is verplicht: we sturen de offerte per e-mail.")]
-        [EmailAddress(ErrorMessage = "Geef een geldig e-mailadres in.")]
+        [RegularExpression(EmailAddressFormat.Pattern, ErrorMessage = EmailAddressFormat.InvalidMessage)]
         [MaxLength(QuoteRequest.MaxEmailLength)]
         public string Email { get; set; } = "";
 

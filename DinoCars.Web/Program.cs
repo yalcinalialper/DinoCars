@@ -10,6 +10,7 @@ using DinoCars.Infrastructure.Media;
 using DinoCars.Web.Components;
 using DinoCars.Web.Components.Account;
 using DinoCars.Web.Endpoints;
+using DinoCars.Web.Helpers;
 using DinoCars.Web.Hosting;
 using DinoCars.Web.Security;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -47,6 +48,13 @@ builder.Services.Configure<WorkshopOptions>(builder.Configuration.GetSection(Wor
 builder.Services.Configure<BookingProtectionOptions>(builder.Configuration.GetSection(BookingProtectionOptions.SectionName));
 builder.Services.Configure<QuoteProtectionOptions>(builder.Configuration.GetSection(QuoteProtectionOptions.SectionName));
 builder.Services.Configure<NotificationOptions>(builder.Configuration.GetSection(NotificationOptions.SectionName));
+builder.Services.Configure<GarageContactOptions>(garage =>
+{
+    garage.Name = GarageInfo.Name;
+    garage.Phone = GarageInfo.Phone;
+    garage.Address = GarageInfo.Address;
+    garage.MapsLink = GarageInfo.MapsLink;
+});
 builder.Services.Configure<CanonicalHostOptions>(builder.Configuration.GetSection(CanonicalHostOptions.SectionName));
 builder.Services.AddAppLogic();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();

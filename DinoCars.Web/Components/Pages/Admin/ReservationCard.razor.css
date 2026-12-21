@@ -106,6 +106,13 @@ footer button, .whatsapp {
 
 footer button:disabled { opacity: .5; cursor: default; }
 
+.mail-note {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
 .approve { border-color: var(--yellow); background: var(--yellow); color: var(--black); }
 
 .whatsapp {

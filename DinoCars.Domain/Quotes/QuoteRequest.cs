@@ -60,7 +60,7 @@ namespace DinoCars.Domain.Quotes
                 FirstName = Required(details.FirstName, MaxNameLength, "Voornaam"),
                 LastName = Required(details.LastName, MaxNameLength, "Achternaam"),
                 Phone = PhoneNumberFormat.Normalize(details.Phone),
-                Email = Required(details.Email, MaxEmailLength, "E-mailadres").ToLowerInvariant(),
+                Email = EmailAddressFormat.Normalize(details.Email),
                 Make = Required(details.Make, MaxMakeModelLength, "Merk"),
                 Model = Required(details.Model, MaxMakeModelLength, "Model"),
                 Year = ValidYear(details.Year, nowUtc),
