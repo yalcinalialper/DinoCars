@@ -1,31 +1,56 @@
 .social {
     display: flex;
-    flex-wrap: wrap;
     gap: .5rem;
-    margin: 1rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
 a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0 1rem;
-    border: 1px solid rgba(255, 255, 255, .3);
-    border-radius: 999px;
-    color: #fff;
-    font-size: .875rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: border-color .15s, color .15s;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--ink);
+    transition: border-color .15s, background-color .15s, color .15s;
 }
 
+.on-dark { margin-top: 1rem; }
+
+.on-dark a {
+    border-color: rgba(255, 255, 255, .3);
+    color: #fff;
+}
+
+/* The SVG is a mask, so the icon takes the link's text colour */
+.icon {
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.facebook { --icon: url("/images/icons/facebook.svg"); }
+
+.instagram { --icon: url("/images/icons/instagram.svg"); }
+
 @media (hover: hover) {
-    a:hover { border-color: var(--yellow); color: var(--yellow); }
+    a:hover {
+        border-color: var(--yellow);
+        background: var(--yellow);
+        color: var(--black);
+    }
 }
 
 a:focus-visible {
     outline: 3px solid var(--yellow);
     outline-offset: 2px;
+}
+
+/* Windows high contrast: keep the icons visible */
+@media (forced-colors: active) {
+    .icon { background: LinkText; }
 }
