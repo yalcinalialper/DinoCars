@@ -12,3 +12,8 @@ keep the file names and sizes (cards 16:10 at 480 and 800 px wide, banner 3:2 at
 | used-cars-*.webp | [7144207](https://www.pexels.com/photo/a-person-giving-a-car-key-to-another-person-while-shaking-his-hands-7144207/) | cropped |
 | contact-*.webp | [6870324](https://www.pexels.com/photo/smiling-man-in-blue-coveralls-standing-beside-an-orange-car-having-conversation-over-the-phone-6870324/) | cropped |
 | workshop-*.webp | [4116231](https://www.pexels.com/photo/mechanics-working-with-cars-4116231/) | another garage's name and logo removed from the shirts |
+
+# Icons (DinoCars.Web/wwwroot/images/icons)
+
+`facebook.svg` and `instagram.svg` come unchanged from [Bootstrap Icons](https://icons.getbootstrap.com/) 1.13.2
+(MIT licence, Copyright (c) 2019-2024 The Bootstrap Authors). Used only as links to the garage's own pages.

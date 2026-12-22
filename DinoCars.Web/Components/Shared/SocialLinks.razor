@@ -1,6 +1,12 @@
-@* Plain links to the garage's social media: nothing from Facebook or Instagram loads on this site. *@
+@* Icon links to the garage's social media. The icons are our own files (docs/IMAGES.md): nothing from Facebook or
+   Instagram loads on this site. *@
 
-<ul class="social" aria-label="@T["Volg ons"]">
-    <li><a href="@GarageInfo.FacebookLink" target="_blank" rel="noopener">Facebook</a></li>
-    <li><a href="@GarageInfo.InstagramLink" target="_blank" rel="noopener">Instagram</a></li>
+<ul class="social @(OnDark ? "on-dark" : null)" aria-label="@T["Volg ons"]">
+    <li><a href="@GarageInfo.FacebookLink" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><span class="icon facebook"></span></a></li>
+    <li><a href="@GarageInfo.InstagramLink" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><span class="icon instagram"></span></a></li>
 </ul>
+
+@code {
+    /// <summary>White icons, for the black footer.</summary>
+    [Parameter] public bool OnDark { get; set; }
+}

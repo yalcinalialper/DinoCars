@@ -41,7 +41,10 @@
     border-bottom: 1px solid var(--border);
 }
 
-.contact li:last-child { border-bottom: none; }
+.contact li:last-child {
+    padding-top: .5rem;
+    border-bottom: none;
+}
 
 .label {
     color: var(--muted);
