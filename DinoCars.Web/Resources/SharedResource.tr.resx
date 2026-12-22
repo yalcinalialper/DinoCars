@@ -1,0 +1,880 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Translations of the website. Key = the Dutch text, value = the tr text. Keep {0} placeholders. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="(Frankrijk) verstuurt onze e-mails: de melding aan ons bij een nieuwe afspraak- of offerteaanvraag, en, als u een e-mailadres opgaf, de e-mails aan u over uw afspraak (ontvangen, bevestigd, geweigerd of geannuleerd)." xml:space="preserve">
+    <value>(Fransa) e-postalarımızı gönderir: yeni bir randevu veya fiyat teklifi talebinde bize gelen bildirimi ve e-posta adresinizi verdiyseniz randevunuzla ilgili size gönderilen e-postaları (alındı, onaylandı, reddedildi veya iptal edildi).</value>
+  </data>
+  <data name=", " xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="1 wagen" xml:space="preserve">
+    <value>1 araç</value>
+  </data>
+  <data name="Aangevraagd, wacht op bevestiging" xml:space="preserve">
+    <value>Talep edildi, onay bekleniyor</value>
+  </data>
+  <data name="Achternaam" xml:space="preserve">
+    <value>Soyad</value>
+  </data>
+  <data name="Achternaam is verplicht." xml:space="preserve">
+    <value>Soyad zorunludur.</value>
+  </data>
+  <data name="Adres en openingsuren" xml:space="preserve">
+    <value>Adres ve çalışma saatleri</value>
+  </data>
+  <data name="Afgerond" xml:space="preserve">
+    <value>Tamamlandı</value>
+  </data>
+  <data name="Afspraak aanvragen" xml:space="preserve">
+    <value>Randevu talep et</value>
+  </data>
+  <data name="Afspraak maken" xml:space="preserve">
+    <value>Randevu al</value>
+  </data>
+  <data name="Afspraak maken – Dino Cars, garage in Alken" xml:space="preserve">
+    <value>Randevu al – Dino Cars, Alken'de oto servis</value>
+  </data>
+  <data name="Afspraak niet gevonden" xml:space="preserve">
+    <value>Randevu bulunamadı</value>
+  </data>
+  <data name="Afspraakgegevens:" xml:space="preserve">
+    <value>Randevu bilgileri:</value>
+  </data>
+  <data name="Airco invullen" xml:space="preserve">
+    <value>Klima gazı dolumu</value>
+  </data>
+  <data name="Al onze diensten" xml:space="preserve">
+    <value>Tüm hizmetlerimiz</value>
+  </data>
+  <data name="Alle" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Alle merken" xml:space="preserve">
+    <value>Tüm markalar</value>
+  </data>
+  <data name="Alle occasies" xml:space="preserve">
+    <value>Tüm ikinci el araçlar</value>
+  </data>
+  <data name="Andere" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Auto poleren" xml:space="preserve">
+    <value>Pasta cila</value>
+  </data>
+  <data name="Auto's kopen &amp; verkopen" xml:space="preserve">
+    <value>Araç alım ve satımı</value>
+  </data>
+  <data name="Automaat" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="Autoruiten" xml:space="preserve">
+    <value>Araç camları</value>
+  </data>
+  <data name="Banden &amp; velgen" xml:space="preserve">
+    <value>Lastik ve jant</value>
+  </data>
+  <data name="Bedankt, uw aanvraag is ontvangen!" xml:space="preserve">
+    <value>Teşekkürler, talebinizi aldık!</value>
+  </data>
+  <data name="Bedankt, {0}!" xml:space="preserve">
+    <value>Teşekkürler, {0}!</value>
+  </data>
+  <data name="Bekijk alle occasies" xml:space="preserve">
+    <value>Tüm ikinci el araçları görün</value>
+  </data>
+  <data name="Bekijk andere occasies" xml:space="preserve">
+    <value>Diğer ikinci el araçları görün</value>
+  </data>
+  <data name="Bekijk de occasies" xml:space="preserve">
+    <value>İkinci el araçları görün</value>
+  </data>
+  <data name="Bekijk de tweedehandswagens die Dino Cars in Alken te koop aanbiedt. Gecontroleerd door onze eigen garage. Bel of stuur een WhatsApp voor een bezichtiging." xml:space="preserve">
+    <value>Dino Cars'ın Alken'de satışa sunduğu ikinci el araçlara göz atın. Kendi servisimizde kontrol edildi. İncelemek için arayın veya WhatsApp'tan yazın.</value>
+  </data>
+  <data name="Bekijk onze occasies" xml:space="preserve">
+    <value>İkinci el araçlarımıza göz atın</value>
+  </data>
+  <data name="Bekijk onze tweedehandswagens, met foto's, prijs en alle gegevens." xml:space="preserve">
+    <value>İkinci el araçlarımıza göz atın: fotoğraflar, fiyat ve tüm detaylar.</value>
+  </data>
+  <data name="Bel" xml:space="preserve">
+    <value>Ara:</value>
+  </data>
+  <data name="Bel ons op" xml:space="preserve">
+    <value>Bizi arayın:</value>
+  </data>
+  <data name="Bent u niet tevreden over hoe we met uw gegevens omgaan, laat het ons dan eerst weten. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit:" xml:space="preserve">
+    <value>Verilerinizi nasıl işlediğimizden memnun değilseniz lütfen önce bize bildirin. Belçika Veri Koruma Kurumu'na da şikâyette bulunabilirsiniz:</value>
+  </data>
+  <data name="Benzine" xml:space="preserve">
+    <value>Benzin</value>
+  </data>
+  <data name="Beschikbare uren laden…" xml:space="preserve">
+    <value>Müsait saatler yükleniyor…</value>
+  </data>
+  <data name="Betaalbaar" xml:space="preserve">
+    <value>Uygun fiyatlı</value>
+  </data>
+  <data name="Betrouwbaar" xml:space="preserve">
+    <value>Güvenilir</value>
+  </data>
+  <data name="Bevestigd" xml:space="preserve">
+    <value>Onaylandı</value>
+  </data>
+  <data name="Bewaar deze pagina: via deze link kunt u uw afspraak altijd terugvinden." xml:space="preserve">
+    <value>Bu sayfayı saklayın: bu bağlantı ile randevunuza her zaman ulaşabilirsiniz.</value>
+  </data>
+  <data name="Bezichtiging en proefrit op afspraak in onze garage in {0}." xml:space="preserve">
+    <value>İnceleme ve test sürüşü, {0} servisimizde randevuyla.</value>
+  </data>
+  <data name="Bezig…" xml:space="preserve">
+    <value>Gönderiliyor…</value>
+  </data>
+  <data name="Bezoek onze garage" xml:space="preserve">
+    <value>Servisimizi ziyaret edin</value>
+  </data>
+  <data name="Bij verschillen tussen de vertalingen geldt de Nederlandse versie." xml:space="preserve">
+    <value>Çeviriler arasında fark olması durumunda Felemenkçe metin geçerlidir.</value>
+  </data>
+  <data name="Bij {0} gaan we zorgvuldig om met uw persoonsgegevens. Hieronder leest u welke gegevens we verzamelen wanneer u een afspraak maakt of een offerte aanvraagt, waarom we dat doen en welke rechten u heeft." xml:space="preserve">
+    <value>{0} olarak kişisel verilerinize özenle yaklaşıyoruz. Aşağıda, randevu aldığınızda veya fiyat teklifi istediğinizde hangi verileri topladığımızı, bunu neden yaptığımızı ve hangi haklara sahip olduğunuzu okuyabilirsiniz.</value>
+  </data>
+  <data name="Bouwjaar" xml:space="preserve">
+    <value>Model yılı</value>
+  </data>
+  <data name="Bouwjaar is verplicht." xml:space="preserve">
+    <value>Model yılı zorunludur.</value>
+  </data>
+  <data name="Brandstof" xml:space="preserve">
+    <value>Yakıt</value>
+  </data>
+  <data name="Btw" xml:space="preserve">
+    <value>KDV</value>
+  </data>
+  <data name="bv. Golf" xml:space="preserve">
+    <value>ör. Golf</value>
+  </data>
+  <data name="bv. Grote onderhoudsbeurt, remblokken vooraan vervangen, deuk in de achterdeur…" xml:space="preserve">
+    <value>ör. Büyük bakım, ön fren balatalarının değişimi, arka kapıda göçük…</value>
+  </data>
+  <data name="bv. Volkswagen" xml:space="preserve">
+    <value>ör. Volkswagen</value>
+  </data>
+  <data name="Chassisnummer (VIN)" xml:space="preserve">
+    <value>Şasi numarası (VIN)</value>
+  </data>
+  <data name="Chassisnummer / VIN (optioneel)" xml:space="preserve">
+    <value>Şasi numarası / VIN (isteğe bağlı)</value>
+  </data>
+  <data name="Concept" xml:space="preserve">
+    <value>Taslak</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="Contactgegevens:" xml:space="preserve">
+    <value>İletişim bilgileri:</value>
+  </data>
+  <data name="Cookies" xml:space="preserve">
+    <value>Çerezler</value>
+  </data>
+  <data name="Dat doen we omdat het nodig is om onze dienstverlening aan u uit te voeren of op uw verzoek voor te bereiden (artikel 6.1.b AVG). We gebruiken uw gegevens niet voor reclame." xml:space="preserve">
+    <value>Bunu, size hizmetimizi sunmak veya talebiniz üzerine hazırlamak için gerekli olduğu için yapıyoruz (GDPR madde 6(1)(b)). Verilerinizi reklam amacıyla kullanmayız.</value>
+  </data>
+  <data name="Datum" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="dddd d MMMM 'om' HH:mm" xml:space="preserve">
+    <value>d MMMM dddd 'saat' HH:mm</value>
+  </data>
+  <data name="De garage bekijkt uw aanvraag en bevestigt ze zo snel mogelijk. Vult u uw e-mailadres in, dan krijgt u de bevestiging ook per e-mail." xml:space="preserve">
+    <value>Servisimiz talebinizi inceleyip en kısa sürede onaylar. E-posta adresinizi girerseniz onayı e-posta ile de alırsınız.</value>
+  </data>
+  <data name="de gekozen diensten, datum en uur, uw opmerkingen en de taal waarin u de afspraak maakte." xml:space="preserve">
+    <value>seçilen hizmetler, tarih ve saat, notlarınız ve randevuyu aldığınız dil.</value>
+  </data>
+  <data name="De kilometerstand kan niet negatief zijn." xml:space="preserve">
+    <value>Kilometre negatif olamaz.</value>
+  </data>
+  <data name="De omschrijving is te lang." xml:space="preserve">
+    <value>Açıklama çok uzun.</value>
+  </data>
+  <data name="De sessie is gepauzeerd." xml:space="preserve">
+    <value>Oturum duraklatıldı.</value>
+  </data>
+  <data name="De sessie kon niet hervat worden." xml:space="preserve">
+    <value>Oturum devam ettirilemedi.</value>
+  </data>
+  <data name="De verbinding is verbroken." xml:space="preserve">
+    <value>Bağlantı kesildi.</value>
+  </data>
+  <data name="de verwerking te laten beperken of er bezwaar tegen te maken;" xml:space="preserve">
+    <value>işlemenin kısıtlanmasını istemek veya itiraz etmek;</value>
+  </data>
+  <data name="Deze afspraak is intussen al gewijzigd. Vernieuw de pagina en probeer opnieuw." xml:space="preserve">
+    <value>Bu randevu bu arada değiştirildi. Sayfayı yenileyip tekrar deneyin.</value>
+  </data>
+  <data name="Deze link is ongeldig of de afspraak bestaat niet meer." xml:space="preserve">
+    <value>Bu bağlantı geçersiz veya randevu artık mevcut değil.</value>
+  </data>
+  <data name="Deze offerteaanvraag is intussen al gewijzigd. Vernieuw de pagina en probeer opnieuw." xml:space="preserve">
+    <value>Bu fiyat teklifi talebi bu arada değiştirildi. Sayfayı yenileyip tekrar deneyin.</value>
+  </data>
+  <data name="Deze pagina bestaat niet (meer)" xml:space="preserve">
+    <value>Bu sayfa mevcut değil (artık yok)</value>
+  </data>
+  <data name="Deze wagen is verkocht. Op zoek naar iets gelijkaardigs? Laat het ons weten, dan zoeken we mee." xml:space="preserve">
+    <value>Bu araç satıldı. Benzer bir araç mı arıyorsunuz? Bize bildirin, birlikte arayalım.</value>
+  </data>
+  <data name="Diagnose" xml:space="preserve">
+    <value>Arıza tespiti</value>
+  </data>
+  <data name="Die e-mails bevatten enkel wat daarvoor nodig is: uw naam en e-mailadres, het tijdstip, uw wagen en de gekozen diensten. Uw telefoonnummer staat er niet in." xml:space="preserve">
+    <value>Bu e-postalar yalnızca gerekli bilgileri içerir: adınız ve e-posta adresiniz, randevu zamanı, aracınız ve seçilen hizmetler. Telefon numaranız yer almaz.</value>
+  </data>
+  <data name="Diensten" xml:space="preserve">
+    <value>Hizmetler</value>
+  </data>
+  <data name="Diesel" xml:space="preserve">
+    <value>Dizel</value>
+  </data>
+  <data name="Dino Cars – Garage in Alken | Onderhoud, herstellingen en airco" xml:space="preserve">
+    <value>Dino Cars – Alken'de oto servis | Bakım, onarım ve klima</value>
+  </data>
+  <data name="Dino Cars, naar de homepagina" xml:space="preserve">
+    <value>Dino Cars, ana sayfaya git</value>
+  </data>
+  <data name="Dit tijdstip is net door iemand anders gereserveerd. Kies een ander moment." xml:space="preserve">
+    <value>Bu saat az önce başka biri tarafından alındı. Lütfen başka bir zaman seçin.</value>
+  </data>
+  <data name="Dringend? Bel ons op" xml:space="preserve">
+    <value>Acil mi? Bizi arayın:</value>
+  </data>
+  <data name="E-mail" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="E-mail (optioneel)" xml:space="preserve">
+    <value>E-posta (isteğe bağlı)</value>
+  </data>
+  <data name="E-mailadres is verplicht: we sturen de offerte per e-mail." xml:space="preserve">
+    <value>E-posta adresi zorunludur: fiyat teklifini e-posta ile göndeririz.</value>
+  </data>
+  <data name="Een afspraak moet in de toekomst liggen." xml:space="preserve">
+    <value>Randevu ileri bir tarihte olmalıdır.</value>
+  </data>
+  <data name="Een chassisnummer (VIN) bestaat uit 17 letters en cijfers, zonder I, O of Q." xml:space="preserve">
+    <value>Şasi numarası (VIN), I, O veya Q içermeyen 17 harf ve rakamdan oluşur.</value>
+  </data>
+  <data name="Een chassisnummer (VIN) bestaat uit 17 letters/cijfers, zonder I, O of Q." xml:space="preserve">
+    <value>Şasi numarası (VIN), I, O veya Q içermeyen 17 harf/rakamdan oluşur.</value>
+  </data>
+  <data name="Een of meer gekozen diensten bestaan niet meer. Vernieuw de pagina en probeer opnieuw." xml:space="preserve">
+    <value>Seçilen hizmetlerden biri veya birkaçı artık mevcut değil. Sayfayı yenileyip tekrar deneyin.</value>
+  </data>
+  <data name="Een offerteaanvraag wordt automatisch verwijderd wanneer ze {0} maanden niet meer gewijzigd is." xml:space="preserve">
+    <value>Bir fiyat teklifi talebi {0} ay boyunca değiştirilmezse otomatik olarak silinir.</value>
+  </data>
+  <data name="Een van de gekozen diensten is niet meer beschikbaar." xml:space="preserve">
+    <value>Seçilen hizmetlerden biri artık sunulmuyor.</value>
+  </data>
+  <data name="Eerst weten wat het kost?" xml:space="preserve">
+    <value>Önce fiyatı mı öğrenmek istiyorsunuz?</value>
+  </data>
+  <data name="Elektrisch" xml:space="preserve">
+    <value>Elektrikli</value>
+  </data>
+  <data name="Er ging iets mis bij het versturen. Probeer het opnieuw of bel ons even." xml:space="preserve">
+    <value>Gönderirken bir sorun oluştu. Tekrar deneyin veya bizi arayın.</value>
+  </data>
+  <data name="Er ging iets mis met je aanvraag" xml:space="preserve">
+    <value>İsteğinizle ilgili bir sorun oluştu</value>
+  </data>
+  <data name="Er ging iets mis – Dino Cars" xml:space="preserve">
+    <value>Bir sorun oluştu – Dino Cars</value>
+  </data>
+  <data name="Er is een onverwachte fout opgetreden." xml:space="preserve">
+    <value>Beklenmeyen bir hata oluştu.</value>
+  </data>
+  <data name="Er komen momenteel erg veel aanvragen binnen. Probeer het later opnieuw of bel ons even." xml:space="preserve">
+    <value>Şu anda çok fazla talep alıyoruz. Daha sonra tekrar deneyin veya bizi arayın.</value>
+  </data>
+  <data name="Er zijn momenteel geen wagens die aan uw zoekopdracht voldoen." xml:space="preserve">
+    <value>Şu anda aramanıza uygun araç yok.</value>
+  </data>
+  <data name="Filters wissen" xml:space="preserve">
+    <value>Filtreleri temizle</value>
+  </data>
+  <data name="Foto volgt" xml:space="preserve">
+    <value>Fotoğraf yakında</value>
+  </data>
+  <data name="Foto's van de {0}" xml:space="preserve">
+    <value>{0} fotoğrafları</value>
+  </data>
+  <data name="Foto's volgen" xml:space="preserve">
+    <value>Fotoğraflar yakında</value>
+  </data>
+  <data name="Garage Dino Cars in Alken: onderhoud, herstellingen, olie verversen, airco, remmen, banden en diagnose. Vakkundig, eerlijk en betaalbaar. Maak online een afspraak." xml:space="preserve">
+    <value>Alken'deki oto servis Dino Cars: bakım, onarım, yağ değişimi, klima, frenler, lastikler ve arıza tespiti. Uzman, dürüst ve uygun fiyatlı. Online randevu alın.</value>
+  </data>
+  <data name="Garage in Alken" xml:space="preserve">
+    <value>Alken'de oto servis</value>
+  </data>
+  <data name="Geannuleerd" xml:space="preserve">
+    <value>İptal edildi</value>
+  </data>
+  <data name="Geef een geldig bouwjaar in." xml:space="preserve">
+    <value>Geçerli bir model yılı girin.</value>
+  </data>
+  <data name="Geef een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.be." xml:space="preserve">
+    <value>Geçerli bir e-posta adresi girin, örneğin ad@ornek.be.</value>
+  </data>
+  <data name="Geef een geldig telefoonnummer in, bv. 0470 12 34 56 of +32 470 12 34 56." xml:space="preserve">
+    <value>Geçerli bir telefon numarası girin, ör. 0470 12 34 56 veya +32 470 12 34 56.</value>
+  </data>
+  <data name="Geef een geldig telefoonnummer in." xml:space="preserve">
+    <value>Geçerli bir telefon numarası girin.</value>
+  </data>
+  <data name="Geef een geldige kilometerstand in." xml:space="preserve">
+    <value>Geçerli bir kilometre girin.</value>
+  </data>
+  <data name="Geef een geldige nummerplaat in." xml:space="preserve">
+    <value>Geçerli bir plaka girin.</value>
+  </data>
+  <data name="Geen maximum" xml:space="preserve">
+    <value>Sınır yok</value>
+  </data>
+  <data name="Geen vrije uren op deze dag. Kies een andere datum." xml:space="preserve">
+    <value>Bu gün için müsait saat yok. Lütfen başka bir tarih seçin.</value>
+  </data>
+  <data name="Geen wagens gevonden" xml:space="preserve">
+    <value>Araç bulunamadı</value>
+  </data>
+  <data name="Gereserveerd" xml:space="preserve">
+    <value>Rezerve edildi</value>
+  </data>
+  <data name="Geschatte duur: {0} minuten" xml:space="preserve">
+    <value>Tahmini süre: {0} dakika</value>
+  </data>
+  <data name="Gesloten" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="goede handen!" xml:space="preserve">
+    <value>emin ellerde!</value>
+  </data>
+  <data name="Hallo Dino Cars, ik ben op zoek naar een wagen." xml:space="preserve">
+    <value>Merhaba Dino Cars, bir araç arıyorum.</value>
+  </data>
+  <data name="Hallo Dino Cars, ik heb een vraag over mijn afspraak op {0} ({1})." xml:space="preserve">
+    <value>Merhaba Dino Cars, {0} tarihli randevumla ({1}) ilgili bir sorum var.</value>
+  </data>
+  <data name="Hallo Dino Cars, ik heb een vraag over mijn wagen." xml:space="preserve">
+    <value>Merhaba Dino Cars, aracımla ilgili bir sorum var.</value>
+  </data>
+  <data name="Hallo {0}, ik heb interesse in de {1} ({2}, {3})." xml:space="preserve">
+    <value>Merhaba {0}, {1} ({2}, {3}) ile ilgileniyorum.</value>
+  </data>
+  <data name="Herladen" xml:space="preserve">
+    <value>Yeniden yükle</value>
+  </data>
+  <data name="Herstellingen" xml:space="preserve">
+    <value>Onarımlar</value>
+  </data>
+  <data name="Hervatten" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="Het chassisnummer (17 tekens) staat op uw inschrijvingsbewijs in vak E, of onderaan de voorruit aan de bestuurderskant." xml:space="preserve">
+    <value>Şasi numarası (17 karakter) ruhsatınızda E kutusunda veya ön camın alt kısmında sürücü tarafında yazar.</value>
+  </data>
+  <data name="Het chassisnummer (VIN) is verplicht voor een offerte." xml:space="preserve">
+    <value>Fiyat teklifi için şasi numarası (VIN) zorunludur.</value>
+  </data>
+  <data name="Het chassisnummer (VIN) is verplicht." xml:space="preserve">
+    <value>Şasi numarası (VIN) zorunludur.</value>
+  </data>
+  <data name="Het e-mailadres is verplicht." xml:space="preserve">
+    <value>E-posta adresi zorunludur.</value>
+  </data>
+  <data name="Hoe Dino Cars in Alken omgaat met uw persoonsgegevens wanneer u een afspraak maakt of een offerte aanvraagt." xml:space="preserve">
+    <value>Randevu aldığınızda veya fiyat teklifi istediğinizde Alken'deki Dino Cars'ın kişisel verilerinizi nasıl işlediği.</value>
+  </data>
+  <data name="Hoe lang bewaren we uw gegevens?" xml:space="preserve">
+    <value>Verilerinizi ne kadar süre saklıyoruz?</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Ana sayfa</value>
+  </data>
+  <data name="Hoofdmenu" xml:space="preserve">
+    <value>Ana menü</value>
+  </data>
+  <data name="host onze website en database, op servers in de Europese Unie." xml:space="preserve">
+    <value>web sitemizi ve veritabanımızı Avrupa Birliği'ndeki sunucularda barındırır.</value>
+  </data>
+  <data name="Hybride" xml:space="preserve">
+    <value>Hibrit</value>
+  </data>
+  <data name="Kenmerken" xml:space="preserve">
+    <value>Özellikler</value>
+  </data>
+  <data name="Kies een datum en een uur." xml:space="preserve">
+    <value>Bir tarih ve saat seçin.</value>
+  </data>
+  <data name="Kies een moment" xml:space="preserve">
+    <value>Bir zaman seçin</value>
+  </data>
+  <data name="Kies eerst minstens één dienst." xml:space="preserve">
+    <value>Önce en az bir hizmet seçin.</value>
+  </data>
+  <data name="Kies minstens één dienst." xml:space="preserve">
+    <value>En az bir hizmet seçin.</value>
+  </data>
+  <data name="Kilometerstand" xml:space="preserve">
+    <value>Kilometre</value>
+  </data>
+  <data name="Kilometerstand is verplicht." xml:space="preserve">
+    <value>Kilometre zorunludur.</value>
+  </data>
+  <data name="Kilometerstand: laag naar hoog" xml:space="preserve">
+    <value>Kilometre: düşükten yükseğe</value>
+  </data>
+  <data name="Klacht?" xml:space="preserve">
+    <value>Şikâyetiniz mi var?</value>
+  </data>
+  <data name="Klein of groot onderhoud, olie verversen en airco, voor alle merken." xml:space="preserve">
+    <value>Küçük veya büyük bakım, yağ değişimi ve klima, tüm markalar için.</value>
+  </data>
+  <data name="Kleur" xml:space="preserve">
+    <value>Renk</value>
+  </data>
+  <data name="Kom gewoon langs tijdens de openingsuren." xml:space="preserve">
+    <value>Çalışma saatlerimizde uğramanız yeterli.</value>
+  </data>
+  <data name="Laad de pagina opnieuw en probeer het nog eens." xml:space="preserve">
+    <value>Lütfen sayfayı yenileyip tekrar deneyin.</value>
+  </data>
+  <data name="Laatst bijgewerkt: {0}" xml:space="preserve">
+    <value>Son güncelleme: {0}</value>
+  </data>
+  <data name="Laden…" xml:space="preserve">
+    <value>Yükleniyor…</value>
+  </data>
+  <data name="Lichten afstellen" xml:space="preserve">
+    <value>Far ayarı</value>
+  </data>
+  <data name="Lichten afstellen?" xml:space="preserve">
+    <value>Farlarınızın ayarı mı gerekiyor?</value>
+  </data>
+  <data name="LPG" xml:space="preserve">
+    <value>LPG</value>
+  </data>
+  <data name="Maak een afspraak" xml:space="preserve">
+    <value>Randevu alın</value>
+  </data>
+  <data name="Manueel" xml:space="preserve">
+    <value>Manuel</value>
+  </data>
+  <data name="Max. prijs" xml:space="preserve">
+    <value>Maks. fiyat</value>
+  </data>
+  <data name="Meer info in" xml:space="preserve">
+    <value>Daha fazla bilgi için:</value>
+  </data>
+  <data name="Menu openen of sluiten" xml:space="preserve">
+    <value>Menüyü aç veya kapat</value>
+  </data>
+  <data name="Merk" xml:space="preserve">
+    <value>Marka</value>
+  </data>
+  <data name="Merk is verplicht." xml:space="preserve">
+    <value>Marka zorunludur.</value>
+  </data>
+  <data name="merk, model, nummerplaat, kilometerstand en (optioneel) chassisnummer." xml:space="preserve">
+    <value>marka, model, plaka, kilometre ve (isteğe bağlı) şasi numarası.</value>
+  </data>
+  <data name="Met wie delen we uw gegevens?" xml:space="preserve">
+    <value>Verilerinizi kimlerle paylaşıyoruz?</value>
+  </data>
+  <data name="Misschien is de link verouderd, of is de wagen intussen verkocht en offline gehaald." xml:space="preserve">
+    <value>Bağlantı eski olabilir ya da araç bu arada satılıp yayından kaldırılmış olabilir.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Model is verplicht." xml:space="preserve">
+    <value>Model zorunludur.</value>
+  </data>
+  <data name="Momenteel geen occasies te koop" xml:space="preserve">
+    <value>Şu anda satılık ikinci el araç yok</value>
+  </data>
+  <data name="Naar de homepagina" xml:space="preserve">
+    <value>Ana sayfaya git</value>
+  </data>
+  <data name="Neemt u contact met ons op via WhatsApp, dan verloopt dat gesprek via WhatsApp (Meta). Daarop is ook het privacybeleid van WhatsApp van toepassing." xml:space="preserve">
+    <value>Bizimle WhatsApp üzerinden iletişime geçerseniz bu görüşme WhatsApp (Meta) üzerinden yürür ve WhatsApp'ın gizlilik politikası da geçerlidir.</value>
+  </data>
+  <data name="Niet mogelijk, neem contact met ons op" xml:space="preserve">
+    <value>Mümkün değil, lütfen bizimle iletişime geçin</value>
+  </data>
+  <data name="Nieuwste eerst" xml:space="preserve">
+    <value>En yeniler önce</value>
+  </data>
+  <data name="Nummerplaat" xml:space="preserve">
+    <value>Plaka</value>
+  </data>
+  <data name="Nummerplaat is verplicht." xml:space="preserve">
+    <value>Plaka zorunludur.</value>
+  </data>
+  <data name="Occasies" xml:space="preserve">
+    <value>İkinci el</value>
+  </data>
+  <data name="Occasies te koop – Dino Cars, garage in Alken" xml:space="preserve">
+    <value>Satılık ikinci el araçlar – Dino Cars, Alken'de oto servis</value>
+  </data>
+  <data name="Of bel ons op" xml:space="preserve">
+    <value>Veya bizi arayın:</value>
+  </data>
+  <data name="of stuur een bericht via" xml:space="preserve">
+    <value>veya mesaj gönderin:</value>
+  </data>
+  <data name="Offerte" xml:space="preserve">
+    <value>Fiyat teklifi</value>
+  </data>
+  <data name="Offerte aanvragen" xml:space="preserve">
+    <value>Fiyat teklifi iste</value>
+  </data>
+  <data name="Offerte aanvragen – Dino Cars, garage in Alken" xml:space="preserve">
+    <value>Fiyat teklifi iste – Dino Cars, Alken'de oto servis</value>
+  </data>
+  <data name="Offerteaanvragen:" xml:space="preserve">
+    <value>Fiyat teklifi talepleri:</value>
+  </data>
+  <data name="Olie verversen" xml:space="preserve">
+    <value>Yağ değişimi</value>
+  </data>
+  <data name="Omschrijf het probleem (verplicht)" xml:space="preserve">
+    <value>Sorunu açıklayın (zorunlu)</value>
+  </data>
+  <data name="Omschrijf het probleem bij 'Overige'." xml:space="preserve">
+    <value>'Diğer' seçeneğinde sorunu açıklayın.</value>
+  </data>
+  <data name="Omschrijf het probleem wanneer u 'Overige' kiest." xml:space="preserve">
+    <value>'Diğer'i seçtiğinizde sorunu açıklayın.</value>
+  </data>
+  <data name="Omschrijf iets uitgebreider wat er moet gebeuren, zodat we een correcte prijs kunnen geven." xml:space="preserve">
+    <value>Doğru bir fiyat verebilmemiz için yapılması gerekenleri biraz daha ayrıntılı açıklayın.</value>
+  </data>
+  <data name="Omschrijf iets uitgebreider wat er moet gebeuren." xml:space="preserve">
+    <value>Yapılması gerekenleri biraz daha ayrıntılı açıklayın.</value>
+  </data>
+  <data name="Omschrijf wat er moet gebeuren." xml:space="preserve">
+    <value>Yapılması gerekenleri açıklayın.</value>
+  </data>
+  <data name="Omschrijving" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Onderhoud" xml:space="preserve">
+    <value>Bakım</value>
+  </data>
+  <data name="Onderhoud &amp; herstelling" xml:space="preserve">
+    <value>Bakım ve onarım</value>
+  </data>
+  <data name="Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar." xml:space="preserve">
+    <value>Bakım, onarım, lastik, klima ve daha fazlası. Uzman, dürüst ve uygun fiyatlı.</value>
+  </data>
+  <data name="Ondernemings- en btw-nummer:" xml:space="preserve">
+    <value>Şirket ve KDV numarası:</value>
+  </data>
+  <data name="onjuiste gegevens te laten verbeteren;" xml:space="preserve">
+    <value>yanlış verileri düzelttirmek;</value>
+  </data>
+  <data name="onze privacyverklaring" xml:space="preserve">
+    <value>gizlilik bildirimimiz</value>
+  </data>
+  <data name="Onze website gebruikt alleen cookies die nodig zijn om de site te laten werken en te beveiligen (bijvoorbeeld voor het inloggen van ons personeel). We gebruiken geen cookies om u te volgen of voor reclame." xml:space="preserve">
+    <value>Web sitemiz yalnızca sitenin çalışması ve güvenliği için gerekli çerezleri kullanır (örneğin personelimizin giriş yapması için). Sizi takip etmek veya reklam için çerez kullanmayız.</value>
+  </data>
+  <data name="Op zoek naar een bepaalde wagen? We denken graag met u mee." xml:space="preserve">
+    <value>Belirli bir araç mı arıyorsunuz? Size seve seve yardımcı oluruz.</value>
+  </data>
+  <data name="Openingsuren" xml:space="preserve">
+    <value>Çalışma saatleri</value>
+  </data>
+  <data name="Opmerkingen (optioneel)" xml:space="preserve">
+    <value>Notlar (isteğe bağlı)</value>
+  </data>
+  <data name="Opmerkingen mogen maximaal 1000 tekens lang zijn." xml:space="preserve">
+    <value>Notlar en fazla 1000 karakter olabilir.</value>
+  </data>
+  <data name="Opnieuw proberen" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="Pagina niet gevonden – Dino Cars" xml:space="preserve">
+    <value>Sayfa bulunamadı – Dino Cars</value>
+  </data>
+  <data name="pk" xml:space="preserve">
+    <value>bg</value>
+  </data>
+  <data name="Plan online uw afspraak in een paar klikken, of bel ons gewoon even." xml:space="preserve">
+    <value>Randevunuzu birkaç tıkla online alın ya da bizi arayın.</value>
+  </data>
+  <data name="Plan online uw onderhoud, olie verversen, airco, remmen, banden of diagnose bij Dino Cars in Alken. Kies zelf een dag en uur." xml:space="preserve">
+    <value>Alken'deki Dino Cars'ta bakım, yağ değişimi, klima, fren, lastik veya arıza tespiti için online randevu alın. Günü ve saati kendiniz seçin.</value>
+  </data>
+  <data name="Plug-in hybride" xml:space="preserve">
+    <value>Plug-in hibrit</value>
+  </data>
+  <data name="Pre-technische controle" xml:space="preserve">
+    <value>Muayene öncesi kontrol</value>
+  </data>
+  <data name="Prijs: hoog naar laag" xml:space="preserve">
+    <value>Fiyat: yüksekten düşüğe</value>
+  </data>
+  <data name="Prijs: laag naar hoog" xml:space="preserve">
+    <value>Fiyat: düşükten yükseğe</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="Privacyverklaring" xml:space="preserve">
+    <value>Gizlilik bildirimi</value>
+  </data>
+  <data name="Privacyverklaring – Dino Cars" xml:space="preserve">
+    <value>Gizlilik bildirimi – Dino Cars</value>
+  </data>
+  <data name="Probeer opnieuw of herlaad de pagina." xml:space="preserve">
+    <value>Tekrar deneyin veya sayfayı yeniden yükleyin.</value>
+  </data>
+  <data name="Remmen" xml:space="preserve">
+    <value>Frenler</value>
+  </data>
+  <data name="Remmen, banden, autoruiten en diagnose van storingen. Vraag gerust eerst een prijs." xml:space="preserve">
+    <value>Frenler, lastikler, camlar ve arıza teşhisi. Önce fiyat sormaktan çekinmeyin.</value>
+  </data>
+  <data name="Route plannen" xml:space="preserve">
+    <value>Yol tarifi al</value>
+  </data>
+  <data name="seconden." xml:space="preserve">
+    <value>saniye içinde.</value>
+  </data>
+  <data name="Sorteren" xml:space="preserve">
+    <value>Sırala</value>
+  </data>
+  <data name="Status:" xml:space="preserve">
+    <value>Durum:</value>
+  </data>
+  <data name="Stuur een bericht" xml:space="preserve">
+    <value>Mesaj gönderin</value>
+  </data>
+  <data name="Stuur een WhatsApp" xml:space="preserve">
+    <value>WhatsApp'tan yazın</value>
+  </data>
+  <data name="Stuur hiervoor een e-mail naar" xml:space="preserve">
+    <value>Bunun için şu adrese e-posta gönderin:</value>
+  </data>
+  <data name="Stuur ons een bericht via WhatsApp" xml:space="preserve">
+    <value>Bize WhatsApp'tan mesaj gönderin</value>
+  </data>
+  <data name="Swipe voor meer foto's · {0} foto's" xml:space="preserve">
+    <value>Daha fazlası için kaydırın · {0} fotoğraf</value>
+  </data>
+  <data name="Taal" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Te koop" xml:space="preserve">
+    <value>Satılık</value>
+  </data>
+  <data name="Te koop bij {0} in {1}." xml:space="preserve">
+    <value>Satıcı: {0}, {1}.</value>
+  </data>
+  <data name="Telefoon" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Telefoonnummer is verplicht." xml:space="preserve">
+    <value>Telefon numarası zorunludur.</value>
+  </data>
+  <data name="Terug naar de homepagina" xml:space="preserve">
+    <value>Ana sayfaya dön</value>
+  </data>
+  <data name="Toon foto {0}" xml:space="preserve">
+    <value>{0}. fotoğrafı göster</value>
+  </data>
+  <data name="Toon resultaten" xml:space="preserve">
+    <value>Sonuçları göster</value>
+  </data>
+  <data name="Transparant" xml:space="preserve">
+    <value>Şeffaf</value>
+  </data>
+  <data name="Tweedehandswagens, nagekeken in onze eigen garage. Bezichtiging en proefrit op afspraak." xml:space="preserve">
+    <value>Kendi servisimizde kontrol edilmiş ikinci el araçlar. İnceleme ve test sürüşü randevuyla.</value>
+  </data>
+  <data name="U heeft al meerdere openstaande afspraken. Neem contact met ons op als u nog een afspraak wilt maken." xml:space="preserve">
+    <value>Zaten birden fazla açık randevunuz var. Başka bir randevu almak istiyorsanız bizimle iletişime geçin.</value>
+  </data>
+  <data name="U heeft al meerdere openstaande offerteaanvragen. We nemen zo snel mogelijk contact met u op." xml:space="preserve">
+    <value>Zaten birden fazla açık fiyat teklifi talebiniz var. En kısa sürede sizinle iletişime geçeceğiz.</value>
+  </data>
+  <data name="U heeft het recht om:" xml:space="preserve">
+    <value>Şu haklara sahipsiniz:</value>
+  </data>
+  <data name="Uitvoering" xml:space="preserve">
+    <value>Donanım</value>
+  </data>
+  <data name="Uur" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="Uw afspraak – Dino Cars" xml:space="preserve">
+    <value>Randevunuz – Dino Cars</value>
+  </data>
+  <data name="Uw auto in" xml:space="preserve">
+    <value>Aracınız</value>
+  </data>
+  <data name="Uw auto in goede handen!" xml:space="preserve">
+    <value>Aracınız emin ellerde!</value>
+  </data>
+  <data name="Uw gegevens" xml:space="preserve">
+    <value>Bilgileriniz</value>
+  </data>
+  <data name="uw gegevens in een gangbaar formaat te ontvangen." xml:space="preserve">
+    <value>verilerinizi yaygın bir formatta almak.</value>
+  </data>
+  <data name="uw gegevens in te kijken;" xml:space="preserve">
+    <value>verilerinizi görüntülemek;</value>
+  </data>
+  <data name="uw gegevens te laten verwijderen;" xml:space="preserve">
+    <value>verilerinizi sildirmek;</value>
+  </data>
+  <data name="uw omschrijving van de werken, uw contactgegevens (inclusief e-mailadres), de gegevens van uw voertuig (inclusief bouwjaar en chassisnummer) en de taal waarin u de aanvraag deed." xml:space="preserve">
+    <value>yapılacak işlerin açıklaması, iletişim bilgileriniz (e-posta adresi dahil), aracınızın bilgileri (model yılı ve şasi numarası dahil) ve talebi yaptığınız dil.</value>
+  </data>
+  <data name="Uw rechten" xml:space="preserve">
+    <value>Haklarınız</value>
+  </data>
+  <data name="Uw voertuig" xml:space="preserve">
+    <value>Aracınız</value>
+  </data>
+  <data name="Verbinding herstellen…" xml:space="preserve">
+    <value>Bağlantı yeniden kuruluyor…</value>
+  </data>
+  <data name="Verbinding mislukt. Nieuwe poging over" xml:space="preserve">
+    <value>Bağlantı kurulamadı. Yeni deneme:</value>
+  </data>
+  <data name="Verkocht" xml:space="preserve">
+    <value>Satıldı</value>
+  </data>
+  <data name="Vermogen" xml:space="preserve">
+    <value>Güç</value>
+  </data>
+  <data name="Versnellingsbak" xml:space="preserve">
+    <value>Vites</value>
+  </data>
+  <data name="Vertel ons wat er moet gebeuren. U krijgt vrijblijvend een prijs, zonder verrassingen." xml:space="preserve">
+    <value>Ne yapılması gerektiğini bize anlatın. Bağlayıcı olmayan, sürprizsiz bir fiyat alırsınız.</value>
+  </data>
+  <data name="Voertuig" xml:space="preserve">
+    <value>Araç</value>
+  </data>
+  <data name="Voertuiggegevens:" xml:space="preserve">
+    <value>Araç bilgileri:</value>
+  </data>
+  <data name="Voornaam" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Voornaam is verplicht." xml:space="preserve">
+    <value>Ad zorunludur.</value>
+  </data>
+  <data name="voornaam, achternaam, telefoonnummer en (optioneel) e-mailadres." xml:space="preserve">
+    <value>ad, soyad, telefon numarası ve (isteğe bağlı) e-posta adresi.</value>
+  </data>
+  <data name="Vraag een offerte" xml:space="preserve">
+    <value>Teklif isteyin</value>
+  </data>
+  <data name="Vraag over deze afspraak? WhatsApp ons" xml:space="preserve">
+    <value>Bu randevuyla ilgili sorunuz mu var? WhatsApp'tan yazın</value>
+  </data>
+  <data name="Vraag vrijblijvend een offerte aan" xml:space="preserve">
+    <value>Ücretsiz ve bağlayıcı olmayan fiyat teklifi isteyin</value>
+  </data>
+  <data name="Vraag vrijblijvend een prijsofferte aan voor onderhoud, herstelling of schade aan uw auto bij Dino Cars in Alken." xml:space="preserve">
+    <value>Alken'deki Dino Cars'tan aracınızın bakımı, onarımı veya hasarı için ücretsiz ve bağlayıcı olmayan fiyat teklifi isteyin.</value>
+  </data>
+  <data name="Vragen, of is uw auto toe aan onderhoud?" xml:space="preserve">
+    <value>Sorunuz mu var, yoksa aracınızın bakımı mı geldi?</value>
+  </data>
+  <data name="Vragen? Bel, stuur een WhatsApp of kom langs in Alken." xml:space="preserve">
+    <value>Sorunuz mu var? Arayın, WhatsApp gönderin veya Alken'e uğrayın.</value>
+  </data>
+  <data name="Waarmee kunnen we u helpen?" xml:space="preserve">
+    <value>Size nasıl yardımcı olabiliriz?</value>
+  </data>
+  <data name="Waarom gebruiken we die gegevens?" xml:space="preserve">
+    <value>Bu verileri neden kullanıyoruz?</value>
+  </data>
+  <data name="Wagens te koop" xml:space="preserve">
+    <value>Satılık araçlar</value>
+  </data>
+  <data name="Wat moet er gebeuren?" xml:space="preserve">
+    <value>Ne yapılması gerekiyor?</value>
+  </data>
+  <data name="Wat mogen we doen?" xml:space="preserve">
+    <value>Sizin için ne yapabiliriz?</value>
+  </data>
+  <data name="Wat we doen" xml:space="preserve">
+    <value>Neler yapıyoruz</value>
+  </data>
+  <data name="We antwoorden binnen een maand." xml:space="preserve">
+    <value>Bir ay içinde yanıt veririz.</value>
+  </data>
+  <data name="We bewaren uw gegevens zolang u klant bij ons bent. Heeft u {0} jaar geen afspraak meer gehad, dan worden uw gegevens automatisch verwijderd." xml:space="preserve">
+    <value>Müşterimiz olduğunuz sürece verilerinizi saklarız. {0} yıl boyunca hiç randevunuz olmazsa verileriniz otomatik olarak silinir.</value>
+  </data>
+  <data name="We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren." xml:space="preserve">
+    <value>Bilgilerinizi yalnızca size fiyat teklifi göndermek ve bununla ilgili sizinle iletişime geçmek için kullanırız.</value>
+  </data>
+  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren." xml:space="preserve">
+    <value>Bilgilerinizi yalnızca randevunuzu planlamak ve bununla ilgili sizinle iletişime geçmek için kullanırız.</value>
+  </data>
+  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
+    <value>Verilerinizi yalnızca randevunuzu planlamak, gerçekleştirmek ve bununla ilgili sizinle iletişime geçmek (örneğin bir randevuyu onaylamak veya ertelemek) ve talebiniz üzerine size fiyat teklifi göndermek için kullanırız.</value>
+  </data>
+  <data name="We hebben het nodig om de juiste onderdelen en prijzen op te zoeken." xml:space="preserve">
+    <value>Doğru parçaları ve fiyatları bulmak için buna ihtiyacımız var.</value>
+  </data>
+  <data name="We hebben uw aanvraag goed ontvangen. We bekijken wat er moet gebeuren en bezorgen u zo snel mogelijk een prijs per e-mail of telefoon." xml:space="preserve">
+    <value>Talebinizi aldık. Yapılması gerekenleri inceleyip en kısa sürede size e-posta veya telefonla fiyat bildireceğiz.</value>
+  </data>
+  <data name="We verkopen uw gegevens nooit en geven ze niet door aan derden voor hun eigen doeleinden. Twee dienstverleners verwerken gegevens alleen in onze opdracht (als verwerker):" xml:space="preserve">
+    <value>Verilerinizi asla satmayız ve üçüncü kişilere kendi amaçları için aktarmayız. İki hizmet sağlayıcı verileri yalnızca bizim adımıza (veri işleyen olarak) işler:</value>
+  </data>
+  <data name="Welke gegevens verzamelen we?" xml:space="preserve">
+    <value>Hangi verileri topluyoruz?</value>
+  </data>
+  <data name="Wie zijn wij?" xml:space="preserve">
+    <value>Biz kimiz?</value>
+  </data>
+  <data name="Zonder afspraak" xml:space="preserve">
+    <value>Randevusuz</value>
+  </data>
+  <data name="{0} ({1}) te koop – Dino Cars Alken" xml:space="preserve">
+    <value>{0} ({1}) satılık – Dino Cars Alken</value>
+  </data>
+  <data name="{0} wagens" xml:space="preserve">
+    <value>{0} araç</value>
+  </data>
+  <data name="{0}, eenmanszaak van {1}, is verantwoordelijk voor de verwerking van uw gegevens." xml:space="preserve">
+    <value>{1} adına kayıtlı şahıs işletmesi {0}, verilerinizin işlenmesinden sorumludur.</value>
+  </data>
+  <data name="{0}, foto {1}" xml:space="preserve">
+    <value>{0}, fotoğraf {1}</value>
+  </data>
+</root>

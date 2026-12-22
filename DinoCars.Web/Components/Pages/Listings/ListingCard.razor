@@ -9,18 +9,18 @@
         }
         else
         {
-            <span class="no-photo">Foto volgt</span>
+            <span class="no-photo">@T["Foto volgt"]</span>
         }
 
         @if (Listing.Status == ListingStatus.Reserved)
         {
-            <span class="badge">Gereserveerd</span>
+            <span class="badge">@T["Gereserveerd"]</span>
         }
     </div>
 
     <div class="body">
         <h3>@Listing.Title</h3>
-        <p class="summary">@ListingFormat.Summary(Listing.Year, Listing.Mileage, Listing.FuelType, Listing.Transmission)</p>
+        <p class="summary">@ListingFormat.Summary(Listing.Year, Listing.Mileage, Listing.FuelType, Listing.Transmission, T)</p>
         <p class="price">@ListingFormat.Price(Listing.Price)</p>
     </div>
 </a>

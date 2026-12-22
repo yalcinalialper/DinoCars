@@ -1,15 +1,25 @@
 ﻿@page "/"
 
-<Seo Title="Dino Cars – Garage in Alken | Onderhoud, herstellingen en airco"
-     Description="Garage Dino Cars in Alken: onderhoud, herstellingen, olie verversen, airco, remmen, banden en diagnose. Vakkundig, eerlijk en betaalbaar. Maak online een afspraak.">
+<Seo Title="@T["Dino Cars – Garage in Alken | Onderhoud, herstellingen en airco"]"
+     Description="@T["Garage Dino Cars in Alken: onderhoud, herstellingen, olie verversen, airco, remmen, banden en diagnose. Vakkundig, eerlijk en betaalbaar. Maak online een afspraak."]">
     <LocalBusinessSchema />
 </Seo>
 
 <section class="hero">
     <div class="container">
-        <p class="eyebrow">Garage in Alken</p>
-        <h1>Uw auto in<br /><span>goede handen!</span></h1>
-        <p class="lead">Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar.</p>
+        <p class="eyebrow">@T["Garage in Alken"]</p>
+        <h1>@T["Uw auto in"]<br /><span>@T["goede handen!"]</span></h1>
+        <p class="lead">@T["Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar."]</p>
+
+        @* Walk-in service, in the brand yellow so it stands out on the black hero. Links to the address and hours. *@
+        <a class="walk-in" href="#contact">
+            <span class="tag"><span class="pulse" aria-hidden="true"></span>@T["Zonder afspraak"]</span>
+            <span class="text">
+                <strong>@T["Lichten afstellen?"]</strong>
+                @T["Kom gewoon langs tijdens de openingsuren."]
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
     </div>
 </section>
 
@@ -20,43 +30,85 @@
 
 <section id="diensten" class="section">
     <div class="container">
-        <p class="eyebrow">Wat we doen</p>
-        <h2>Onze diensten</h2>
+        <p class="eyebrow">@T["Wat we doen"]</p>
+        <h2>@T["Waarmee kunnen we u helpen?"]</h2>
 
+        <ul class="highlights">
+            <li>
+                <PhotoCard Href="afspraak" Image="@Photos.Maintenance"
+                           Title="@T["Onderhoud"]"
+                           Text="@T["Klein of groot onderhoud, olie verversen en airco, voor alle merken."]"
+                           LinkText="@T["Maak een afspraak"]" />
+            </li>
+            <li>
+                <PhotoCard Href="offerte" Image="@Photos.Repairs"
+                           Title="@T["Herstellingen"]"
+                           Text="@T["Remmen, banden, autoruiten en diagnose van storingen. Vraag gerust eerst een prijs."]"
+                           LinkText="@T["Vraag een offerte"]" />
+            </li>
+            <li>
+                <PhotoCard Href="occasies" Image="@Photos.UsedCars"
+                           Title="@T["Occasies"]"
+                           Text="@T["Bekijk onze tweedehandswagens, met foto's, prijs en alle gegevens."]"
+                           LinkText="@T["Bekijk de occasies"]" />
+            </li>
+            <li>
+                <PhotoCard Href="#contact" Image="@Photos.Contact"
+                           Title="@T["Contact"]"
+                           Text="@T["Vragen? Bel, stuur een WhatsApp of kom langs in Alken."]"
+                           LinkText="@T["Adres en openingsuren"]" />
+            </li>
+        </ul>
+
+        <h3 class="all-services">@T["Al onze diensten"]</h3>
         <ul class="services">
             @foreach (var service in Services)
             {
-                <li class="service">@service</li>
+                <li class="service">
+                    @T[service.Name]
+                    @if (service.WalkIn)
+                    {
+                        <span class="badge">@T["Zonder afspraak"]</span>
+                    }
+                </li>
             }
         </ul>
 
-        <p class="quote-hint">Eerst weten wat het kost? <a href="offerte">Vraag vrijblijvend een offerte aan</a>.</p>
+        <p class="quote-hint">@T["Eerst weten wat het kost?"] <a href="offerte">@T["Vraag vrijblijvend een offerte aan"]</a>.</p>
     </div>
 </section>
 
 <GoogleReviews />
 
-<section class="section dark">
-    <div class="container">
-        <ul class="values">
-            <li>Betrouwbaar</li>
-            <li>Transparant</li>
-            <li>Betaalbaar</li>
-        </ul>
-    </div>
-</section>
+<CallToActionBanner Image="@Photos.Workshop" />
 
 @code {
-    private static readonly string[] Services =
+    // Decorative photos in wwwroot/images/home (sources and licence: docs/IMAGES.md). Without a photo (null)
+    // the card or banner shows the dark house-style placeholder.
+    private static class Photos
+    {
+        public const string Maintenance = "/images/home/maintenance";
+        public const string Repairs = "/images/home/repairs";
+        public const string UsedCars = "/images/home/used-cars";
+        public const string Contact = "/images/home/contact";
+        public const string Workshop = "/images/home/workshop";
+    }
+
+    /// <summary>A service in the full list. WalkIn: no appointment needed (shown with a badge).</summary>
+    private sealed record Service(string Name, bool WalkIn = false);
+
+    private static readonly Service[] Services =
     [
-        "Onderhoud & herstelling",
-        "Olie verversen",
-        "Airco invullen",
-        "Diagnose",
-        "Remmen",
-        "Banden & velgen",
-        "Autoruiten",
-        "Auto poleren",
-        "Auto's kopen & verkopen"
+        new("Onderhoud & herstelling"),
+        new("Olie verversen"),
+        new("Airco invullen"),
+        new("Diagnose"),
+        new("Pre-technische controle"),
+        new("Lichten afstellen", WalkIn: true),
+        new("Remmen"),
+        new("Banden & velgen"),
+        new("Autoruiten"),
+        new("Auto poleren"),
+        new("Auto's kopen & verkopen")
     ];
 }

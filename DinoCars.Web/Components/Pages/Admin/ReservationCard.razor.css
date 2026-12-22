@@ -106,6 +106,13 @@ footer button, .whatsapp {
 
 footer button:disabled { opacity: .5; cursor: default; }
 
+.mail-note {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
 .approve { border-color: var(--yellow); background: var(--yellow); color: var(--black); }
 
 .whatsapp {
@@ -143,4 +150,15 @@ footer button:disabled { opacity: .5; cursor: default; }
     }
 
     .whatsapp { margin-left: auto; }
+}
+
+/* The customer used the English, French or Arabic site: a reminder to answer in that language */
+.language {
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    background: #e8f1ff;
+    color: #1d4ed8;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
 }

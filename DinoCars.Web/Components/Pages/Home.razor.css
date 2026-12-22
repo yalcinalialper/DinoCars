@@ -1,4 +1,4 @@
-/* ===== Hero (mobile first) ===== */
+﻿/* ===== Hero (mobile first) ===== */
 .hero {
     padding: 2.5rem 0 4rem; /* extra room at the bottom: the visit card overlaps it */
     background: var(--black);
@@ -27,10 +27,114 @@
     color: rgba(255, 255, 255, .75);
 }
 
+/* ===== Walk-in callout: yellow on the black hero, the first thing people see ===== */
+.walk-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem .85rem;
+    max-width: 560px;
+    margin-top: 1.5rem;
+    padding: .8rem 1rem;
+    border-radius: var(--radius);
+    background: var(--yellow);
+    color: var(--black);
+    text-decoration: none;
+    box-shadow: 0 0 0 4px rgba(255, 196, 0, .18);
+    transition: background-color .15s, transform .15s;
+}
+
+    .walk-in .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        padding: .3rem .6rem;
+        border-radius: 999px;
+        background: var(--black);
+        color: var(--yellow);
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .walk-in .text {
+        flex: 1 1 16rem;
+        font-size: .95rem;
+        line-height: 1.4;
+    }
+
+        .walk-in .text strong {
+            font-weight: 700;
+        }
+
+    .walk-in .arrow {
+        margin-inline-start: auto;
+        font-size: 1.15rem;
+        font-weight: 700;
+    }
+
+/* Small live dot in the tag: "we're open, come by" */
+.pulse {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3ddc84;
+}
+
+    .pulse::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: #3ddc84;
+        animation: pulse 1.8s ease-out infinite;
+    }
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: .7; }
+    to { transform: scale(2.6); opacity: 0; }
+}
+
+@media (hover: hover) {
+    .walk-in:hover {
+        background: var(--yellow-hover);
+        color: var(--black);
+        transform: translateY(-1px);
+    }
+}
+
+.walk-in:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pulse::after { animation: none; }
+    .walk-in { transition: none; }
+}
+
 /* ===== Visit card, pulled up over the hero ===== */
 .visit {
     position: relative;
     margin-top: -2.5rem;
+}
+
+/* ===== Highlights: photo cards (PhotoCard). 1 column on phones, 2 on tablets, 4 on desktop ===== */
+.highlights {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 0 0 2.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.all-services {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
 }
 
 /* ===== Services: compact tiles, 1 column on phones ===== */
@@ -64,6 +168,20 @@
         background: var(--yellow);
     }
 
+/* "Zonder afspraak" label on a service tile */
+.service .badge {
+    margin-inline-start: auto;
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
 .quote-hint {
     margin: 1.25rem 0 0;
     color: var(--muted);
@@ -77,21 +195,6 @@
         text-decoration-thickness: 2px;
         text-underline-offset: 3px;
     }
-
-/* ===== Values: stacked on phones ===== */
-.values {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: .75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--yellow);
-    font-size: 1.15rem;
-    font-weight: 700;
-    text-align: center;
-}
 
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
@@ -107,24 +210,15 @@
         font-size: 1.075rem;
     }
 
+    .highlights {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
     .services {
         grid-template-columns: repeat(2, 1fr);
         gap: .75rem;
     }
-
-    /* Values in one row, separated by dots */
-    .values {
-        flex-direction: row;
-        justify-content: center;
-        gap: 0;
-        font-size: 1.25rem;
-    }
-
-        .values li + li::before {
-            content: "•";
-            margin: 0 1.25rem;
-            color: rgba(255, 255, 255, .35);
-        }
 
 }
 
@@ -136,6 +230,11 @@
 
     .visit {
         margin-top: -4rem;
+    }
+
+    .highlights {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 3.25rem;
     }
 
     .services {

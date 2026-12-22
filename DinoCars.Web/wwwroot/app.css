@@ -23,6 +23,11 @@
     --body-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
+/* Arabic: Inter has no Arabic letters, so use the device's Arabic font (all free system fonts, nothing downloaded) */
+:root:lang(ar) {
+    --body-font: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+}
+
 /* ===== Base ===== */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -214,7 +219,7 @@ h1:focus { outline: none; }
 /* Honeypot field against spam bots: moved off-screen, so people never see it */
 .hp-field {
     position: absolute;
-    left: -10000px;
+    inset-inline-start: -10000px; /* "start": never causes sideways scrolling, also right-to-left */
     width: 1px;
     height: 1px;
     overflow: hidden;
@@ -273,15 +278,9 @@ h1:focus { outline: none; }
     font-size: 1.45rem;
 }
 
-.section.dark {
-    background: var(--black);
-    color: #fff;
-}
-
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
     .section { padding: 3.25rem 0; }
-    .section.dark { padding: 2.5rem 0; }
     .section h2 { margin-bottom: 2rem; font-size: 1.75rem; }
 
     h1 { font-size: 2rem; }
@@ -316,3 +315,12 @@ h1:focus { outline: none; }
         animation: none !important;
     }
 }
+
+/* ===== Arabic (right-to-left) =====
+   Layout flips by itself via dir="rtl" and the logical properties (margin-inline-start, …) used in the CSS.
+   Arabic letters are joined, so spacing between letters, uppercase and italics don't apply. */
+:lang(ar) * { letter-spacing: normal !important; }
+:lang(ar) .eyebrow { text-transform: none; }
+
+/* Arrows that point "back" or "forward" turn around */
+[dir="rtl"] .arrow { display: inline-block; transform: scaleX(-1); }

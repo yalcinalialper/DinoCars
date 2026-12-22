@@ -1,0 +1,35 @@
+@*
+    A card with a photo on top, a title, a short text and a link label. The whole card is one link.
+    Without a photo (Image null) the top shows a dark placeholder in the house style.
+*@
+
+<a class="photo-card" href="@Href">
+    <div class="photo">
+        @if (Image is not null)
+        {
+            @* 480 px wide for phones, 800 px for sharp screens; the browser picks via sizes *@
+            <img src="@($"{Image}-800.webp")" srcset="@($"{Image}-480.webp 480w, {Image}-800.webp 800w")"
+                 sizes="(min-width: 960px) 260px, (min-width: 640px) 50vw, 100vw"
+                 alt="" width="800" height="500" loading="lazy" decoding="async" />
+        }
+    </div>
+    <div class="body">
+        <h3>@Title</h3>
+        <p>@Text</p>
+        <span class="more">@LinkText<span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+
+    [Parameter, EditorRequired] public string LinkText { get; set; } = "";
+
+    /// <summary>Decorative photo (alt=""): root-relative path without size and extension, e.g. "/images/home/maintenance"
+    /// for maintenance-480.webp and maintenance-800.webp (16:10).</summary>
+    [Parameter] public string? Image { get; set; }
+}

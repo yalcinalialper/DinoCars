@@ -1,6 +1,6 @@
 namespace DinoCars.Domain.Quotes
 {
-    /// <summary>What a customer fills in when asking for a quote.</summary>
+    /// <summary>What a customer fills in when asking for a quote, and the language of the page they used.</summary>
     public sealed record QuoteRequestDetails(
         string FirstName,
         string LastName,
@@ -12,5 +12,6 @@ namespace DinoCars.Domain.Quotes
         string LicensePlate,
         string Vin,
         int Mileage,
-        string Description);
+        string Description,
+        string? Language = null);
 }

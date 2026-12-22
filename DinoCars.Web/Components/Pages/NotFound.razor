@@ -1,15 +1,40 @@
 ﻿@page "/not-found"
 @layout MainLayout
+@using Microsoft.AspNetCore.Diagnostics
 
-<Seo Title="Pagina niet gevonden – Dino Cars" NoIndex="true" />
+@* Shown for every error status (UseStatusCodePagesWithReExecute): "page not found" (404), or "reload and try
+   again" for a rejected request (400), such as a form that was open so long that its security token expired. *@
 
-<section class="not-found container">
-    <p class="eyebrow">404</p>
-    <h1>Deze pagina bestaat niet (meer)</h1>
-    <p>Misschien is de link verouderd, of is de wagen intussen verkocht en offline gehaald.</p>
-    <p>
-        <a href="/">Naar de homepagina</a> ·
-        <a href="occasies">Bekijk onze occasies</a> ·
-        <a href="afspraak">Maak een afspraak</a>
-    </p>
-</section>
+@if (IsBadRequest)
+{
+    <Seo Title="@T["Er ging iets mis – Dino Cars"]" NoIndex="true" />
+
+    <section class="not-found container">
+        <p class="eyebrow">400</p>
+        <h1>@T["Er ging iets mis met je aanvraag"]</h1>
+        <p>@T["Laad de pagina opnieuw en probeer het nog eens."]</p>
+        <p><a href="./">@T["Naar de homepagina"]</a></p>
+    </section>
+}
+else
+{
+    <Seo Title="@T["Pagina niet gevonden – Dino Cars"]" NoIndex="true" />
+
+    <section class="not-found container">
+        <p class="eyebrow">404</p>
+        <h1>@T["Deze pagina bestaat niet (meer)"]</h1>
+        <p>@T["Misschien is de link verouderd, of is de wagen intussen verkocht en offline gehaald."]</p>
+        <p>
+            <a href="./">@T["Naar de homepagina"]</a> ·
+            <a href="occasies">@T["Bekijk onze occasies"]</a> ·
+            <a href="afspraak">@T["Maak een afspraak"]</a>
+        </p>
+    </section>
+}
+
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private bool IsBadRequest =>
+        HttpContext?.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalStatusCode == StatusCodes.Status400BadRequest;
+}

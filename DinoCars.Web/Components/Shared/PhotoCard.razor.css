@@ -1,0 +1,86 @@
+.photo-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+}
+
+/* Photo with a yellow line underneath: the house accent */
+.photo {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 4px solid var(--yellow);
+    background: radial-gradient(circle at 70% 30%, #2c2c2c, var(--black) 70%);
+}
+
+    .photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease;
+    }
+
+.body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.1rem 1.15rem 1.2rem;
+}
+
+h3 {
+    margin: 0 0 .4rem;
+    font-family: var(--brand-font);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+p {
+    flex: 1;
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.55;
+}
+
+.more {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 600;
+}
+
+/* Turned around in Arabic by the global [dir="rtl"] .arrow rule (app.css) */
+.arrow { color: #8a6d00; }
+
+.photo-card:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .photo-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .1);
+    }
+
+        .photo-card:hover .photo img { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-card,
+    .photo img { transition: none; }
+}
+
+@media (min-width: 960px) {
+    h3 { font-size: 1.55rem; }
+}

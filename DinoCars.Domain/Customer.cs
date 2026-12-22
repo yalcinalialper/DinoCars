@@ -21,14 +21,24 @@ namespace DinoCars.Domain
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(firstName);
             ArgumentException.ThrowIfNullOrWhiteSpace(lastName);
-            ArgumentException.ThrowIfNullOrWhiteSpace(phone);
 
             Id = Guid.NewGuid();
             FirstName = firstName.Trim();
             LastName = lastName.Trim();
-            MobilePhoneNumber = phone.Trim();
-            Email = string.IsNullOrWhiteSpace(email) ? null : email.Trim().ToLowerInvariant();
+            MobilePhoneNumber = PhoneNumberFormat.Normalize(phone);
+            Email = EmailAddressFormat.NormalizeOptional(email);
             CreatedAtUtc = createdAtUtc;
+        }
+
+        /// <summary>
+        /// A returning customer who gives an e-mail address gets it updated, so confirmations reach the address
+        /// they use now. Leaving the field empty keeps the address we already have.
+        /// </summary>
+        public void UpdateEmail(string? email)
+        {
+            var normalized = EmailAddressFormat.NormalizeOptional(email);
+            if (normalized is not null)
+                Email = normalized;
         }
 
         public Vehicle AddVehicle(string make, string model, string licensePlate, string? vin)

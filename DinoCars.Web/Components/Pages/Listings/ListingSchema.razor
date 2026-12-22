@@ -30,8 +30,8 @@
                 ["value"] = Listing.Mileage,
                 ["unitCode"] = "KMT"
             },
-            ["fuelType"] = ListingFormat.FuelLabel(Listing.FuelType),
-            ["vehicleTransmission"] = ListingFormat.TransmissionLabel(Listing.Transmission),
+            ["fuelType"] = T[ListingFormat.FuelLabel(Listing.FuelType)].Value,
+            ["vehicleTransmission"] = T[ListingFormat.TransmissionLabel(Listing.Transmission)].Value,
             ["image"] = Listing.Photos.Select(photo => Navigation.ToAbsoluteUri(photo.LargeUrl).ToString()).ToList(),
             ["offers"] = new Dictionary<string, object>
             {

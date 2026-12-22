@@ -18,5 +18,6 @@ namespace DinoCars.AppLogic.Reservations
         IReadOnlyCollection<Guid> ServiceTypeIds,
         DateTime StartUtc,
         string? CustomerNotes,
-       ReservationSource Source = ReservationSource.Online);
+       ReservationSource Source = ReservationSource.Online,
+       string? Language = null);
 }

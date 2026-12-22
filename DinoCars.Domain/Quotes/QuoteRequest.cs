@@ -38,6 +38,9 @@ namespace DinoCars.Domain.Quotes
 
         public string Description { get; private set; } = null!;
 
+        /// <summary>The language the customer wrote in (nl, en, fr, ar), so the garage can answer in it.</summary>
+        public string Language { get; private set; } = SiteLanguages.Default;
+
         public QuoteRequestStatus Status { get; private set; }
 
         /// <summary>Internal note for the garage (e.g. the quoted price); never shown to the customer.</summary>
@@ -59,8 +62,8 @@ namespace DinoCars.Domain.Quotes
                 Id = Guid.NewGuid(),
                 FirstName = Required(details.FirstName, MaxNameLength, "Voornaam"),
                 LastName = Required(details.LastName, MaxNameLength, "Achternaam"),
-                Phone = Required(details.Phone, MaxPhoneLength, "Telefoonnummer"),
-                Email = Required(details.Email, MaxEmailLength, "E-mailadres").ToLowerInvariant(),
+                Phone = PhoneNumberFormat.Normalize(details.Phone),
+                Email = EmailAddressFormat.Normalize(details.Email),
                 Make = Required(details.Make, MaxMakeModelLength, "Merk"),
                 Model = Required(details.Model, MaxMakeModelLength, "Model"),
                 Year = ValidYear(details.Year, nowUtc),
@@ -68,6 +71,7 @@ namespace DinoCars.Domain.Quotes
                 Vin = VinFormat.Normalize(details.Vin),
                 Mileage = ValidMileage(details.Mileage),
                 Description = ValidDescription(details.Description),
+                Language = SiteLanguages.Normalize(details.Language),
                 Status = QuoteRequestStatus.New,
                 CreatedAtUtc = nowUtc,
                 UpdatedAtUtc = nowUtc

@@ -1,13 +1,15 @@
 using System.Security;
 using System.Text;
 using DinoCars.AppLogic.Listings;
+using DinoCars.Domain.Common;
 using DinoCars.Web.Helpers;
+using DinoCars.Web.Localization;
 
 namespace DinoCars.Web.Endpoints
 {
     /// <summary>
     /// robots.txt tells search engines what not to crawl; sitemap.xml lists every public page,
-    /// including each car that is (or was recently) for sale.
+    /// including each car that is (or was recently) for sale, in every language.
     /// </summary>
     public static class SeoEndpoints
     {
@@ -36,11 +38,17 @@ namespace DinoCars.Web.Endpoints
 
             var xml = new StringBuilder("""<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">""");
 
-            foreach (var page in StaticPages)
-                AppendUrl(xml, $"{baseUrl}{page}");
+            foreach (var language in SiteLanguages.All)
+            {
+                foreach (var page in StaticPages)
+                    AppendUrl(xml, baseUrl + SiteLanguageExtensions.LocalizedPath(language, page));
 
-            foreach (var listing in listings)
-                AppendUrl(xml, $"{baseUrl}/{ListingFormat.Url(listing.Reference, listing.Slug)}", listing.UpdatedAtUtc);
+                foreach (var listing in listings)
+                {
+                    var path = SiteLanguageExtensions.LocalizedPath(language, ListingFormat.Url(listing.Reference, listing.Slug));
+                    AppendUrl(xml, baseUrl + path, listing.UpdatedAtUtc);
+                }
+            }
 
             xml.Append("</urlset>");
             return Results.Text(xml.ToString(), "application/xml");

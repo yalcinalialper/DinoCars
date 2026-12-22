@@ -1,0 +1,32 @@
+@*
+    Desktop header, for logged-in staff: one "Personeel ▾" menu with Beheer, Account and Uitloggen, instead of
+    three extra links that crowd the menu (above all in English and French). On phones the same links are in the
+    ☰ menu (MainLayout). The back office only exists in Dutch: absolute links and a full page load.
+*@
+@using DinoCars.Infrastructure.Identity
+
+<AuthorizeView>
+    <Authorized>
+        <NavDropdown Label="Personeel">
+            <Summary>
+                <svg class="person" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <circle cx="8" cy="5.5" r="2.75" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M2.75 14c.6-2.7 2.7-4.25 5.25-4.25S12.65 11.3 13.25 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span class="nav-dropdown-label">Personeel</span>
+            </Summary>
+            <ChildContent>
+                <ul>
+                    @if (context.User.IsInRole(AppRoles.Staff))
+                    {
+                        <li><a class="nav-dropdown-item" href="/beheer" data-enhance-nav="false">Beheer</a></li>
+                    }
+                    <li><a class="nav-dropdown-item" href="/Account/Manage" data-enhance-nav="false">Account</a></li>
+                    <li>
+                        <LogoutForm ButtonClass="nav-dropdown-item" />
+                    </li>
+                </ul>
+            </ChildContent>
+        </NavDropdown>
+    </Authorized>
+</AuthorizeView>

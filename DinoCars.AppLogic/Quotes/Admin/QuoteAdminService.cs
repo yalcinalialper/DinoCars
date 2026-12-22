@@ -58,6 +58,7 @@ namespace DinoCars.AppLogic.Quotes.Admin
             request.Vin,
             request.Mileage,
             request.Description,
-            request.StaffNote);
+            request.StaffNote,
+            request.Language);
     }
 }

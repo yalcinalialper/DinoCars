@@ -1,6 +1,7 @@
 ﻿using DinoCars.AppLogic.Availability;
 using DinoCars.AppLogic.Notifications;
 using DinoCars.Domain;
+using DinoCars.Domain.Common;
 using DinoCars.Domain.Enums;
 using DinoCars.Domain.Exceptions;
 using Microsoft.Extensions.Options;
@@ -15,6 +16,7 @@ namespace DinoCars.AppLogic.Reservations
         IUnitOfWork unitOfWork,
         IClock clock,
         IStaffNotifier staffNotifier,
+        ICustomerNotifier customerNotifier,
         IOptions<BookingProtectionOptions> protectionOptions) : IReservationBookingService
     {
         // Every booking (online and staff) takes this lock. Bookings therefore happen one after another,
@@ -26,6 +28,10 @@ namespace DinoCars.AppLogic.Reservations
 
         public async Task<BookingConfirmation> BookAsync(BookReservationRequest request, CancellationToken cancellationToken = default)
         {
+            // 0. One format for the phone number ("0456 …" = "+32 456 …"), so the customer is recognised
+            //    and the per-number limits can't be dodged by typing it differently.
+            var phone = PhoneNumberFormat.Normalize(request.Phone);
+
             // 1. Load the chosen services and check they all exist.
             var requestedIds = request.ServiceTypeIds.Distinct().ToList();
             var selectedServices = await serviceTypes.GetByIdsAsync(requestedIds, cancellationToken);
@@ -37,25 +43,29 @@ namespace DinoCars.AppLogic.Reservations
             var durationMinutes = selectedServices.Sum(s => s.DurationMinutes);
 
             // 2. Everything from here on runs under the booking lock, inside one transaction.
-            var confirmation = await unitOfWork.ExecuteExclusivelyAsync(BookingLockName, async () =>
+            var saved = await unitOfWork.ExecuteExclusivelyAsync(BookingLockName, async () =>
             {
                 var now = clock.UtcNow;
 
                 // 3. Anti-spam limits, only for online bookings.
                 if (!isStaffBooking)
-                    await EnsureWithinLimitsAsync(request.Phone, now, cancellationToken);
+                    await EnsureWithinLimitsAsync(phone, now, cancellationToken);
 
                 // 4. Check the slot again. Thanks to the lock, nobody else can book in between this check and the save.
                 if (!await availability.IsSlotAvailableAsync(request.StartUtc, durationMinutes, isStaffBooking, cancellationToken))
                     throw new DomainException("Dit tijdstip is net door iemand anders gereserveerd. Kies een ander moment.");
 
                 // 5. Find the returning customer by phone, or create a new one.
-                var customer = await customers.FindByPhoneAsync(request.Phone, cancellationToken);
+                var customer = await customers.FindByPhoneAsync(phone, cancellationToken);
 
                 if (customer is null)
                 {
-                    customer = new Customer(request.FirstName, request.LastName, request.Phone, request.Email, now);
+                    customer = new Customer(request.FirstName, request.LastName, phone, request.Email, now);
                     customers.Add(customer);
+                }
+                else
+                {
+                    customer.UpdateEmail(request.Email);   // confirmations go to the address they use now
                 }
 
                 // 6. Reuse their car if we know it, otherwise add it.
@@ -64,7 +74,8 @@ namespace DinoCars.AppLogic.Reservations
 
                 // 7. Create the reservation. All domain rules are checked inside Create.
                 var reservation = Reservation.Create(
-                    vehicle, request.StartUtc, selectedServices, request.Mileage, request.CustomerNotes, now, request.Source);
+                    vehicle, request.StartUtc, selectedServices, request.Mileage, request.CustomerNotes, now, request.Source,
+                    request.Language);
 
                 // The garage already agreed on this time with the customer, so it's confirmed immediately.
                 if (isStaffBooking)
@@ -75,20 +86,30 @@ namespace DinoCars.AppLogic.Reservations
                 // 8. Customer, vehicle and reservation are saved together, or nothing is.
                 await unitOfWork.SaveChangesAsync(cancellationToken);
 
-                return new BookingConfirmation(reservation.Id, reservation.AccessToken, reservation.StartUtc, reservation.EndUtc);
+                return (
+                    Confirmation: new BookingConfirmation(reservation.Id, reservation.AccessToken, reservation.StartUtc, reservation.EndUtc),
+                    Email: BookingEmailDetails.From(reservation, customer));
             }, cancellationToken);
 
-            // 9. Only after the booking is safely saved: let the garage know a customer is waiting.
-            //    Staff bookings need no e-mail, the garage made them itself.
-            if (!isStaffBooking)
+            // 9. Only after the booking is safely saved, the e-mails:
+            //    online → the garage hears a customer is waiting, the customer that we received it;
+            //    staff  → the garage agreed on it with the customer, who gets the confirmation.
+            if (isStaffBooking)
+            {
+                customerNotifier.BookingConfirmed(saved.Email);
+            }
+            else
             {
                 staffNotifier.NewOnlineBooking(
                     $"{request.FirstName.Trim()} {request.LastName.Trim()}",
-                    confirmation.StartUtc,
+                    saved.Email.Email,
+                    saved.Email.Language,
+                    saved.Confirmation.StartUtc,
                     selectedServices.Select(service => service.Name));
+                customerNotifier.BookingReceived(saved.Email);
             }
 
-            return confirmation;
+            return saved.Confirmation;
         }
 
         private async Task EnsureWithinLimitsAsync(string phone, DateTime nowUtc, CancellationToken cancellationToken)

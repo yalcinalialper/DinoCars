@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Translations of e-mails to customers, service names and back-office message starters. Key = the Dutch text, value = the fr text. Keep {0} placeholders. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=", " xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="12V-accu testen" xml:space="preserve">
+    <value>Test de la batterie 12 V</value>
+  </data>
+  <data name="Adres:" xml:space="preserve">
+    <value>Adresse :</value>
+  </data>
+  <data name="Airco invullen" xml:space="preserve">
+    <value>Recharge de climatisation</value>
+  </data>
+  <data name="Auto poleren" xml:space="preserve">
+    <value>Polissage</value>
+  </data>
+  <data name="Autoruit herstel / vervanging" xml:space="preserve">
+    <value>Réparation / remplacement de pare-brise</value>
+  </data>
+  <data name="Banden wisselen &amp; balanceren" xml:space="preserve">
+    <value>Changement et équilibrage des pneus</value>
+  </data>
+  <data name="Bedankt voor uw aanvraag. We bekijken onze planning en bevestigen uw afspraak zo snel mogelijk." xml:space="preserve">
+    <value>Merci pour votre demande. Nous vérifions notre planning et confirmons votre rendez-vous dès que possible.</value>
+  </data>
+  <data name="Beste {0}," xml:space="preserve">
+    <value>Bonjour {0},</value>
+  </data>
+  <data name="ddd d MMM 'om' HH:mm" xml:space="preserve">
+    <value>ddd d MMM 'à' HH:mm</value>
+  </data>
+  <data name="dddd d MMMM 'om' HH:mm" xml:space="preserve">
+    <value>dddd d MMMM 'à' HH:mm</value>
+  </data>
+  <data name="dddd d MMMM yyyy 'om' HH:mm" xml:space="preserve">
+    <value>dddd d MMMM yyyy 'à' HH:mm</value>
+  </data>
+  <data name="Diagnose" xml:space="preserve">
+    <value>Diagnostic</value>
+  </data>
+  <data name="Diensten:" xml:space="preserve">
+    <value>Services :</value>
+  </data>
+  <data name="Goed nieuws: uw afspraak is bevestigd. We kijken ernaar uit u te zien." xml:space="preserve">
+    <value>Bonne nouvelle : votre rendez-vous est confirmé. Nous nous réjouissons de vous accueillir.</value>
+  </data>
+  <data name="Hallo {0}, helaas kunnen we uw afspraak op {1} niet inplannen. Zullen we samen een ander moment zoeken?" xml:space="preserve">
+    <value>Bonjour {0}, malheureusement nous ne pouvons pas planifier votre rendez-vous du {1}. Cherchons-nous ensemble un autre moment ?</value>
+  </data>
+  <data name="Hallo {0}, hier {1} over uw afspraak op {2} ({3})." xml:space="preserve">
+    <value>Bonjour {0}, ici {1} au sujet de votre rendez-vous du {2} ({3}).</value>
+  </data>
+  <data name="Hallo {0}, hier {1} over uw offerteaanvraag voor uw {2} ({3})." xml:space="preserve">
+    <value>Bonjour {0}, ici {1} au sujet de votre demande de devis pour votre {2} ({3}).</value>
+  </data>
+  <data name="Hallo {0}, uw afspraak bij {1} op {2} ({3}) is bevestigd. Tot dan! Details: {4}" xml:space="preserve">
+    <value>Bonjour {0}, votre rendez-vous chez {1} le {2} ({3}) est confirmé. À bientôt ! Détails : {4}</value>
+  </data>
+  <data name="Hallo {0}, uw afspraak bij {1} op {2} is geannuleerd." xml:space="preserve">
+    <value>Bonjour {0}, votre rendez-vous chez {1} le {2} a été annulé.</value>
+  </data>
+  <data name="Helaas kunnen we uw afspraak op {0} niet bevestigen." xml:space="preserve">
+    <value>Malheureusement, nous ne pouvons pas confirmer votre rendez-vous du {0}.</value>
+  </data>
+  <data name="Kies gerust een ander moment via {0}" xml:space="preserve">
+    <value>N'hésitez pas à choisir un autre moment sur {0}</value>
+  </data>
+  <data name="Kunt u toch niet komen? Laat het ons zo snel mogelijk weten: bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
+    <value>Vous ne pouvez finalement pas venir ? Prévenez-nous dès que possible : appelez-nous ou envoyez un WhatsApp au {0}, ou répondez à cet e-mail.</value>
+  </data>
+  <data name="Lichten checken" xml:space="preserve">
+    <value>Contrôle de l'éclairage</value>
+  </data>
+  <data name="Met vriendelijke groeten," xml:space="preserve">
+    <value>Meilleures salutations,</value>
+  </data>
+  <data name="of neem contact met ons op: bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
+    <value>ou contactez-nous : appelez-nous ou envoyez un WhatsApp au {0}, ou répondez à cet e-mail.</value>
+  </data>
+  <data name="Offerte {0} ({1}) – {2}" xml:space="preserve">
+    <value>Devis {0} ({1}) – {2}</value>
+  </data>
+  <data name="Olie verversen" xml:space="preserve">
+    <value>Vidange</value>
+  </data>
+  <data name="Onderhoud" xml:space="preserve">
+    <value>Entretien</value>
+  </data>
+  <data name="Onze planning laat het op dat moment niet toe." xml:space="preserve">
+    <value>Notre planning ne le permet pas à ce moment-là.</value>
+  </data>
+  <data name="Overige" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="Remmen controleren" xml:space="preserve">
+    <value>Contrôle des freins</value>
+  </data>
+  <data name="Route:" xml:space="preserve">
+    <value>Itinéraire :</value>
+  </data>
+  <data name="U krijgt daarover nog een e-mail." xml:space="preserve">
+    <value>Vous recevrez un autre e-mail à ce sujet.</value>
+  </data>
+  <data name="Uw afspraak bekijken:" xml:space="preserve">
+    <value>Voir votre rendez-vous :</value>
+  </data>
+  <data name="Uw afspraak bij {0} is bevestigd – {1}" xml:space="preserve">
+    <value>Votre rendez-vous chez {0} est confirmé – {1}</value>
+  </data>
+  <data name="Uw afspraak bij {0} is geannuleerd – {1}" xml:space="preserve">
+    <value>Votre rendez-vous chez {0} a été annulé – {1}</value>
+  </data>
+  <data name="Uw afspraak op {0} is geannuleerd." xml:space="preserve">
+    <value>Votre rendez-vous du {0} a été annulé.</value>
+  </data>
+  <data name="Uw afspraakaanvraag bij {0} – {1}" xml:space="preserve">
+    <value>Votre demande de rendez-vous chez {0} – {1}</value>
+  </data>
+  <data name="Wagen:" xml:space="preserve">
+    <value>Voiture :</value>
+  </data>
+  <data name="Wanneer:" xml:space="preserve">
+    <value>Quand :</value>
+  </data>
+  <data name="Was dit niet de bedoeling, of wilt u een nieuwe afspraak? Maak er een via {0}" xml:space="preserve">
+    <value>Ce n'était pas prévu, ou vous souhaitez un nouveau rendez-vous ? Prenez-en un sur {0}</value>
+  </data>
+  <data name="We hebben uw afspraakaanvraag ontvangen – {0}" xml:space="preserve">
+    <value>Nous avons bien reçu votre demande de rendez-vous – {0}</value>
+  </data>
+  <data name="Wilt u nog iets wijzigen of heeft u een vraag? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
+    <value>Vous souhaitez modifier quelque chose ou avez une question ? Appelez-nous ou envoyez un WhatsApp au {0}, ou répondez à cet e-mail.</value>
+  </data>
+</root>

@@ -3,38 +3,41 @@
 
 <header class="site-header">
     <div class="container header-inner">
-        <a href="/" class="logo">DINO <span>CARS</span></a>
+        <a href="./" class="logo" aria-label="@T["Dino Cars, naar de homepagina"]">DINO <span>CARS</span></a>
 
         @* Mobile menu: a hidden checkbox + its label open and close the menu without JavaScript.
            (wwwroot/js/nav.js only closes it again after a link is tapped.) *@
-        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu openen of sluiten" />
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="@T["Menu openen of sluiten"]" />
         <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
 
-        <nav class="main-nav" aria-label="Hoofdmenu">
-            <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
-            <a href="/#diensten">Diensten</a>
-            <NavLink href="occasies">Occasies</NavLink>
-            <NavLink href="offerte">Offerte</NavLink>
-            <a href="/#contact">Contact</a>
+        <nav class="main-nav" aria-label="@T["Hoofdmenu"]">
+            <NavLink href="./" Match="NavLinkMatch.All">@T["Home"]</NavLink>
+            <a href="./#diensten">@T["Diensten"]</a>
+            <NavLink href="occasies">@T["Occasies"]</NavLink>
+            <NavLink href="offerte">@T["Offerte"]</NavLink>
+            <a href="./#contact">@T["Contact"]</a>
 
+            @* Phone menu only (on desktop: StaffMenu). The back office only exists in Dutch: absolute links
+               (not relative to /en/ etc.) and a full page load, so the page also switches back to Dutch. *@
             <AuthorizeView Roles="@AppRoles.Staff">
-                <NavLink href="beheer">Beheer</NavLink>
-                <NavLink href="Account/Manage">Account</NavLink>
+                <NavLink href="/beheer" class="staff-link" data-enhance-nav="false">Beheer</NavLink>
+                <NavLink href="/Account/Manage" class="staff-link" data-enhance-nav="false">Account</NavLink>
             </AuthorizeView>
 
             <AuthorizeView>
                 <Authorized>
-                    <form action="Account/Logout" method="post" class="logout">
-                        <AntiforgeryToken />
-                        <input type="hidden" name="ReturnUrl" value="" />
-                        <button type="submit">Uitloggen</button>
-                    </form>
+                    <LogoutForm Class="logout" />
                 </Authorized>
             </AuthorizeView>
+
+            @* Phone menu: flags with names. Desktop: a compact dropdown. CSS shows one of the two. *@
+            <LanguageSwitcher Class="in-menu" />
+            <LanguageSwitcher Dropdown="true" />
+            <StaffMenu />
         </nav>
 
         @* Outside the menu, so it's always visible, also on phones *@
-        <NavLink href="afspraak" class="nav-cta">Afspraak maken</NavLink>
+        <NavLink href="afspraak" class="nav-cta">@T["Afspraak maken"]</NavLink>
     </div>
 </header>
 
@@ -46,34 +49,37 @@
     <div class="container footer-grid">
         <div>
             <div class="logo">DINO <span>CARS</span></div>
-            <p>Uw auto in goede handen!</p>
+            <p>@T["Uw auto in goede handen!"]</p>
         </div>
 
         <div>
-            <h3>Contact</h3>
+            <h3>@T["Contact"]</h3>
             <p>
-                <a href="@GarageInfo.PhoneLink">@GarageInfo.Phone</a><br />
+                <a href="@GarageInfo.PhoneLink" dir="ltr">@GarageInfo.Phone</a><br />
                 <a href="mailto:@GarageInfo.Email">@GarageInfo.Email</a><br />
                 <a href="@GarageInfo.MapsLink" target="_blank" rel="noopener">@GarageInfo.Address</a>
             </p>
         </div>
 
         <div>
-            <h3>Openingsuren</h3>
+            <h3>@T["Openingsuren"]</h3>
             <OpeningHours />
         </div>
     </div>
 
     <div class="container footer-bottom">
         @* No staff login link on purpose: staff go to /beheer directly (bookmark or home-screen icon). *@
-        © @DateTime.Now.Year @GarageInfo.Name · Btw @GarageInfo.CompanyNumber · <a href="privacy">Privacy</a>
+        <LanguageSwitcher Class="in-footer" />
+        <p>
+            © @DateTime.Now.Year @GarageInfo.Name · @T["Btw"] <bdi>@GarageInfo.CompanyNumber</bdi> · <a href="privacy">@T["Privacy"]</a>
+        </p>
     </div>
 </footer>
 
 <WhatsAppButton />
 
 <div id="blazor-error-ui" data-nosnippet>
-    Er is een onverwachte fout opgetreden.
-    <a href="." class="reload">Herladen</a>
+    @T["Er is een onverwachte fout opgetreden."]
+    <a href="." class="reload">@T["Herladen"]</a>
     <span class="dismiss">🗙</span>
 </div>

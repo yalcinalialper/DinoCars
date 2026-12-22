@@ -10,6 +10,10 @@ using DinoCars.Infrastructure.Media;
 using DinoCars.Web.Components;
 using DinoCars.Web.Components.Account;
 using DinoCars.Web.Endpoints;
+using DinoCars.Web.Errors;
+using DinoCars.Web.Helpers;
+using DinoCars.Web.Hosting;
+using DinoCars.Web.Localization;
 using DinoCars.Web.Reviews;
 using DinoCars.Web.Security;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -25,6 +29,9 @@ builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+// Public site in Dutch (default), English (/en), French (/fr), Turkish (/tr) and Arabic (/ar). See Localization/.
+builder.Services.AddSiteLanguages();
+
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
@@ -36,11 +43,22 @@ builder.Services.AddAuthentication(options =>
     })
     .AddIdentityCookies();
 
+// Cookie rules (HTTPS only, one cookie for every language path): see CookieExtensions.
+builder.Services.AddSecureCookies();
+
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.Configure<WorkshopOptions>(builder.Configuration.GetSection(WorkshopOptions.SectionName));
 builder.Services.Configure<BookingProtectionOptions>(builder.Configuration.GetSection(BookingProtectionOptions.SectionName));
 builder.Services.Configure<QuoteProtectionOptions>(builder.Configuration.GetSection(QuoteProtectionOptions.SectionName));
 builder.Services.Configure<NotificationOptions>(builder.Configuration.GetSection(NotificationOptions.SectionName));
+builder.Services.Configure<GarageContactOptions>(garage =>
+{
+    garage.Name = GarageInfo.Name;
+    garage.Phone = GarageInfo.Phone;
+    garage.Address = GarageInfo.Address;
+    garage.MapsLink = GarageInfo.MapsLink;
+});
+builder.Services.Configure<CanonicalHostOptions>(builder.Configuration.GetSection(CanonicalHostOptions.SectionName));
 builder.Services.AddAppLogic();
 builder.Services.AddSingleton<ReviewAvatarLinks>();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
@@ -113,11 +131,23 @@ else
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     app.UseHsts();
 }
+
+// dinocarsalken.be → https://www.dinocarsalken.be (Site:CanonicalHost); after HSTS so the redirect carries it too.
+app.UseCanonicalHost();
+
+// "/en/afspraak" → page "/afspraak" in English. Before routing, so the pages match without the prefix.
+app.UseSiteLanguages();
+
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+app.UseErrorPagesAsPageViews();
 app.UseHttpsRedirection();
 app.UseRateLimiter();
 app.UseMediaFiles();
 
+// Explicit, so routing (and sign-in checks) run after the language prefix is removed.
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
