@@ -62,9 +62,19 @@
 
             @if (Reservation.Email is not null)
             {
-                <p class="mail-note">@MailNote</p>
+                <p class="mail-note">
+                    @MailNote
+                    @if (Reservation is { Status: ReservationStatus.Approved, CanAskForReview: true })
+                    {
+                        <button class="quiet" disabled="@Disabled" @onclick="() => OnAction.InvokeAsync(ReservationAction.CompleteWithoutEmail)">Afronden zonder e-mail</button>
+                    }
+                </p>
             }
         </footer>
+    }
+    else if (Reservation.ReviewRequested)
+    {
+        <p class="review-asked">✓ Bedank-e-mail met reviewvraag verstuurd</p>
     }
 </article>
 
@@ -77,10 +87,13 @@
 
     private string LanguageName => SiteLanguages.DutchName(Reservation.Language);
 
-    // Goedkeuren, weigeren and annuleren e-mail the customer automatically; "afgerond" doesn't.
-    private string MailNote => Reservation.Status == ReservationStatus.Requested
-        ? "Goedkeuren of weigeren stuurt de klant automatisch een e-mail."
-        : "Annuleren stuurt de klant automatisch een e-mail.";
+    // Every step e-mails the customer. "Afgerond" sends the thank-you with the review question once per customer.
+    private string MailNote => Reservation switch
+    {
+        { Status: ReservationStatus.Requested } => "Goedkeuren of weigeren stuurt de klant automatisch een e-mail.",
+        { CanAskForReview: true } => "Annuleren stuurt een e-mail. Afgerond stuurt een bedankje met de vraag om een Google-review (één keer per klant).",
+        _ => "Annuleren stuurt de klant automatisch een e-mail."
+    };
 
     private string StatusText => Reservation.Status switch
     {

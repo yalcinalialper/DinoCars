@@ -37,6 +37,12 @@
   <data name="Bedankt voor uw aanvraag. We bekijken onze planning en bevestigen uw afspraak zo snel mogelijk." xml:space="preserve">
     <value>شكرًا على طلبك. سنراجع جدولنا ونؤكد موعدك في أقرب وقت ممكن.</value>
   </data>
+  <data name="Bedankt voor uw bezoek aan {0}" xml:space="preserve">
+    <value>شكرًا لزيارتك {0}</value>
+  </data>
+  <data name="Bedankt voor uw vertrouwen. We hopen dat alles naar wens is met uw wagen." xml:space="preserve">
+    <value>شكرًا لثقتك بنا. نأمل أن يكون كل شيء على ما يرام مع سيارتك.</value>
+  </data>
   <data name="Beste {0}," xml:space="preserve">
     <value>مرحبًا {0}،</value>
   </data>
@@ -75,6 +81,9 @@
   </data>
   <data name="Helaas kunnen we uw afspraak op {0} niet bevestigen." xml:space="preserve">
     <value>للأسف لا يمكننا تأكيد موعدك يوم {0}.</value>
+  </data>
+  <data name="Is er toch iets niet in orde? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail. Dan kijken we er meteen naar." xml:space="preserve">
+    <value>هل هناك ما ليس على ما يرام؟ اتصل بنا أو أرسل رسالة واتساب إلى {0}، أو رد على هذه الرسالة، وسننظر في الأمر فورًا.</value>
   </data>
   <data name="Kies gerust een ander moment via {0}" xml:space="preserve">
     <value>يمكنك اختيار موعد آخر عبر {0}</value>
@@ -142,7 +151,13 @@
   <data name="We hebben uw afspraakaanvraag ontvangen – {0}" xml:space="preserve">
     <value>استلمنا طلب موعدك – {0}</value>
   </data>
+  <data name="We vragen dit maar één keer." xml:space="preserve">
+    <value>نطلب هذا مرة واحدة فقط.</value>
+  </data>
   <data name="Wilt u nog iets wijzigen of heeft u een vraag? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
     <value>هل تريد تغيير شيء أو لديك سؤال؟ اتصل بنا أو راسلنا عبر واتساب على ‎{0}، أو رُدّ على هذه الرسالة.</value>
+  </data>
+  <data name="Wilt u uw ervaring delen op Google? Het duurt maar een minuutje en helpt andere bestuurders een goede garage te vinden:" xml:space="preserve">
+    <value>هل ترغب في مشاركة تجربتك على Google؟ لن يستغرق ذلك سوى دقيقة، ويساعد السائقين الآخرين في العثور على ورشة جيدة:</value>
   </data>
 </root>

@@ -33,7 +33,7 @@ namespace DinoCars.AppLogic.Reviews
     /// </summary>
     /// <param name="AuthorPhotoUrl">Profile photo on Google's servers; the site serves it through its own proxy.</param>
     /// <param name="Rating">Stars, 1–5.</param>
-    /// <param name="Text">The review, translated to Dutch by Google when written in another language.</param>
+    /// <param name="Text">The review, translated by Google when it was written in another language than the visitor's.</param>
     /// <param name="PublishedAgo">Google's own relative date, e.g. "2 maanden geleden".</param>
     /// <param name="IsTranslated">True when <paramref name="Text"/> is Google's translation.</param>
     /// <param name="ReviewUrl">The review on Google Maps.</param>

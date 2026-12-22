@@ -137,11 +137,16 @@ Without a key the app still works: it only logs that an e-mail would have been s
 
 ## 8. Google reviews (optional)
 
-The home page has a "Wat klanten zeggen op Google" section. Without a key it shows only the buttons
+**Asking for reviews** needs only the place ID (already set). "Afgerond" in the back office sends the customer a
+thank-you e-mail with a link to `/review`, which forwards to Google's review window. Each customer is asked once.
+*Beheer → Reviewkaart* prints an A5 card with the same link as a QR code. Google's rules: ask every customer, not
+only the happy ones, and never offer a discount or gift for a review.
+
+**Showing reviews:** the home page has a "Wat onze klanten zeggen" section. Without a key it shows only the buttons
 *Schrijf een review* and *Alle reviews op Google*. With a key it also shows the rating and up to five
 reviews, fetched live from Google's Places API.
 
-1. Check the place ID in `appsettings.json` (`GooglePlaces:PlaceId`) with Google's
+1. The place ID in `appsettings.json` (`GooglePlaces:PlaceId`) was checked on 22 Dec 2026. If it ever changes, look it up with Google's
    [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder)
    (search "Dino Cars Alken"). A place ID is public, not a secret.
 2. In Dino's name: [Google Cloud console](https://console.cloud.google.com) → new project

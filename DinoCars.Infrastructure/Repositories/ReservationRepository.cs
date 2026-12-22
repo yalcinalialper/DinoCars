@@ -57,6 +57,10 @@ namespace DinoCars.Infrastructure.Repositories
         public Task<int> CountCreatedSinceAsync(ReservationSource source, DateTime sinceUtc, CancellationToken cancellationToken = default) =>
             context.Reservations.CountAsync(r => r.Source == source && r.CreatedAtUtc >= sinceUtc, cancellationToken);
 
+        public Task<bool> WasReviewRequestedAsync(string email, CancellationToken cancellationToken = default) =>
+            context.Reservations.AnyAsync(
+                r => r.ReviewRequestedAtUtc != null && r.Vehicle.Customer.Email == email, cancellationToken);
+
         public void Add(Reservation reservation) => context.Reservations.Add(reservation);
     }
 }

@@ -1,84 +1,134 @@
-/* ===== Google reviews (mobile first) ===== */
-
-/* The panel sets Google's content apart from the garage's own text (a Google requirement). */
-.reviews-panel {
-    padding: 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+/* ===== Google reviews (mobile first): a black score card next to a row of reviews you can swipe ===== */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
 }
 
-/* ----- Rating summary and buttons ----- */
-.reviews-head {
+/* ----- Score card: the big number is what catches the eye ----- */
+.score-card {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border);
-}
-
-.score {
-    display: flex;
     align-items: center;
-    gap: .9rem;
+    padding: 1.75rem 1.5rem 1.4rem;
+    border-radius: var(--radius);
+    border-bottom: 4px solid var(--yellow);
+    background: var(--black);
+    color: #fff;
+    text-align: center;
 }
 
 .score-value {
-    font-size: 2.75rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    margin-bottom: .75rem;
+    font-family: var(--brand-font);
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: .9;
 }
 
-.score-details {
-    display: flex;
-    flex-direction: column;
-    gap: .35rem;
-}
+.score-card ::deep .stars { font-size: 1.6rem; }
 
 .score-count {
-    color: #5e5e5e;
-    font-size: .9rem;
+    margin: .7rem 0 1.25rem;
+    color: rgba(255, 255, 255, .8);
+    font-size: .95rem;
 }
 
 /* "Google Maps" attribution, styled as Google prescribes: never translated, never wrapped, weight 400. */
 .gmaps {
     font-family: Roboto, var(--body-font);
     font-weight: 400;
-    color: #5e5e5e;
     white-space: nowrap;
 }
 
-.reviews-actions {
-    display: flex;
-    flex-direction: column;
-    gap: .6rem;
+.score-card .btn { width: 100%; }
+
+.all-reviews {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    margin-top: .25rem;
+    color: #fff;
+    font-size: .9rem;
+    text-underline-offset: 3px;
 }
 
 /* ----- Reviews ----- */
 .review-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: .75rem;
-    margin: 1.25rem 0 0;
-    padding: 0;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0 0 .75rem;
+    overflow-x: auto;
     list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #c4c4c4 transparent;
 }
+
+    .review-list:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 3px;
+    }
 
 .review {
     display: flex;
+    flex: 0 0 86%; /* the next card peeks in: you can see there's more */
     flex-direction: column;
-    gap: .65rem;
-    padding: 1.1rem;
+    gap: .75rem;
+    padding: 1.25rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--bg);
+    background: var(--surface);
+    scroll-snap-align: start;
+}
+
+.review-text {
+    margin: 0;
+    line-height: 1.6;
+    white-space: pre-line; /* keep the reviewer's line breaks */
+    overflow-wrap: anywhere;
+}
+
+/* "Lees verder" only exists with JavaScript; without it, long reviews simply stay complete. */
+.review-toggle {
+    display: none;
+}
+
+@media (scripting: enabled) {
+    .review-text.is-long:not(.is-open) {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+        overflow: hidden;
+    }
+
+    .review-toggle {
+        display: inline-flex;
+        align-self: flex-start;
+        min-height: var(--tap);
+        margin: -.6rem 0;
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--yellow);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+        cursor: pointer;
+    }
 }
 
 .review-author {
     display: flex;
     align-items: center;
     gap: .75rem;
+    margin-top: auto; /* authors line up at the bottom of the cards */
+    padding-top: .35rem;
 }
 
 /* The initial shows until the photo has loaded, and stays when there's no photo. */
@@ -118,7 +168,7 @@
 .author-details {
     display: flex;
     flex-direction: column;
-    gap: .2rem;
+    gap: .1rem;
     min-width: 0;
 }
 
@@ -126,150 +176,74 @@
     overflow: hidden;
     color: var(--ink);
     font-weight: 600;
+    text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-a.author-name {
-    text-decoration: none;
-}
-
-.review-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .2rem .5rem;
+.review-date {
     color: #5e5e5e;
     font-size: .825rem;
-}
-
-.review-text {
-    margin: 0;
-    line-height: 1.55;
-    white-space: pre-line; /* keep the reviewer's line breaks */
-    overflow-wrap: anywhere;
-}
-
-/* "Lees verder" only exists with JavaScript; without it, long reviews simply stay complete. */
-.review-toggle {
-    display: none;
-}
-
-@media (scripting: enabled) {
-    .review-text.is-long:not(.is-open) {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 5;
-        line-clamp: 5;
-        overflow: hidden;
-    }
-
-    .review-toggle {
-        display: inline-flex;
-        align-self: flex-start;
-        min-height: var(--tap);
-        margin: -.5rem 0;
-        padding: 0;
-        border: none;
-        background: none;
-        color: var(--ink);
-        font: inherit;
-        font-weight: 600;
-        text-decoration: underline;
-        text-decoration-color: var(--yellow);
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
-        cursor: pointer;
-    }
-}
-
-.review-note {
-    margin: 0;
-    color: #5e5e5e;
-    font-size: .825rem;
-    font-style: italic;
 }
 
 .review-links {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem 1rem;
-    margin: auto 0 0; /* pinned to the bottom of the card */
-    padding-top: .25rem;
-    font-size: .825rem;
-}
-
-    .review-links a {
-        color: #5e5e5e;
-    }
-
-.reviews-disclaimer {
-    margin: 1.25rem 0 0;
+    gap: .25rem .9rem;
+    margin: 0;
     color: #5e5e5e;
     font-size: .8rem;
+}
+
+    .review-links a { color: inherit; }
+
+.reviews-disclaimer {
+    margin: 1rem 0 0;
+    color: #5e5e5e;
+    font-size: .775rem;
     line-height: 1.5;
 }
 
-    .reviews-disclaimer a {
-        color: inherit;
-    }
+    .reviews-disclaimer a { color: inherit; }
 
-/* ----- Fallback: only the links to Google ----- */
-.reviews-fallback {
+/* ----- Without live reviews: one invitation, full width ----- */
+.invite {
+    margin: 0 0 1.1rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.invite-actions {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    align-items: center;
+    width: 100%;
 }
 
-    .reviews-fallback p {
-        margin: 0;
-        max-width: 560px;
-        color: var(--muted);
-    }
-
-/* ----- Loading placeholder ----- */
-.review-skeleton {
-    min-height: 170px;
-    background: linear-gradient(90deg, var(--bg) 25%, #ececea 50%, var(--bg) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.4s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-    from { background-position: 100% 0; }
-    to { background-position: -100% 0; }
-}
+.skeleton-card { min-height: 150px; }
 
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
-    .reviews-panel {
-        padding: 1.75rem;
-    }
+    .review { flex-basis: calc(50% - .5rem); }
 
-    .reviews-head {
+    .links-only {
         flex-direction: row;
-        align-items: center;
         justify-content: space-between;
+        gap: 2rem;
+        padding: 1.75rem 2rem;
+        text-align: start;
     }
 
-    .reviews-actions {
-        flex-direction: row;
-    }
+        .links-only .invite { max-width: 30rem; margin: 0; }
 
-    .review-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .reviews-fallback {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
+        .links-only .invite-actions { width: auto; flex-shrink: 0; }
 }
 
 /* ===== Desktop and up ===== */
 @media (min-width: 960px) {
-    .review-list {
-        grid-template-columns: repeat(3, 1fr);
-    }
+    .with-reviews { grid-template-columns: 270px minmax(0, 1fr); }
+
+    .with-reviews .score-card { justify-content: center; margin-bottom: .75rem; }
+
+    .score-value { font-size: 6rem; }
 }

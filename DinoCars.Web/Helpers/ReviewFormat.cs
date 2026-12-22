@@ -2,19 +2,17 @@ using System.Globalization;
 
 namespace DinoCars.Web.Helpers
 {
-    /// <summary>How ratings and review counts are shown to Dutch-speaking visitors.</summary>
+    /// <summary>How ratings and review counts are shown, in the visitor's language.</summary>
     public static class ReviewFormat
     {
-        private static readonly CultureInfo Dutch = new("nl-BE");
+        /// <summary>"4,8" (Dutch) or "4.8" (English).</summary>
+        public static string Rating(double rating) => rating.ToString("0.0", CultureInfo.CurrentCulture);
 
-        /// <summary>"4,8" (one decimal, Belgian comma).</summary>
-        public static string Rating(double rating) => rating.ToString("0.0", Dutch);
-
-        /// <summary>"1 review", "1.234 reviews".</summary>
-        public static string Count(int count) => $"{count.ToString("N0", Dutch)} {(count == 1 ? "review" : "reviews")}";
+        /// <summary>"39", "1.234".</summary>
+        public static string Count(int count) => count.ToString("N0", CultureInfo.CurrentCulture);
 
         /// <summary>The first letter of a name, shown while (or instead of) the profile photo loads.</summary>
         public static string Initial(string name) =>
-            string.IsNullOrWhiteSpace(name) ? "?" : char.ToUpper(name.Trim()[0], Dutch).ToString();
+            string.IsNullOrWhiteSpace(name) ? "?" : StringInfo.GetNextTextElement(name.Trim()).ToUpper(CultureInfo.CurrentCulture);
     }
 }

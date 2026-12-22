@@ -12,6 +12,7 @@ namespace DinoCars.Infrastructure.GoogleReviews
         {
             services.Configure<GooglePlacesOptions>(configuration.GetSection(GooglePlacesOptions.SectionName));
             services.AddSingleton<DailyRequestBudget>();
+            services.AddSingleton<IGoogleReviewLink, GoogleReviewLink>();
 
             services.AddHttpClient(GooglePlacesReviewsSource.HttpClientName, client =>
             {

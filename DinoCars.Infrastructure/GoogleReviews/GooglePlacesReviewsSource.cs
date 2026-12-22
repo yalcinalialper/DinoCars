@@ -24,7 +24,7 @@ namespace DinoCars.Infrastructure.GoogleReviews
 
         private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-        public async Task<GooglePlaceReviews?> GetAsync(CancellationToken cancellationToken)
+        public async Task<GooglePlaceReviews?> GetAsync(string language, CancellationToken cancellationToken)
         {
             var settings = options.Value;
             if (!settings.IsPlaceConfigured)
@@ -38,7 +38,7 @@ namespace DinoCars.Infrastructure.GoogleReviews
 
             try
             {
-                var details = await FetchAsync(placeId, settings, cancellationToken);
+                var details = await FetchAsync(placeId, language, settings, cancellationToken);
                 return details is null ? linksOnly : PlaceReviewsMapper.Map(details, linksOnly);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -53,10 +53,10 @@ namespace DinoCars.Infrastructure.GoogleReviews
             }
         }
 
-        private async Task<PlaceDetailsResponse?> FetchAsync(string placeId, GooglePlacesOptions settings, CancellationToken cancellationToken)
+        private async Task<PlaceDetailsResponse?> FetchAsync(string placeId, string language, GooglePlacesOptions settings, CancellationToken cancellationToken)
         {
             var path = $"places/{Uri.EscapeDataString(placeId)}" +
-                       $"?languageCode={Uri.EscapeDataString(settings.LanguageCode)}" +
+                       $"?languageCode={Uri.EscapeDataString(language)}" +
                        $"&regionCode={Uri.EscapeDataString(settings.RegionCode)}";
 
             using var request = new HttpRequestMessage(HttpMethod.Get, path);

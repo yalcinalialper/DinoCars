@@ -22,6 +22,10 @@ namespace DinoCars.AppLogic
         /// <summary>Reservations from the given source that were created since <paramref name="sinceUtc"/>.</summary>
         Task<int> CountCreatedSinceAsync(ReservationSource source, DateTime sinceUtc, CancellationToken cancellationToken = default);
 
+        /// <summary>Was anyone with this e-mail address asked for a review before?</summary>
+        /// <param name="email">In the stored format (<see cref="Domain.Common.EmailAddressFormat"/>).</param>
+        Task<bool> WasReviewRequestedAsync(string email, CancellationToken cancellationToken = default);
+
         void Add(Reservation reservation);
     }
 }

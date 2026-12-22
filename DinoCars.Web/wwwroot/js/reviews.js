@@ -15,5 +15,5 @@ document.addEventListener('click', (event) => {
     const expand = toggle.getAttribute('aria-expanded') !== 'true';
     text.classList.toggle('is-open', expand);
     toggle.setAttribute('aria-expanded', String(expand));
-    toggle.textContent = expand ? 'Minder tonen' : 'Lees verder';
+    toggle.textContent = expand ? toggle.dataset.less : toggle.dataset.more; // texts in the page's language
 });

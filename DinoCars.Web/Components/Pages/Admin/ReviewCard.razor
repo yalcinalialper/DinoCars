@@ -1,0 +1,54 @@
+@page "/beheer/reviewkaart"
+@rendermode InteractiveServer
+@attribute [Authorize(Roles = AppRoles.Staff)]
+@using DinoCars.AppLogic.Notifications
+@using DinoCars.AppLogic.Reviews
+@using DinoCars.Infrastructure.Identity
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Options
+@inject IGoogleReviewLink ReviewLink
+@inject IOptions<NotificationOptions> SiteOptions
+@inject IJSRuntime JS
+
+@* A5 card for the counter: scan the QR code, write a Google review. The global print styles (app.css) hide
+   everything but the card. The code holds our own /review address, so a printed card never goes out of date. *@
+
+<Seo Title="Reviewkaart – Dino Cars" NoIndex="true" />
+
+<section class="review-page container">
+    <a href="beheer" class="no-print">‹ Beheer</a>
+    <h1 class="no-print">Reviewkaart voor de balie</h1>
+
+    @if (ReviewLink.WriteReviewUrl is null)
+    {
+        <p class="hint">Er is nog geen Google-locatie ingesteld (GooglePlaces:PlaceId).</p>
+    }
+    else
+    {
+        <p class="hint no-print">
+            Druk af op A5 (of op A4 en knip bij) en zet de kaart op de balie. Vraag het gerust aan elke klant, maar geef
+            er geen korting of cadeau voor: dat verbiedt Google.
+        </p>
+        <button class="btn btn-yellow no-print" @onclick="PrintAsync">Afdrukken</button>
+
+        <div class="review-poster print-area">
+            <p class="logo">DINO <span>CARS</span></p>
+            <p class="title">Hoe vond u onze service?</p>
+            <p class="lead">Scan en laat een review achter op Google</p>
+            <div class="qr">@((MarkupString)QrCodeSvg.Create(ReviewUrl))</div>
+            <ul class="languages">
+                <li lang="en">Scan to review us on Google</li>
+                <li lang="fr">Scannez et donnez votre avis sur Google</li>
+                <li lang="tr">Okutun, Google'da yorum yazın</li>
+                <li lang="ar" dir="rtl">امسح الرمز واكتب تقييمك على Google</li>
+            </ul>
+            <p class="thanks">Bedankt!</p>
+        </div>
+    }
+</section>
+
+@code {
+    private string ReviewUrl => $"{SiteOptions.Value.SiteUrl.TrimEnd('/')}/{IGoogleReviewLink.SitePath}";
+
+    private async Task PrintAsync() => await JS.InvokeVoidAsync("print");
+}

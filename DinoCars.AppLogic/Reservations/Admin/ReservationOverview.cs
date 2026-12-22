@@ -20,5 +20,7 @@ namespace DinoCars.AppLogic.Reservations.Admin
         IReadOnlyList<string> Services,
         string? Notes,
         string AccessToken,
-        string Language);
+        string Language,
+        bool CanAskForReview,
+        bool ReviewRequested);
 }

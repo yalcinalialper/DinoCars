@@ -14,9 +14,6 @@ namespace DinoCars.Infrastructure.GoogleReviews
         /// <summary>The garage's Google place ID (not secret; Google allows storing it). Empty = no reviews section.</summary>
         public string? PlaceId { get; set; }
 
-        /// <summary>Language of the review texts and dates; Google translates reviews written in other languages.</summary>
-        public string LanguageCode { get; set; } = "nl";
-
         public string RegionCode { get; set; } = "BE";
 
         /// <summary>

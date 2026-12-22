@@ -278,6 +278,19 @@ h1:focus { outline: none; }
     font-size: 1.45rem;
 }
 
+/* ===== Printing =====
+   A page with a .print-area (the review card for the counter) prints only that area. Paper size: A5. */
+@page review-card {
+    size: A5 portrait;
+    margin: 0;
+}
+
+@media print {
+    html:has(.print-area), body:has(.print-area) { page: review-card; min-height: 0; background: none; }
+    body:has(.print-area) :is(main, .container) { min-height: 0; margin: 0; padding: 0; }
+    body:has(.print-area) :is(.site-header, .site-footer, .whatsapp-fab, .no-print) { display: none !important; }
+}
+
 /* ===== Tablet and up ===== */
 @media (min-width: 640px) {
     .section { padding: 3.25rem 0; }

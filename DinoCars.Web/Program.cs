@@ -163,6 +163,9 @@ app.MapSeoEndpoints();
 // Google reviewers' profile photos, served by this site (see Endpoints/ReviewAvatarEndpoints.cs).
 app.MapReviewAvatarEndpoints();
 
+// "/review": forwards to Google's "write a review" window (e-mails and the printed QR card).
+app.MapReviewLinkEndpoints();
+
 app.MapHealthChecks("/health");
 
 app.Run();

@@ -18,7 +18,7 @@
     [Parameter]
     public bool Small { get; set; }
 
-    private string Label => $"{ReviewFormat.Rating(Value)} van {MaxStars} sterren";
+    private string Label => T["{0} van {1} sterren", ReviewFormat.Rating(Value), MaxStars];
 
     /// <summary>Rounded to the nearest half star: 4.8 shows five full stars, 4.3 four and a half.</summary>
     private double RoundedToHalf => Math.Round(Value * 2, MidpointRounding.AwayFromZero) / 2;

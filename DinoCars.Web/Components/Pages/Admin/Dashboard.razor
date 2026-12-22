@@ -30,6 +30,7 @@
                 }
             </a>
             <a href="beheer/occasies" class="btn btn-ghost">Occasies</a>
+            <a href="beheer/reviewkaart" class="btn btn-ghost">Reviewkaart</a>
             <button class="refresh" disabled="@_busy" @onclick="LoadAsync">Vernieuwen</button>
         </div>
     </div>
@@ -144,6 +145,8 @@
         {
             ReservationAction.Reject => $"Aanvraag van {reservation.CustomerName} weigeren?",
             ReservationAction.Cancel => $"Afspraak van {reservation.CustomerName} annuleren?",
+            ReservationAction.Complete when reservation.CanAskForReview =>
+                $"Klaar met de wagen van {reservation.CustomerName}? De klant krijgt een bedank-e-mail met de vraag om een Google-review.",
             _ => null
         };
 
@@ -160,6 +163,7 @@
                 ReservationAction.Reject => admin.RejectAsync(reservation.Id),
                 ReservationAction.Cancel => admin.CancelAsync(reservation.Id),
                 ReservationAction.Complete => admin.CompleteAsync(reservation.Id),
+                ReservationAction.CompleteWithoutEmail => admin.CompleteAsync(reservation.Id, thankCustomer: false),
                 _ => throw new ArgumentOutOfRangeException(nameof(action))
             });
         }
