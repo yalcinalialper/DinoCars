@@ -35,17 +35,18 @@ h2 {
 ul {
     display: flex;
     flex-wrap: wrap;
-    margin: .9rem 0 1.2rem;
+    gap: .3rem 1.1rem;
+    margin: 1rem 0 1.3rem;
     padding: 0;
-    font-size: .925rem;
+    font-size: 1rem;
     font-weight: 500;
-    line-height: 1.65;
+    line-height: 1.5;
     list-style: none;
 }
 
-    li:not(:last-child)::after {
-        content: "·";
-        margin: 0 .45rem;
+    li::before {
+        content: "✓" / "";
+        margin-inline-end: .4rem;
         font-weight: 700;
     }
 

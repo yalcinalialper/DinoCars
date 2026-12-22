@@ -85,11 +85,11 @@
   <data name="Autoruiten" xml:space="preserve">
     <value>Araç camları</value>
   </data>
-  <data name="Balanceren" xml:space="preserve">
-    <value>Balans</value>
-  </data>
   <data name="Banden &amp; velgen" xml:space="preserve">
     <value>Lastik ve jant</value>
+  </data>
+  <data name="Banden, velgen &amp; balanceren" xml:space="preserve">
+    <value>Lastik, jant ve balans</value>
   </data>
   <data name="Bedankt, uw aanvraag is ontvangen!" xml:space="preserve">
     <value>Teşekkürler, talebinizi aldık!</value>
@@ -547,9 +547,6 @@
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>Şu anda satılık ikinci el araç yok</value>
   </data>
-  <data name="Montage" xml:space="preserve">
-    <value>Montaj</value>
-  </data>
   <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
     <value>Ziyaretinizden sonra size bir kez, Google yorumu yazmanızı rica eden bir teşekkür e-postası göndeririz. Bunu, müşterilerimizin hakkımızda ne düşündüğünü bilme konusundaki meşru menfaatimize dayanarak yaparız (GDPR madde 6.1.f). İstemiyor musunuz? Önceden bize bildirin, bu e-postayı göndermeyelim.</value>
   </data>
@@ -816,9 +813,6 @@
   </data>
   <data name="Uw voertuig" xml:space="preserve">
     <value>Aracınız</value>
-  </data>
-  <data name="Velgen" xml:space="preserve">
-    <value>Jantlar</value>
   </data>
   <data name="Verbinding herstellen…" xml:space="preserve">
     <value>Bağlantı yeniden kuruluyor…</value>

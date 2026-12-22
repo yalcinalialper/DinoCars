@@ -85,11 +85,11 @@
   <data name="Autoruiten" xml:space="preserve">
     <value>Vitrage auto</value>
   </data>
-  <data name="Balanceren" xml:space="preserve">
-    <value>Équilibrage</value>
-  </data>
   <data name="Banden &amp; velgen" xml:space="preserve">
     <value>Pneus et jantes</value>
+  </data>
+  <data name="Banden, velgen &amp; balanceren" xml:space="preserve">
+    <value>Pneus, jantes et équilibrage</value>
   </data>
   <data name="Bedankt, uw aanvraag is ontvangen!" xml:space="preserve">
     <value>Merci, votre demande a bien été reçue !</value>
@@ -547,9 +547,6 @@
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>Aucune occasion à vendre pour le moment</value>
   </data>
-  <data name="Montage" xml:space="preserve">
-    <value>Montage</value>
-  </data>
   <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
     <value>Après votre visite, nous vous envoyons une seule fois un e-mail de remerciement vous invitant à écrire un avis Google. Nous le faisons sur la base de notre intérêt légitime à savoir ce que nos clients pensent de nous (article 6.1.f du RGPD). Vous préférez ne pas le recevoir ? Dites-le-nous à l'avance et nous ne l'enverrons pas.</value>
   </data>
@@ -816,9 +813,6 @@
   </data>
   <data name="Uw voertuig" xml:space="preserve">
     <value>Votre véhicule</value>
-  </data>
-  <data name="Velgen" xml:space="preserve">
-    <value>Jantes</value>
   </data>
   <data name="Verbinding herstellen…" xml:space="preserve">
     <value>Reconnexion…</value>

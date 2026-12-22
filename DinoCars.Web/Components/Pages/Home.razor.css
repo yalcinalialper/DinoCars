@@ -27,7 +27,7 @@
     color: rgba(255, 255, 255, .75);
 }
 
-/* ===== Walk-in callout: outlined, so it doesn't compete with the yellow sign (FailedInspectionBanner) ===== */
+/* ===== Walk-in callout: a quiet line; the yellow sign (FailedInspectionBanner) is the eye-catcher ===== */
 .walk-in {
     display: flex;
     flex-wrap: wrap;
@@ -37,11 +37,10 @@
     margin-top: 1rem;
     padding: .8rem 1rem;
     border-radius: var(--radius);
-    border: 2px solid var(--yellow);
-    background: rgba(255, 196, 0, .08);
+    border: 1px solid rgba(255, 255, 255, .22);
     color: #fff;
     text-decoration: none;
-    transition: background-color .15s, transform .15s;
+    transition: border-color .15s;
 }
 
     .walk-in .tag {
@@ -76,34 +75,10 @@
         font-weight: 700;
     }
 
-/* Small live dot in the tag: "we're open, come by" */
-.pulse {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #0b8a43;
-}
-
-    .pulse::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        background: #0b8a43;
-        animation: pulse 1.8s ease-out infinite;
-    }
-
-@keyframes pulse {
-    from { transform: scale(1); opacity: .7; }
-    to { transform: scale(2.6); opacity: 0; }
-}
-
 @media (hover: hover) {
     .walk-in:hover {
-        background: rgba(255, 196, 0, .18);
+        border-color: rgba(255, 255, 255, .5);
         color: #fff;
-        transform: translateY(-1px);
     }
 }
 
@@ -113,7 +88,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pulse::after { animation: none; }
     .walk-in { transition: none; }
 }
 
