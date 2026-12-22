@@ -76,9 +76,6 @@
   <data name="Andere" xml:space="preserve">
     <value>Other</value>
   </data>
-  <data name="Auto poleren" xml:space="preserve">
-    <value>Car polishing</value>
-  </data>
   <data name="Auto's kopen &amp; verkopen" xml:space="preserve">
     <value>Buying &amp; selling cars</value>
   </data>
@@ -87,6 +84,9 @@
   </data>
   <data name="Autoruiten" xml:space="preserve">
     <value>Car windows</value>
+  </data>
+  <data name="Balanceren" xml:space="preserve">
+    <value>Balancing</value>
   </data>
   <data name="Banden &amp; velgen" xml:space="preserve">
     <value>Tyres &amp; rims</value>
@@ -481,6 +481,9 @@
   <data name="Laden…" xml:space="preserve">
     <value>Loading…</value>
   </data>
+  <data name="Laswerken" xml:space="preserve">
+    <value>Welding</value>
+  </data>
   <data name="Lees op Google wat andere klanten van ons vinden, of deel zelf uw ervaring." xml:space="preserve">
     <value>Read on Google what other customers think of us, or share your own experience.</value>
   </data>
@@ -543,6 +546,9 @@
   </data>
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>No used cars for sale at the moment</value>
+  </data>
+  <data name="Montage" xml:space="preserve">
+    <value>Fitting</value>
   </data>
   <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
     <value>After your visit we send you one thank-you e-mail asking you to write a Google review. We do this on the basis of our legitimate interest in knowing what customers think of us (Article 6(1)(f) GDPR). Prefer not to receive it? Let us know beforehand and we won't send it.</value>
@@ -760,6 +766,9 @@
   <data name="Transparant" xml:space="preserve">
     <value>Transparent</value>
   </data>
+  <data name="Tweedehandsbanden" xml:space="preserve">
+    <value>Used tyres</value>
+  </data>
   <data name="Tweedehandswagens, nagekeken in onze eigen garage. Bezichtiging en proefrit op afspraak." xml:space="preserve">
     <value>Used cars, checked in our own garage. Viewings and test drives by appointment.</value>
   </data>
@@ -808,6 +817,9 @@
   <data name="Uw voertuig" xml:space="preserve">
     <value>Your vehicle</value>
   </data>
+  <data name="Velgen" xml:space="preserve">
+    <value>Wheels</value>
+  </data>
   <data name="Verbinding herstellen…" xml:space="preserve">
     <value>Reconnecting…</value>
   </data>
@@ -834,6 +846,9 @@
   </data>
   <data name="Voertuiggegevens:" xml:space="preserve">
     <value>Vehicle details:</value>
+  </data>
+  <data name="Volg ons" xml:space="preserve">
+    <value>Follow us</value>
   </data>
   <data name="Voornaam" xml:space="preserve">
     <value>First name</value>
@@ -867,6 +882,9 @@
   </data>
   <data name="Waarom gebruiken we die gegevens?" xml:space="preserve">
     <value>Why do we use this data?</value>
+  </data>
+  <data name="Wagen afgekeurd?" xml:space="preserve">
+    <value>Failed your inspection?</value>
   </data>
   <data name="Wagens te koop" xml:space="preserve">
     <value>Cars for sale</value>
@@ -909,6 +927,9 @@
   </data>
   <data name="Wie zijn wij?" xml:space="preserve">
     <value>Who are we?</value>
+  </data>
+  <data name="Wij helpen u verder!" xml:space="preserve">
+    <value>We'll get you sorted!</value>
   </data>
   <data name="Zonder afspraak" xml:space="preserve">
     <value>No appointment needed</value>

@@ -16,7 +16,6 @@ namespace DinoCars.Infrastructure.Data
     ("BATTERY_TEST", "12V-accu testen", 60),
     ("LIGHTS_CHECK", "Lichten checken", 60),
     ("WINDSHIELD", "Autoruit herstel / vervanging", 120),
-    ("POLISHING", "Auto poleren", 120),
     (ServiceType.OtherCode, "Overige", 60)
 ];
 

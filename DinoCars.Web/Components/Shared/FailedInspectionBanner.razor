@@ -1,0 +1,28 @@
+@* "Wagen afgekeurd?": the garage's best-known offer, as a yellow sign in the black hero. *@
+
+<aside class="sign" aria-labelledby="sign-title">
+    <h2 id="sign-title">@T["Wagen afgekeurd?"] <span>@T["Wij helpen u verder!"]</span></h2>
+    <ul>
+        @foreach (var work in Works)
+        {
+            <li>@T[work]</li>
+        }
+    </ul>
+    <a class="btn" href="afspraak">@T["Maak een afspraak"]</a>
+</aside>
+
+@code {
+    private static readonly string[] Works =
+    [
+        "Pre-technische controle",
+        "Herstellingen",
+        "Onderhoud",
+        "Laswerken",
+        "Diagnose",
+        "Lichten afstellen",
+        "Tweedehandsbanden",
+        "Velgen",
+        "Balanceren",
+        "Montage"
+    ];
+}

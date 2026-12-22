@@ -1,0 +1,31 @@
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 999px;
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color .15s, color .15s;
+}
+
+@media (hover: hover) {
+    a:hover { border-color: var(--yellow); color: var(--yellow); }
+}
+
+a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}

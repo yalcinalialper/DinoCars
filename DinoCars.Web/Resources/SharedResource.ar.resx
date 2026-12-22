@@ -76,9 +76,6 @@
   <data name="Andere" xml:space="preserve">
     <value>أخرى</value>
   </data>
-  <data name="Auto poleren" xml:space="preserve">
-    <value>تلميع السيارة</value>
-  </data>
   <data name="Auto's kopen &amp; verkopen" xml:space="preserve">
     <value>شراء السيارات وبيعها</value>
   </data>
@@ -87,6 +84,9 @@
   </data>
   <data name="Autoruiten" xml:space="preserve">
     <value>زجاج السيارات</value>
+  </data>
+  <data name="Balanceren" xml:space="preserve">
+    <value>ترصيص</value>
   </data>
   <data name="Banden &amp; velgen" xml:space="preserve">
     <value>الإطارات والجنوط</value>
@@ -481,6 +481,9 @@
   <data name="Laden…" xml:space="preserve">
     <value>جارٍ التحميل…</value>
   </data>
+  <data name="Laswerken" xml:space="preserve">
+    <value>أعمال اللحام</value>
+  </data>
   <data name="Lees op Google wat andere klanten van ons vinden, of deel zelf uw ervaring." xml:space="preserve">
     <value>اقرأ على Google آراء العملاء الآخرين فينا، أو شاركنا تجربتك.</value>
   </data>
@@ -543,6 +546,9 @@
   </data>
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>لا توجد سيارات مستعملة للبيع حاليًا</value>
+  </data>
+  <data name="Montage" xml:space="preserve">
+    <value>تركيب</value>
   </data>
   <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
     <value>بعد زيارتك نرسل إليك مرة واحدة رسالة شكر نطلب فيها كتابة تقييم على Google. نقوم بذلك استنادًا إلى مصلحتنا المشروعة في معرفة رأي عملائنا (المادة 6.1.f من اللائحة العامة لحماية البيانات). لا ترغب في ذلك؟ أخبرنا مسبقًا ولن نرسل هذه الرسالة.</value>
@@ -760,6 +766,9 @@
   <data name="Transparant" xml:space="preserve">
     <value>شفافية</value>
   </data>
+  <data name="Tweedehandsbanden" xml:space="preserve">
+    <value>إطارات مستعملة</value>
+  </data>
   <data name="Tweedehandswagens, nagekeken in onze eigen garage. Bezichtiging en proefrit op afspraak." xml:space="preserve">
     <value>سيارات مستعملة تم فحصها في ورشتنا. المعاينة والتجربة بموعد مسبق.</value>
   </data>
@@ -808,6 +817,9 @@
   <data name="Uw voertuig" xml:space="preserve">
     <value>سيارتك</value>
   </data>
+  <data name="Velgen" xml:space="preserve">
+    <value>الجنوط</value>
+  </data>
   <data name="Verbinding herstellen…" xml:space="preserve">
     <value>جارٍ إعادة الاتصال…</value>
   </data>
@@ -834,6 +846,9 @@
   </data>
   <data name="Voertuiggegevens:" xml:space="preserve">
     <value>بيانات السيارة:</value>
+  </data>
+  <data name="Volg ons" xml:space="preserve">
+    <value>تابعنا</value>
   </data>
   <data name="Voornaam" xml:space="preserve">
     <value>الاسم الأول</value>
@@ -867,6 +882,9 @@
   </data>
   <data name="Waarom gebruiken we die gegevens?" xml:space="preserve">
     <value>لماذا نستخدم هذه البيانات؟</value>
+  </data>
+  <data name="Wagen afgekeurd?" xml:space="preserve">
+    <value>سيارتك لم تجتز الفحص؟</value>
   </data>
   <data name="Wagens te koop" xml:space="preserve">
     <value>سيارات للبيع</value>
@@ -909,6 +927,9 @@
   </data>
   <data name="Wie zijn wij?" xml:space="preserve">
     <value>من نحن؟</value>
+  </data>
+  <data name="Wij helpen u verder!" xml:space="preserve">
+    <value>نحن نساعدك!</value>
   </data>
   <data name="Zonder afspraak" xml:space="preserve">
     <value>بدون موعد</value>

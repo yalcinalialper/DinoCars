@@ -76,9 +76,6 @@
   <data name="Andere" xml:space="preserve">
     <value>Autre</value>
   </data>
-  <data name="Auto poleren" xml:space="preserve">
-    <value>Polissage</value>
-  </data>
   <data name="Auto's kopen &amp; verkopen" xml:space="preserve">
     <value>Achat et vente de voitures</value>
   </data>
@@ -87,6 +84,9 @@
   </data>
   <data name="Autoruiten" xml:space="preserve">
     <value>Vitrage auto</value>
+  </data>
+  <data name="Balanceren" xml:space="preserve">
+    <value>Équilibrage</value>
   </data>
   <data name="Banden &amp; velgen" xml:space="preserve">
     <value>Pneus et jantes</value>
@@ -481,6 +481,9 @@
   <data name="Laden…" xml:space="preserve">
     <value>Chargement…</value>
   </data>
+  <data name="Laswerken" xml:space="preserve">
+    <value>Soudure</value>
+  </data>
   <data name="Lees op Google wat andere klanten van ons vinden, of deel zelf uw ervaring." xml:space="preserve">
     <value>Découvrez sur Google ce que d'autres clients pensent de nous, ou partagez votre expérience.</value>
   </data>
@@ -543,6 +546,9 @@
   </data>
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>Aucune occasion à vendre pour le moment</value>
+  </data>
+  <data name="Montage" xml:space="preserve">
+    <value>Montage</value>
   </data>
   <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
     <value>Après votre visite, nous vous envoyons une seule fois un e-mail de remerciement vous invitant à écrire un avis Google. Nous le faisons sur la base de notre intérêt légitime à savoir ce que nos clients pensent de nous (article 6.1.f du RGPD). Vous préférez ne pas le recevoir ? Dites-le-nous à l'avance et nous ne l'enverrons pas.</value>
@@ -760,6 +766,9 @@
   <data name="Transparant" xml:space="preserve">
     <value>Transparent</value>
   </data>
+  <data name="Tweedehandsbanden" xml:space="preserve">
+    <value>Pneus d'occasion</value>
+  </data>
   <data name="Tweedehandswagens, nagekeken in onze eigen garage. Bezichtiging en proefrit op afspraak." xml:space="preserve">
     <value>Voitures d'occasion, contrôlées dans notre propre garage. Visite et essai sur rendez-vous.</value>
   </data>
@@ -808,6 +817,9 @@
   <data name="Uw voertuig" xml:space="preserve">
     <value>Votre véhicule</value>
   </data>
+  <data name="Velgen" xml:space="preserve">
+    <value>Jantes</value>
+  </data>
   <data name="Verbinding herstellen…" xml:space="preserve">
     <value>Reconnexion…</value>
   </data>
@@ -834,6 +846,9 @@
   </data>
   <data name="Voertuiggegevens:" xml:space="preserve">
     <value>Données du véhicule :</value>
+  </data>
+  <data name="Volg ons" xml:space="preserve">
+    <value>Suivez-nous</value>
   </data>
   <data name="Voornaam" xml:space="preserve">
     <value>Prénom</value>
@@ -867,6 +882,9 @@
   </data>
   <data name="Waarom gebruiken we die gegevens?" xml:space="preserve">
     <value>Pourquoi utilisons-nous ces données ?</value>
+  </data>
+  <data name="Wagen afgekeurd?" xml:space="preserve">
+    <value>Voiture recalée ?</value>
   </data>
   <data name="Wagens te koop" xml:space="preserve">
     <value>Voitures à vendre</value>
@@ -909,6 +927,9 @@
   </data>
   <data name="Wie zijn wij?" xml:space="preserve">
     <value>Qui sommes-nous ?</value>
+  </data>
+  <data name="Wij helpen u verder!" xml:space="preserve">
+    <value>On vous aide !</value>
   </data>
   <data name="Zonder afspraak" xml:space="preserve">
     <value>Sans rendez-vous</value>

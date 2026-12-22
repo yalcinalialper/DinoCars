@@ -1,0 +1,71 @@
+/* A yellow workshop sign with a hazard stripe along the top */
+.sign {
+    position: relative;
+    margin-top: 1.75rem;
+    padding: 1.9rem 1.25rem 1.35rem;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--yellow);
+    color: var(--black);
+}
+
+    .sign::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 10px;
+        background: repeating-linear-gradient(-45deg, var(--black) 0 12px, var(--yellow) 12px 24px);
+        border-bottom: 2px solid var(--black);
+    }
+
+h2 {
+    margin: 0;
+    font-family: var(--brand-font);
+    font-size: clamp(2.2rem, 10.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+    h2 span {
+        display: block;
+        margin-top: .3rem;
+        font-size: .68em;
+    }
+
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin: .9rem 0 1.2rem;
+    padding: 0;
+    font-size: .925rem;
+    font-weight: 500;
+    line-height: 1.65;
+    list-style: none;
+}
+
+    li:not(:last-child)::after {
+        content: "·";
+        margin: 0 .45rem;
+        font-weight: 700;
+    }
+
+.btn {
+    width: 100%;
+    background: var(--black);
+    color: #fff;
+}
+
+@media (hover: hover) {
+    .btn:hover { background: #2c2c2c; color: #fff; }
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 3px;
+}
+
+@media (min-width: 960px) {
+    .sign { margin-top: 0; padding: 2.4rem 1.75rem 1.75rem; }
+
+    h2 { font-size: 3.2rem; }
+}
