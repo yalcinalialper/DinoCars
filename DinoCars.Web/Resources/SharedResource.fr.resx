@@ -85,11 +85,11 @@
   <data name="Autoruiten" xml:space="preserve">
     <value>Vitrage auto</value>
   </data>
-  <data name="Balanceren" xml:space="preserve">
-    <value>Équilibrage</value>
-  </data>
   <data name="Banden &amp; velgen" xml:space="preserve">
     <value>Pneus et jantes</value>
+  </data>
+  <data name="Banden, velgen &amp; balanceren" xml:space="preserve">
+    <value>Pneus, jantes et équilibrage</value>
   </data>
   <data name="Bedankt, uw aanvraag is ontvangen!" xml:space="preserve">
     <value>Merci, votre demande a bien été reçue !</value>
@@ -547,9 +547,6 @@
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>Aucune occasion à vendre pour le moment</value>
   </data>
-  <data name="Montage" xml:space="preserve">
-    <value>Montage</value>
-  </data>
   <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
     <value>Après votre visite, nous vous envoyons une seule fois un e-mail de remerciement vous invitant à écrire un avis Google. Nous le faisons sur la base de notre intérêt légitime à savoir ce que nos clients pensent de nous (article 6.1.f du RGPD). Vous préférez ne pas le recevoir ? Dites-le-nous à l'avance et nous ne l'enverrons pas.</value>
   </data>
@@ -817,9 +814,6 @@
   <data name="Uw voertuig" xml:space="preserve">
     <value>Votre véhicule</value>
   </data>
-  <data name="Velgen" xml:space="preserve">
-    <value>Jantes</value>
-  </data>
   <data name="Verbinding herstellen…" xml:space="preserve">
     <value>Reconnexion…</value>
   </data>
@@ -907,11 +901,11 @@
   <data name="We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren." xml:space="preserve">
     <value>Nous utilisons vos données uniquement pour vous envoyer un devis et vous contacter à ce sujet.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren." xml:space="preserve">
-    <value>Nous utilisons vos données uniquement pour planifier votre rendez-vous et vous contacter à ce sujet.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen en u daarover te contacteren. Na uw bezoek vragen we u één keer per e-mail om een review." xml:space="preserve">
+    <value>Nous utilisons vos données pour planifier votre rendez-vous et vous contacter à ce sujet. Après votre visite, nous vous demandons une seule fois un avis par e-mail.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
-    <value>Nous utilisons vos données uniquement pour planifier et effectuer votre rendez-vous et vous contacter à ce sujet (par exemple pour confirmer ou déplacer un rendez-vous), et pour vous envoyer un devis à votre demande.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
+    <value>Nous utilisons vos données pour planifier et effectuer votre rendez-vous et vous contacter à ce sujet (par exemple pour confirmer ou déplacer un rendez-vous), et pour vous envoyer un devis à votre demande.</value>
   </data>
   <data name="We hebben het nodig om de juiste onderdelen en prijzen op te zoeken." xml:space="preserve">
     <value>Nous en avons besoin pour rechercher les bonnes pièces et les bons prix.</value>

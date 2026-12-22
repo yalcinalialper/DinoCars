@@ -79,6 +79,9 @@
   <data name="Helaas kunnen we uw afspraak op {0} niet bevestigen." xml:space="preserve">
     <value>Maalesef {0} tarihli randevunuzu onaylayamıyoruz.</value>
   </data>
+  <data name="Herstelling" xml:space="preserve">
+    <value>Onarım</value>
+  </data>
   <data name="Is er toch iets niet in orde? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail. Dan kijken we er meteen naar." xml:space="preserve">
     <value>Bir sorun mu var? {0} numarasını arayın veya WhatsApp'tan yazın ya da bu e-postayı yanıtlayın; hemen ilgilenelim.</value>
   </data>
@@ -111,6 +114,9 @@
   </data>
   <data name="Overige" xml:space="preserve">
     <value>Diğer</value>
+  </data>
+  <data name="Pre-technische controle" xml:space="preserve">
+    <value>Muayene öncesi kontrol</value>
   </data>
   <data name="Remmen controleren" xml:space="preserve">
     <value>Fren kontrolü</value>

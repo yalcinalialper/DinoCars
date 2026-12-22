@@ -79,6 +79,9 @@
   <data name="Helaas kunnen we uw afspraak op {0} niet bevestigen." xml:space="preserve">
     <value>Unfortunately we can't confirm your appointment on {0}.</value>
   </data>
+  <data name="Herstelling" xml:space="preserve">
+    <value>Repair</value>
+  </data>
   <data name="Is er toch iets niet in orde? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail. Dan kijken we er meteen naar." xml:space="preserve">
     <value>Is something not right after all? Call or WhatsApp {0}, or reply to this e-mail, and we'll look into it straight away.</value>
   </data>
@@ -111,6 +114,9 @@
   </data>
   <data name="Overige" xml:space="preserve">
     <value>Other</value>
+  </data>
+  <data name="Pre-technische controle" xml:space="preserve">
+    <value>Pre-inspection check</value>
   </data>
   <data name="Remmen controleren" xml:space="preserve">
     <value>Brake check</value>
