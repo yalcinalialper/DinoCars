@@ -6,12 +6,16 @@
 </Seo>
 
 <section class="hero">
-    <div class="container">
-        <p class="eyebrow">@T["Garage in Alken"]</p>
-        <h1>@T["Uw auto in"]<br /><span>@T["goede handen!"]</span></h1>
-        <p class="lead">@T["Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar."]</p>
+    <div class="container hero-grid">
+        <div class="intro">
+            <p class="eyebrow">@T["Garage in Alken"]</p>
+            <h1>@T["Uw auto in"]<br /><span>@T["goede handen!"]</span></h1>
+            <p class="lead">@T["Onderhoud, herstellingen, banden, airco en meer. Vakkundig, eerlijk en betaalbaar."]</p>
+        </div>
 
-        @* Walk-in service, in the brand yellow so it stands out on the black hero. Links to the address and hours. *@
+        <FailedInspectionBanner />
+
+        @* Walk-in service, outlined in yellow next to the yellow sign. Links to the address and hours. *@
         <a class="walk-in" href="#contact">
             <span class="tag"><span class="pulse" aria-hidden="true"></span>@T["Zonder afspraak"]</span>
             <span class="text">
@@ -106,8 +110,9 @@
         new("Lichten afstellen", WalkIn: true),
         new("Remmen"),
         new("Banden & velgen"),
+        new("Tweedehandsbanden"),
+        new("Laswerken"),
         new("Autoruiten"),
-        new("Auto poleren"),
         new("Auto's kopen & verkopen")
     ];
 }

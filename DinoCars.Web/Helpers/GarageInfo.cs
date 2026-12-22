@@ -7,6 +7,9 @@
         public const string PhoneLink = "tel:+32491888824";
         public const string Email = "hawar.dino@gmail.com";
 
+        public const string FacebookLink = "https://www.facebook.com/share/1CkuP9yeuK/";
+        public const string InstagramLink = "https://www.instagram.com/dino_carss/";
+
         public const string Street = "Kolmenstraat 1227";
         public const string PostalCode = "3570";
         public const string City = "Alken";

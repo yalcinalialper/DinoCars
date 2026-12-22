@@ -35,6 +35,7 @@
             ["telephone"] = GarageInfo.Phone,
             ["vatID"] = GarageInfo.CompanyNumber.Replace(" ", "").Replace(".", ""),
             ["email"] = GarageInfo.Email,
+            ["sameAs"] = new[] { GarageInfo.FacebookLink, GarageInfo.InstagramLink },
             ["address"] = GarageAddress.AsSchema(),
             ["openingHoursSpecification"] = openingHours
         };
