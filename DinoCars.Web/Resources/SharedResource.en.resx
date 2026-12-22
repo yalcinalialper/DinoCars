@@ -901,11 +901,11 @@
   <data name="We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren." xml:space="preserve">
     <value>We only use your details to send you a quote and to contact you about it.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren." xml:space="preserve">
-    <value>We only use your details to schedule your appointment and to contact you about it.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen en u daarover te contacteren. Na uw bezoek vragen we u één keer per e-mail om een review." xml:space="preserve">
+    <value>We use your details to schedule your appointment and to contact you about it. After your visit we ask you once by email for a review.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
-    <value>We only use your data to schedule and carry out your appointment and to contact you about it (for example to confirm or reschedule an appointment), and to send you a quote at your request.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
+    <value>We use your data to schedule and carry out your appointment and to contact you about it (for example to confirm or reschedule an appointment), and to send you a quote at your request.</value>
   </data>
   <data name="We hebben het nodig om de juiste onderdelen en prijzen op te zoeken." xml:space="preserve">
     <value>We need it to look up the right parts and prices.</value>

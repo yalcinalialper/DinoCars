@@ -901,11 +901,11 @@
   <data name="We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren." xml:space="preserve">
     <value>Bilgilerinizi yalnızca size fiyat teklifi göndermek ve bununla ilgili sizinle iletişime geçmek için kullanırız.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren." xml:space="preserve">
-    <value>Bilgilerinizi yalnızca randevunuzu planlamak ve bununla ilgili sizinle iletişime geçmek için kullanırız.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen en u daarover te contacteren. Na uw bezoek vragen we u één keer per e-mail om een review." xml:space="preserve">
+    <value>Bilgilerinizi randevunuzu planlamak ve bununla ilgili sizinle iletişime geçmek için kullanırız. Ziyaretinizden sonra bir kez e-postayla yorumunuzu rica ederiz.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
-    <value>Verilerinizi yalnızca randevunuzu planlamak, gerçekleştirmek ve bununla ilgili sizinle iletişime geçmek (örneğin bir randevuyu onaylamak veya ertelemek) ve talebiniz üzerine size fiyat teklifi göndermek için kullanırız.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
+    <value>Verilerinizi randevunuzu planlamak, gerçekleştirmek ve bununla ilgili sizinle iletişime geçmek (örneğin bir randevuyu onaylamak veya ertelemek) ve talebiniz üzerine size fiyat teklifi göndermek için kullanırız.</value>
   </data>
   <data name="We hebben het nodig om de juiste onderdelen en prijzen op te zoeken." xml:space="preserve">
     <value>Doğru parçaları ve fiyatları bulmak için buna ihtiyacımız var.</value>

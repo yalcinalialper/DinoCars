@@ -901,11 +901,11 @@
   <data name="We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren." xml:space="preserve">
     <value>Nous utilisons vos données uniquement pour vous envoyer un devis et vous contacter à ce sujet.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren." xml:space="preserve">
-    <value>Nous utilisons vos données uniquement pour planifier votre rendez-vous et vous contacter à ce sujet.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen en u daarover te contacteren. Na uw bezoek vragen we u één keer per e-mail om een review." xml:space="preserve">
+    <value>Nous utilisons vos données pour planifier votre rendez-vous et vous contacter à ce sujet. Après votre visite, nous vous demandons une seule fois un avis par e-mail.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
-    <value>Nous utilisons vos données uniquement pour planifier et effectuer votre rendez-vous et vous contacter à ce sujet (par exemple pour confirmer ou déplacer un rendez-vous), et pour vous envoyer un devis à votre demande.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
+    <value>Nous utilisons vos données pour planifier et effectuer votre rendez-vous et vous contacter à ce sujet (par exemple pour confirmer ou déplacer un rendez-vous), et pour vous envoyer un devis à votre demande.</value>
   </data>
   <data name="We hebben het nodig om de juiste onderdelen en prijzen op te zoeken." xml:space="preserve">
     <value>Nous en avons besoin pour rechercher les bonnes pièces et les bons prix.</value>

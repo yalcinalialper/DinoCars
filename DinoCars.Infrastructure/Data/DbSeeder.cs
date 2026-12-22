@@ -8,6 +8,8 @@ namespace DinoCars.Infrastructure.Data
         private static readonly (string Code, string Name, int DurationMinutes)[] DefaultServiceTypes =
 [
     ("MAINTENANCE", "Onderhoud", 60),
+    ("REPAIR", "Herstelling", 60),
+    ("PRE_INSPECTION", "Pre-technische controle", 60),
     ("OIL_CHANGE", "Olie verversen", 60),
     ("AIRCO", "Airco invullen", 60),
     ("DIAGNOSIS", "Diagnose", 60),

@@ -901,11 +901,11 @@
   <data name="We gebruiken uw gegevens alleen om u een offerte te bezorgen en u daarover te contacteren." xml:space="preserve">
     <value>نستخدم بياناتك فقط لإرسال عرض السعر إليك والتواصل معك بشأنه.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen en u daarover te contacteren." xml:space="preserve">
-    <value>نستخدم بياناتك فقط لتحديد موعدك والتواصل معك بشأنه.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen en u daarover te contacteren. Na uw bezoek vragen we u één keer per e-mail om een review." xml:space="preserve">
+    <value>نستخدم بياناتك لتحديد موعدك والتواصل معك بشأنه. وبعد زيارتك نطلب منك مرة واحدة تقييمًا عبر البريد الإلكتروني.</value>
   </data>
-  <data name="We gebruiken uw gegevens alleen om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
-    <value>نستخدم بياناتك فقط لتحديد موعدك وتنفيذه والتواصل معك بشأنه (مثلًا لتأكيد موعد أو تغييره)، ولإرسال عرض سعر إليك بناءً على طلبك.</value>
+  <data name="We gebruiken uw gegevens om uw afspraak in te plannen, uit te voeren en u daarover te contacteren (bijvoorbeeld om een afspraak te bevestigen of te verplaatsen), en om u op uw vraag een offerte te bezorgen." xml:space="preserve">
+    <value>نستخدم بياناتك لتحديد موعدك وتنفيذه والتواصل معك بشأنه (مثلًا لتأكيد موعد أو تغييره)، ولإرسال عرض سعر إليك بناءً على طلبك.</value>
   </data>
   <data name="We hebben het nodig om de juiste onderdelen en prijzen op te zoeken." xml:space="preserve">
     <value>نحتاج إليه للبحث عن قطع الغيار والأسعار الصحيحة.</value>
