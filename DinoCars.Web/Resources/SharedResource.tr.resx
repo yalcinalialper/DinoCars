@@ -13,11 +13,14 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="(Frankrijk) verstuurt onze e-mails: de melding aan ons bij een nieuwe afspraak- of offerteaanvraag, en, als u een e-mailadres opgaf, de e-mails aan u over uw afspraak (ontvangen, bevestigd, geweigerd of geannuleerd)." xml:space="preserve">
-    <value>(Fransa) e-postalarımızı gönderir: yeni bir randevu veya fiyat teklifi talebinde bize gelen bildirimi ve e-posta adresinizi verdiyseniz randevunuzla ilgili size gönderilen e-postaları (alındı, onaylandı, reddedildi veya iptal edildi).</value>
+  <data name="(Frankrijk) verstuurt onze e-mails: de melding aan ons bij een nieuwe afspraak- of offerteaanvraag, en, als u een e-mailadres opgaf, de e-mails aan u over uw afspraak (ontvangen, bevestigd, geweigerd of geannuleerd, en een bedankje na uw bezoek)." xml:space="preserve">
+    <value>(Fransa) e-postalarımızı gönderir: yeni bir randevu veya fiyat teklifi talebinde bize gelen bildirimi ve e-posta adresinizi verdiyseniz randevunuzla ilgili size gönderilen e-postaları (alındı, onaylandı, reddedildi veya iptal edildi, ayrıca ziyaretinizden sonra bir teşekkür).</value>
   </data>
   <data name=", " xml:space="preserve">
     <value>, </value>
+  </data>
+  <data name="1 review op" xml:space="preserve">
+    <value>1 yorum:</value>
   </data>
   <data name="1 wagen" xml:space="preserve">
     <value>1 araç</value>
@@ -67,6 +70,9 @@
   <data name="Alle occasies" xml:space="preserve">
     <value>Tüm ikinci el araçlar</value>
   </data>
+  <data name="Alle reviews op Google" xml:space="preserve">
+    <value>Google'daki tüm yorumlar</value>
+  </data>
   <data name="Andere" xml:space="preserve">
     <value>Diğer</value>
   </data>
@@ -108,6 +114,9 @@
   </data>
   <data name="Bekijk onze tweedehandswagens, met foto's, prijs en alle gegevens." xml:space="preserve">
     <value>İkinci el araçlarımıza göz atın: fotoğraflar, fiyat ve tüm detaylar.</value>
+  </data>
+  <data name="Bekijken op" xml:space="preserve">
+    <value>Görüntüle:</value>
   </data>
   <data name="Bel" xml:space="preserve">
     <value>Ara:</value>
@@ -373,6 +382,9 @@
   <data name="goede handen!" xml:space="preserve">
     <value>emin ellerde!</value>
   </data>
+  <data name="Google kiest de meest relevante reviews met tekst; wij laten er geen weg. Dino Cars controleert niet of reviews van echte klanten komen. Google controleert reviews niet vooraf, maar verwijdert valse inhoud zodra die wordt gevonden." xml:space="preserve">
+    <value>En alakalı yazılı yorumları Google seçer; biz hiçbirini çıkarmayız. Dino Cars, yorumların gerçek müşterilerden gelip gelmediğini kontrol etmez. Google yorumları önceden kontrol etmez, ancak sahte içeriği tespit ettiğinde kaldırır.</value>
+  </data>
   <data name="Hallo Dino Cars, ik ben op zoek naar een wagen." xml:space="preserve">
     <value>Merhaba Dino Cars, bir araç arıyorum.</value>
   </data>
@@ -469,6 +481,12 @@
   <data name="Laden…" xml:space="preserve">
     <value>Yükleniyor…</value>
   </data>
+  <data name="Lees op Google wat andere klanten van ons vinden, of deel zelf uw ervaring." xml:space="preserve">
+    <value>Diğer müşterilerimizin görüşlerini Google'da okuyun ya da kendi deneyiminizi paylaşın.</value>
+  </data>
+  <data name="Lees verder" xml:space="preserve">
+    <value>Devamını oku</value>
+  </data>
   <data name="Lichten afstellen" xml:space="preserve">
     <value>Far ayarı</value>
   </data>
@@ -490,6 +508,12 @@
   <data name="Meer info in" xml:space="preserve">
     <value>Daha fazla bilgi için:</value>
   </data>
+  <data name="Meer over het reviewbeleid van Google" xml:space="preserve">
+    <value>Google'ın yorum politikası hakkında daha fazla bilgi</value>
+  </data>
+  <data name="Melden" xml:space="preserve">
+    <value>Bildir</value>
+  </data>
   <data name="Menu openen of sluiten" xml:space="preserve">
     <value>Menüyü aç veya kapat</value>
   </data>
@@ -505,6 +529,9 @@
   <data name="Met wie delen we uw gegevens?" xml:space="preserve">
     <value>Verilerinizi kimlerle paylaşıyoruz?</value>
   </data>
+  <data name="Minder tonen" xml:space="preserve">
+    <value>Daha az göster</value>
+  </data>
   <data name="Misschien is de link verouderd, of is de wagen intussen verkocht en offline gehaald." xml:space="preserve">
     <value>Bağlantı eski olabilir ya da araç bu arada satılıp yayından kaldırılmış olabilir.</value>
   </data>
@@ -516,6 +543,9 @@
   </data>
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>Şu anda satılık ikinci el araç yok</value>
+  </data>
+  <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
+    <value>Ziyaretinizden sonra size bir kez, Google yorumu yazmanızı rica eden bir teşekkür e-postası göndeririz. Bunu, müşterilerimizin hakkımızda ne düşündüğünü bilme konusundaki meşru menfaatimize dayanarak yaparız (GDPR madde 6.1.f). İstemiyor musunuz? Önceden bize bildirin, bu e-postayı göndermeyelim.</value>
   </data>
   <data name="Naar de homepagina" xml:space="preserve">
     <value>Ana sayfaya git</value>
@@ -604,6 +634,9 @@
   <data name="Onze website gebruikt alleen cookies die nodig zijn om de site te laten werken en te beveiligen (bijvoorbeeld voor het inloggen van ons personeel). We gebruiken geen cookies om u te volgen of voor reclame." xml:space="preserve">
     <value>Web sitemiz yalnızca sitenin çalışması ve güvenliği için gerekli çerezleri kullanır (örneğin personelimizin giriş yapması için). Sizi takip etmek veya reklam için çerez kullanmayız.</value>
   </data>
+  <data name="Op de startpagina tonen we reviews van Google Maps. Onze server haalt die reviews en de profielfoto's van de reviewers bij Google op, zonder gegevens over u mee te sturen, en bewaart ze niet. Uw browser maakt daarbij zelf geen verbinding met Google: dat gebeurt pas als u op een link naar Google klikt." xml:space="preserve">
+    <value>Ana sayfada Google Maps yorumlarını gösteriyoruz. Sunucumuz bu yorumları ve yorum yazanların profil fotoğraflarını, sizinle ilgili hiçbir veri göndermeden Google'dan alır ve saklamaz. Tarayıcınız Google'a kendisi bağlanmaz; bu yalnızca bir Google bağlantısına tıkladığınızda olur.</value>
+  </data>
   <data name="Op zoek naar een bepaalde wagen? We denken graag met u mee." xml:space="preserve">
     <value>Belirli bir araç mı arıyorsunuz? Size seve seve yardımcı oluruz.</value>
   </data>
@@ -661,8 +694,20 @@
   <data name="Remmen, banden, autoruiten en diagnose van storingen. Vraag gerust eerst een prijs." xml:space="preserve">
     <value>Frenler, lastikler, camlar ve arıza teşhisi. Önce fiyat sormaktan çekinmeyin.</value>
   </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Yorumlar</value>
+  </data>
+  <data name="Reviews van klanten" xml:space="preserve">
+    <value>Müşteri yorumları</value>
+  </data>
+  <data name="Reviews worden geladen…" xml:space="preserve">
+    <value>Yorumlar yükleniyor…</value>
+  </data>
   <data name="Route plannen" xml:space="preserve">
     <value>Yol tarifi al</value>
+  </data>
+  <data name="Schrijf een review" xml:space="preserve">
+    <value>Yorum yazın</value>
   </data>
   <data name="seconden." xml:space="preserve">
     <value>saniye içinde.</value>
@@ -778,6 +823,9 @@
   <data name="Versnellingsbak" xml:space="preserve">
     <value>Vites</value>
   </data>
+  <data name="Vertaald door Google" xml:space="preserve">
+    <value>Google tarafından çevrildi</value>
+  </data>
   <data name="Vertel ons wat er moet gebeuren. U krijgt vrijblijvend een prijs, zonder verrassingen." xml:space="preserve">
     <value>Ne yapılması gerektiğini bize anlatın. Bağlayıcı olmayan, sürprizsiz bir fiyat alırsınız.</value>
   </data>
@@ -829,6 +877,9 @@
   <data name="Wat mogen we doen?" xml:space="preserve">
     <value>Sizin için ne yapabiliriz?</value>
   </data>
+  <data name="Wat onze klanten zeggen" xml:space="preserve">
+    <value>Müşterilerimiz ne diyor?</value>
+  </data>
   <data name="Wat we doen" xml:space="preserve">
     <value>Neler yapıyoruz</value>
   </data>
@@ -867,6 +918,12 @@
   </data>
   <data name="{0} ({1}) te koop – Dino Cars Alken" xml:space="preserve">
     <value>{0} ({1}) satılık – Dino Cars Alken</value>
+  </data>
+  <data name="{0} reviews op" xml:space="preserve">
+    <value>{0} yorum:</value>
+  </data>
+  <data name="{0} van {1} sterren" xml:space="preserve">
+    <value>{1} üzerinden {0} yıldız</value>
   </data>
   <data name="{0} wagens" xml:space="preserve">
     <value>{0} araç</value>

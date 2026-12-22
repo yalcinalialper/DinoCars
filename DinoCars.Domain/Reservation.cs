@@ -27,6 +27,9 @@ namespace DinoCars.Domain
 
         public DateTime CreatedAtUtc { get; private set; }
 
+        /// <summary>When the customer was asked for a Google review about this visit; null when not asked.</summary>
+        public DateTime? ReviewRequestedAtUtc { get; private set; }
+
         public IReadOnlyCollection<ReservationService> Services => _services.AsReadOnly();
 
         private Reservation() { }
@@ -92,6 +95,18 @@ namespace DinoCars.Domain
         public void Reject() => TransitionTo(ReservationStatus.Rejected, from: ReservationStatus.Requested);
 
         public void Complete() => TransitionTo(ReservationStatus.Completed, from: ReservationStatus.Approved);
+
+        /// <summary>Records that the customer is asked for a review. Only after a completed visit, and only once.</summary>
+        public void MarkReviewRequested(DateTime nowUtc)
+        {
+            if (Status != ReservationStatus.Completed)
+                throw new DomainException("Een review vragen kan pas wanneer de afspraak afgerond is.");
+
+            if (ReviewRequestedAtUtc is not null)
+                throw new DomainException("Voor deze afspraak is al een review gevraagd.");
+
+            ReviewRequestedAtUtc = nowUtc;
+        }
 
         public void Cancel() =>
             TransitionTo(ReservationStatus.Cancelled, ReservationStatus.Requested, ReservationStatus.Approved);

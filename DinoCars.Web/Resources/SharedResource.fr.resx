@@ -13,11 +13,14 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="(Frankrijk) verstuurt onze e-mails: de melding aan ons bij een nieuwe afspraak- of offerteaanvraag, en, als u een e-mailadres opgaf, de e-mails aan u over uw afspraak (ontvangen, bevestigd, geweigerd of geannuleerd)." xml:space="preserve">
-    <value>(France) envoie nos e-mails : la notification qui nous avertit d'une nouvelle demande de rendez-vous ou de devis et, si vous avez indiqué une adresse e-mail, les e-mails qui vous sont adressés au sujet de votre rendez-vous (reçu, confirmé, refusé ou annulé).</value>
+  <data name="(Frankrijk) verstuurt onze e-mails: de melding aan ons bij een nieuwe afspraak- of offerteaanvraag, en, als u een e-mailadres opgaf, de e-mails aan u over uw afspraak (ontvangen, bevestigd, geweigerd of geannuleerd, en een bedankje na uw bezoek)." xml:space="preserve">
+    <value>(France) envoie nos e-mails : la notification qui nous avertit d'une nouvelle demande de rendez-vous ou de devis et, si vous avez indiqué une adresse e-mail, les e-mails qui vous sont adressés au sujet de votre rendez-vous (reçu, confirmé, refusé ou annulé, et un remerciement après votre visite).</value>
   </data>
   <data name=", " xml:space="preserve">
     <value>, </value>
+  </data>
+  <data name="1 review op" xml:space="preserve">
+    <value>1 avis sur</value>
   </data>
   <data name="1 wagen" xml:space="preserve">
     <value>1 voiture</value>
@@ -67,6 +70,9 @@
   <data name="Alle occasies" xml:space="preserve">
     <value>Toutes les occasions</value>
   </data>
+  <data name="Alle reviews op Google" xml:space="preserve">
+    <value>Tous les avis sur Google</value>
+  </data>
   <data name="Andere" xml:space="preserve">
     <value>Autre</value>
   </data>
@@ -108,6 +114,9 @@
   </data>
   <data name="Bekijk onze tweedehandswagens, met foto's, prijs en alle gegevens." xml:space="preserve">
     <value>Découvrez nos voitures d'occasion, avec photos, prix et tous les détails.</value>
+  </data>
+  <data name="Bekijken op" xml:space="preserve">
+    <value>Voir sur</value>
   </data>
   <data name="Bel" xml:space="preserve">
     <value>Appeler le</value>
@@ -373,6 +382,9 @@
   <data name="goede handen!" xml:space="preserve">
     <value>entre de bonnes mains !</value>
   </data>
+  <data name="Google kiest de meest relevante reviews met tekst; wij laten er geen weg. Dino Cars controleert niet of reviews van echte klanten komen. Google controleert reviews niet vooraf, maar verwijdert valse inhoud zodra die wordt gevonden." xml:space="preserve">
+    <value>Google sélectionne les avis avec texte les plus pertinents ; nous n'en écartons aucun. Dino Cars ne vérifie pas si les avis proviennent de vrais clients. Google ne vérifie pas les avis au préalable, mais supprime les faux contenus dès qu'ils sont repérés.</value>
+  </data>
   <data name="Hallo Dino Cars, ik ben op zoek naar een wagen." xml:space="preserve">
     <value>Bonjour Dino Cars, je cherche une voiture.</value>
   </data>
@@ -469,6 +481,12 @@
   <data name="Laden…" xml:space="preserve">
     <value>Chargement…</value>
   </data>
+  <data name="Lees op Google wat andere klanten van ons vinden, of deel zelf uw ervaring." xml:space="preserve">
+    <value>Découvrez sur Google ce que d'autres clients pensent de nous, ou partagez votre expérience.</value>
+  </data>
+  <data name="Lees verder" xml:space="preserve">
+    <value>Lire la suite</value>
+  </data>
   <data name="Lichten afstellen" xml:space="preserve">
     <value>Réglage des phares</value>
   </data>
@@ -490,6 +508,12 @@
   <data name="Meer info in" xml:space="preserve">
     <value>Plus d'informations dans</value>
   </data>
+  <data name="Meer over het reviewbeleid van Google" xml:space="preserve">
+    <value>En savoir plus sur la politique d'avis de Google</value>
+  </data>
+  <data name="Melden" xml:space="preserve">
+    <value>Signaler</value>
+  </data>
   <data name="Menu openen of sluiten" xml:space="preserve">
     <value>Ouvrir ou fermer le menu</value>
   </data>
@@ -505,6 +529,9 @@
   <data name="Met wie delen we uw gegevens?" xml:space="preserve">
     <value>Avec qui partageons-nous vos données ?</value>
   </data>
+  <data name="Minder tonen" xml:space="preserve">
+    <value>Afficher moins</value>
+  </data>
   <data name="Misschien is de link verouderd, of is de wagen intussen verkocht en offline gehaald." xml:space="preserve">
     <value>Le lien est peut-être obsolète, ou la voiture a entre-temps été vendue et retirée du site.</value>
   </data>
@@ -516,6 +543,9 @@
   </data>
   <data name="Momenteel geen occasies te koop" xml:space="preserve">
     <value>Aucune occasion à vendre pour le moment</value>
+  </data>
+  <data name="Na uw bezoek sturen we u één keer een bedank-e-mail met de vraag om een Google-review te schrijven. Dat doen we op basis van ons gerechtvaardigd belang om te weten wat klanten van ons vinden (artikel 6.1.f AVG). Liever niet? Laat het ons op voorhand weten, dan sturen we die e-mail niet." xml:space="preserve">
+    <value>Après votre visite, nous vous envoyons une seule fois un e-mail de remerciement vous invitant à écrire un avis Google. Nous le faisons sur la base de notre intérêt légitime à savoir ce que nos clients pensent de nous (article 6.1.f du RGPD). Vous préférez ne pas le recevoir ? Dites-le-nous à l'avance et nous ne l'enverrons pas.</value>
   </data>
   <data name="Naar de homepagina" xml:space="preserve">
     <value>Vers la page d'accueil</value>
@@ -604,6 +634,9 @@
   <data name="Onze website gebruikt alleen cookies die nodig zijn om de site te laten werken en te beveiligen (bijvoorbeeld voor het inloggen van ons personeel). We gebruiken geen cookies om u te volgen of voor reclame." xml:space="preserve">
     <value>Notre site utilise uniquement des cookies nécessaires à son fonctionnement et à sa sécurité (par exemple pour la connexion de notre personnel). Nous n'utilisons pas de cookies pour vous suivre ni à des fins publicitaires.</value>
   </data>
+  <data name="Op de startpagina tonen we reviews van Google Maps. Onze server haalt die reviews en de profielfoto's van de reviewers bij Google op, zonder gegevens over u mee te sturen, en bewaart ze niet. Uw browser maakt daarbij zelf geen verbinding met Google: dat gebeurt pas als u op een link naar Google klikt." xml:space="preserve">
+    <value>Sur la page d'accueil, nous affichons des avis de Google Maps. Notre serveur récupère ces avis et les photos de profil de leurs auteurs auprès de Google, sans transmettre de données vous concernant, et ne les conserve pas. Votre navigateur ne se connecte pas lui-même à Google : cela n'arrive que si vous cliquez sur un lien vers Google.</value>
+  </data>
   <data name="Op zoek naar een bepaalde wagen? We denken graag met u mee." xml:space="preserve">
     <value>Vous cherchez une voiture en particulier ? Nous vous aidons volontiers.</value>
   </data>
@@ -661,8 +694,20 @@
   <data name="Remmen, banden, autoruiten en diagnose van storingen. Vraag gerust eerst een prijs." xml:space="preserve">
     <value>Freins, pneus, pare-brise et diagnostic de pannes. N'hésitez pas à demander d'abord un prix.</value>
   </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Avis</value>
+  </data>
+  <data name="Reviews van klanten" xml:space="preserve">
+    <value>Avis de clients</value>
+  </data>
+  <data name="Reviews worden geladen…" xml:space="preserve">
+    <value>Chargement des avis…</value>
+  </data>
   <data name="Route plannen" xml:space="preserve">
     <value>Itinéraire</value>
+  </data>
+  <data name="Schrijf een review" xml:space="preserve">
+    <value>Écrire un avis</value>
   </data>
   <data name="seconden." xml:space="preserve">
     <value>secondes.</value>
@@ -778,6 +823,9 @@
   <data name="Versnellingsbak" xml:space="preserve">
     <value>Boîte de vitesses</value>
   </data>
+  <data name="Vertaald door Google" xml:space="preserve">
+    <value>Traduit par Google</value>
+  </data>
   <data name="Vertel ons wat er moet gebeuren. U krijgt vrijblijvend een prijs, zonder verrassingen." xml:space="preserve">
     <value>Dites-nous ce qu'il faut faire. Vous recevez un prix sans engagement, sans mauvaises surprises.</value>
   </data>
@@ -829,6 +877,9 @@
   <data name="Wat mogen we doen?" xml:space="preserve">
     <value>Que pouvons-nous faire pour vous ?</value>
   </data>
+  <data name="Wat onze klanten zeggen" xml:space="preserve">
+    <value>Ce que disent nos clients</value>
+  </data>
   <data name="Wat we doen" xml:space="preserve">
     <value>Ce que nous faisons</value>
   </data>
@@ -867,6 +918,12 @@
   </data>
   <data name="{0} ({1}) te koop – Dino Cars Alken" xml:space="preserve">
     <value>{0} ({1}) à vendre – Dino Cars Alken</value>
+  </data>
+  <data name="{0} reviews op" xml:space="preserve">
+    <value>{0} avis sur</value>
+  </data>
+  <data name="{0} van {1} sterren" xml:space="preserve">
+    <value>{0} étoiles sur {1}</value>
   </data>
   <data name="{0} wagens" xml:space="preserve">
     <value>{0} voitures</value>

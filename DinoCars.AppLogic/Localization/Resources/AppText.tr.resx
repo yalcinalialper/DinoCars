@@ -37,6 +37,12 @@
   <data name="Bedankt voor uw aanvraag. We bekijken onze planning en bevestigen uw afspraak zo snel mogelijk." xml:space="preserve">
     <value>Talebiniz için teşekkür ederiz. Programımızı kontrol edip randevunuzu en kısa sürede onaylayacağız.</value>
   </data>
+  <data name="Bedankt voor uw bezoek aan {0}" xml:space="preserve">
+    <value>{0} ziyaretiniz için teşekkürler</value>
+  </data>
+  <data name="Bedankt voor uw vertrouwen. We hopen dat alles naar wens is met uw wagen." xml:space="preserve">
+    <value>Güveniniz için teşekkür ederiz. Umarız aracınızla ilgili her şey yolundadır.</value>
+  </data>
   <data name="Beste {0}," xml:space="preserve">
     <value>Merhaba {0},</value>
   </data>
@@ -75,6 +81,9 @@
   </data>
   <data name="Helaas kunnen we uw afspraak op {0} niet bevestigen." xml:space="preserve">
     <value>Maalesef {0} tarihli randevunuzu onaylayamıyoruz.</value>
+  </data>
+  <data name="Is er toch iets niet in orde? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail. Dan kijken we er meteen naar." xml:space="preserve">
+    <value>Bir sorun mu var? {0} numarasını arayın veya WhatsApp'tan yazın ya da bu e-postayı yanıtlayın; hemen ilgilenelim.</value>
   </data>
   <data name="Kies gerust een ander moment via {0}" xml:space="preserve">
     <value>Başka bir zaman seçmek için: {0}</value>
@@ -142,7 +151,13 @@
   <data name="We hebben uw afspraakaanvraag ontvangen – {0}" xml:space="preserve">
     <value>Randevu talebinizi aldık – {0}</value>
   </data>
+  <data name="We vragen dit maar één keer." xml:space="preserve">
+    <value>Bunu yalnızca bir kez rica ediyoruz.</value>
+  </data>
   <data name="Wilt u nog iets wijzigen of heeft u een vraag? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
     <value>Bir şeyi değiştirmek mi istiyorsunuz veya bir sorunuz mu var? {0} numarasını arayın, WhatsApp'tan yazın veya bu e-postayı yanıtlayın.</value>
+  </data>
+  <data name="Wilt u uw ervaring delen op Google? Het duurt maar een minuutje en helpt andere bestuurders een goede garage te vinden:" xml:space="preserve">
+    <value>Deneyiminizi Google'da paylaşır mısınız? Yalnızca bir dakika sürer ve diğer sürücülerin iyi bir servis bulmasına yardımcı olur:</value>
   </data>
 </root>

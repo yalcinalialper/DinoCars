@@ -14,6 +14,7 @@ using DinoCars.Web.Errors;
 using DinoCars.Web.Helpers;
 using DinoCars.Web.Hosting;
 using DinoCars.Web.Localization;
+using DinoCars.Web.Reviews;
 using DinoCars.Web.Security;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -59,6 +60,7 @@ builder.Services.Configure<GarageContactOptions>(garage =>
 });
 builder.Services.Configure<CanonicalHostOptions>(builder.Configuration.GetSection(CanonicalHostOptions.SectionName));
 builder.Services.AddAppLogic();
+builder.Services.AddSingleton<ReviewAvatarLinks>();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
@@ -157,6 +159,12 @@ app.MapAdditionalIdentityEndpoints();
 
 // SEO: robots.txt and sitemap.xml (see Endpoints/SeoEndpoints.cs).
 app.MapSeoEndpoints();
+
+// Google reviewers' profile photos, served by this site (see Endpoints/ReviewAvatarEndpoints.cs).
+app.MapReviewAvatarEndpoints();
+
+// "/review": forwards to Google's "write a review" window (e-mails and the printed QR card).
+app.MapReviewLinkEndpoints();
 
 app.MapHealthChecks("/health");
 

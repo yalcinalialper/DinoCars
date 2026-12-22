@@ -37,6 +37,12 @@
   <data name="Bedankt voor uw aanvraag. We bekijken onze planning en bevestigen uw afspraak zo snel mogelijk." xml:space="preserve">
     <value>Merci pour votre demande. Nous vérifions notre planning et confirmons votre rendez-vous dès que possible.</value>
   </data>
+  <data name="Bedankt voor uw bezoek aan {0}" xml:space="preserve">
+    <value>Merci pour votre visite chez {0}</value>
+  </data>
+  <data name="Bedankt voor uw vertrouwen. We hopen dat alles naar wens is met uw wagen." xml:space="preserve">
+    <value>Merci pour votre confiance. Nous espérons que tout va bien avec votre voiture.</value>
+  </data>
   <data name="Beste {0}," xml:space="preserve">
     <value>Bonjour {0},</value>
   </data>
@@ -75,6 +81,9 @@
   </data>
   <data name="Helaas kunnen we uw afspraak op {0} niet bevestigen." xml:space="preserve">
     <value>Malheureusement, nous ne pouvons pas confirmer votre rendez-vous du {0}.</value>
+  </data>
+  <data name="Is er toch iets niet in orde? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail. Dan kijken we er meteen naar." xml:space="preserve">
+    <value>Quelque chose ne va pas ? Appelez ou envoyez un WhatsApp au {0}, ou répondez à cet e-mail : nous nous en occupons tout de suite.</value>
   </data>
   <data name="Kies gerust een ander moment via {0}" xml:space="preserve">
     <value>N'hésitez pas à choisir un autre moment sur {0}</value>
@@ -142,7 +151,13 @@
   <data name="We hebben uw afspraakaanvraag ontvangen – {0}" xml:space="preserve">
     <value>Nous avons bien reçu votre demande de rendez-vous – {0}</value>
   </data>
+  <data name="We vragen dit maar één keer." xml:space="preserve">
+    <value>Nous ne vous le demandons qu'une seule fois.</value>
+  </data>
   <data name="Wilt u nog iets wijzigen of heeft u een vraag? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail." xml:space="preserve">
     <value>Vous souhaitez modifier quelque chose ou avez une question ? Appelez-nous ou envoyez un WhatsApp au {0}, ou répondez à cet e-mail.</value>
+  </data>
+  <data name="Wilt u uw ervaring delen op Google? Het duurt maar een minuutje en helpt andere bestuurders een goede garage te vinden:" xml:space="preserve">
+    <value>Voulez-vous partager votre expérience sur Google ? Cela ne prend qu'une minute et aide d'autres conducteurs à trouver un bon garage :</value>
   </data>
 </root>

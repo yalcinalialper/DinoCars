@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
 using DinoCars.AppLogic.Notifications;
 using Microsoft.Extensions.Options;
@@ -8,7 +9,7 @@ using Microsoft.Extensions.Options;
 namespace DinoCars.Infrastructure.Email
 {
     /// <summary>Sends e-mail through Brevo's transactional API (POST /v3/smtp/email).</summary>
-    internal sealed class BrevoEmailTransport(IHttpClientFactory httpClientFactory, IOptions<EmailOptions> options) : IEmailTransport
+    internal sealed partial class BrevoEmailTransport(IHttpClientFactory httpClientFactory, IOptions<EmailOptions> options) : IEmailTransport
     {
         public const string HttpClientName = "Brevo";
 
@@ -47,12 +48,15 @@ namespace DinoCars.Infrastructure.Email
             }
         }
 
-        /// <summary>The plain text, encoded, in a right-to-left block that keeps its line breaks.</summary>
+        /// <summary>The plain text, encoded, in a right-to-left block that keeps its line breaks. Links are clickable.</summary>
         private static string RightToLeftHtml(string text) =>
             "<!DOCTYPE html><html dir=\"rtl\"><head><meta charset=\"utf-8\"></head><body>" +
             "<div dir=\"rtl\" style=\"white-space:pre-wrap;text-align:right;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6\">" +
-            WebUtility.HtmlEncode(text) +
+            Links().Replace(WebUtility.HtmlEncode(text), "<a dir=\"ltr\" href=\"$0\">$0</a>") +
             "</div></body></html>";
+
+        [GeneratedRegex(@"https://[^\s<>""]+")]
+        private static partial Regex Links();
 
         private static string Truncate(string text, int maxLength) =>
             text.Length <= maxLength ? text : text[..maxLength];

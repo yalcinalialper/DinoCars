@@ -1,6 +1,7 @@
 using System.Globalization;
 using DinoCars.AppLogic.Availability;
 using DinoCars.AppLogic.Localization;
+using DinoCars.AppLogic.Reviews;
 using DinoCars.Domain.Common;
 using Microsoft.Extensions.Options;
 
@@ -73,6 +74,24 @@ namespace DinoCars.AppLogic.Notifications
                 [
                     text.Format("Was dit niet de bedoeling, of wilt u een nieuwe afspraak? Maak er een via {0}", text.Link("afspraak")),
                     text.Format(ContactUs, _garage.Phone)
+                ]));
+
+        public void VisitCompleted(BookingEmailDetails booking) =>
+            Send(booking, text => new Email(
+                Subject: text.Format("Bedankt voor uw bezoek aan {0}", _garage.Name),
+                Intro:
+                [
+                    text.Get("Bedankt voor uw vertrouwen. We hopen dat alles naar wens is met uw wagen."),
+                    "",
+                    text.Get("Wilt u uw ervaring delen op Google? Het duurt maar een minuutje en helpt andere bestuurders een goede garage te vinden:"),
+                    text.Link(IGoogleReviewLink.SitePath)
+                ],
+                ShowDetails: false,
+                Closing:
+                [
+                    text.Format("Is er toch iets niet in orde? Bel of stuur een WhatsApp naar {0}, of antwoord op deze e-mail. Dan kijken we er meteen naar.", _garage.Phone),
+                    "",
+                    text.Get("We vragen dit maar één keer.")
                 ]));
 
         private void Send(BookingEmailDetails booking, Func<EmailText, Email> compose)

@@ -1,5 +1,6 @@
 ﻿using DinoCars.AppLogic.Availability;
 using DinoCars.AppLogic.Notifications;
+using DinoCars.AppLogic.Reviews;
 using DinoCars.Domain;
 using DinoCars.Domain.Common;
 using DinoCars.Domain.Enums;
@@ -16,6 +17,7 @@ namespace DinoCars.AppLogic.Reservations.Admin
         IUnitOfWork unitOfWork,
         IClock clock,
         ICustomerNotifier customerNotifier,
+        IGoogleReviewLink reviewLink,
         IOptions<WorkshopOptions> options) : IReservationAdminService
     {
         private readonly TimeZoneInfo _timeZone = TimeZoneInfo.FindSystemTimeZoneById(options.Value.TimeZoneId);
@@ -44,24 +46,48 @@ namespace DinoCars.AppLogic.Reservations.Admin
         public Task CancelAsync(Guid reservationId, CancellationToken cancellationToken = default) =>
             ChangeStatusAsync(reservationId, r => r.Cancel(), customerNotifier.BookingCancelled, cancellationToken);
 
-        public Task CompleteAsync(Guid reservationId, CancellationToken cancellationToken = default) =>
-            ChangeStatusAsync(reservationId, r => r.Complete(), notifyCustomer: null, cancellationToken);
+        public async Task CompleteAsync(Guid reservationId, bool thankCustomer = true, CancellationToken cancellationToken = default)
+        {
+            var reservation = await FindAsync(reservationId, cancellationToken);
+            reservation.Complete();
+
+            // Everyone is asked, not only the happy customers: Google forbids picking and choosing.
+            var askForReview = thankCustomer && await ShouldAskForReviewAsync(reservation, cancellationToken);
+            if (askForReview)
+                reservation.MarkReviewRequested(clock.UtcNow);
+
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+
+            if (askForReview)
+                customerNotifier.VisitCompleted(BookingEmailDetails.From(reservation));
+        }
+
+        /// <summary>Once per customer: Google accepts one review per person, so asking again is only annoying.</summary>
+        private async Task<bool> ShouldAskForReviewAsync(Reservation reservation, CancellationToken cancellationToken) =>
+            CanAskForReview(reservation)
+            && !await reservations.WasReviewRequestedAsync(reservation.Vehicle.Customer.Email!, cancellationToken);
+
+        private bool CanAskForReview(Reservation reservation) =>
+            reviewLink.WriteReviewUrl is not null && !string.IsNullOrWhiteSpace(reservation.Vehicle.Customer.Email);
 
         private async Task ChangeStatusAsync(
             Guid reservationId,
             Action<Reservation> change,
-            Action<BookingEmailDetails>? notifyCustomer,
+            Action<BookingEmailDetails> notifyCustomer,
             CancellationToken cancellationToken)
         {
-            var reservation = await reservations.GetByIdAsync(reservationId, cancellationToken)
-                ?? throw new DomainException("Reservatie niet gevonden.");
+            var reservation = await FindAsync(reservationId, cancellationToken);
 
             change(reservation);   // the domain decides whether this transition is allowed
             await unitOfWork.SaveChangesAsync(cancellationToken);
 
             // Only once the change is saved: the customer hears about it (if they gave an e-mail address).
-            notifyCustomer?.Invoke(BookingEmailDetails.From(reservation));
+            notifyCustomer(BookingEmailDetails.From(reservation));
         }
+
+        private async Task<Reservation> FindAsync(Guid reservationId, CancellationToken cancellationToken) =>
+            await reservations.GetByIdAsync(reservationId, cancellationToken)
+                ?? throw new DomainException("Reservatie niet gevonden.");
 
         private ReservationOverview ToOverview(Reservation r)
         {
@@ -82,7 +108,9 @@ namespace DinoCars.AppLogic.Reservations.Admin
                 r.Services.Select(s => s.ServiceType.Name).ToList(),
                 r.CustomerNotes,
                 r.AccessToken,
-                r.Language);
+                r.Language,
+                CanAskForReview(r),
+                r.ReviewRequestedAtUtc is not null);
         }
 
         private DateTime ToUtc(DateOnly localDate) =>

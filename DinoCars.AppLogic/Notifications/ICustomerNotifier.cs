@@ -17,5 +17,8 @@ namespace DinoCars.AppLogic.Notifications
 
         /// <summary>The garage cancelled an appointment.</summary>
         void BookingCancelled(BookingEmailDetails booking);
+
+        /// <summary>The job is done: thanks, and would you leave a Google review?</summary>
+        void VisitCompleted(BookingEmailDetails booking);
     }
 }

@@ -286,6 +286,9 @@ namespace DinoCars.Infrastructure.Migrations
                     b.Property<int>("Mileage")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("ReviewRequestedAtUtc")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(20)
